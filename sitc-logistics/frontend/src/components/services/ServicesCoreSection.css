@@ -1,463 +1,939 @@
 /* ==========================================================================
-   SRTC Sticky Scroll-Pinned Card Stacking Architecture
-   Core Logistics & Warehouse Solutions (FTL, PTL, Warehousing)
-   Expanded Width (1420px max) + Mathematical Viewport Centering
-   Zero Top/Bottom Clipping Guaranteed on Laptops and Desktops
-   Palette:
-     Navy Primary:    #0B2540 / #102D50
-     Gold Accent:     #C89D35 / #DFB758
-     Surface:         #FFFFFF / #F8FAFC
-     Borders:         #E2E8F0 / #CBD5E1
-     Text Primary:    #0B2540 / #0F172A
-     Text Muted:      #475569 / #64748B
-     Verified Green:  #059669
+   ServicesCoreSection.css
+   Zero-Lag 60/120 FPS Pure-GPU Scroll-Locked Rotary Showcase
+   Compact 360vh Dwell Track + Unhurried Dual-Disc Spin + 1:1 Seamless Lock
    ========================================================================== */
 
-/* Outer Scroll Track: Provides height for the pinned scroll scrubbing */
-.srtc-core-scroll-section {
+.srtc-core-rotary-track {
   position: relative;
-  background-color: #F8FAFC;
-  box-sizing: border-box;
   width: 100%;
+  height: 360vh;
+  background-color: #051624;
+  color: #FFFFFF;
+  box-sizing: border-box;
 }
 
-@media (min-width: 1025px) {
-  .srtc-core-scroll-section {
-    /* 280vh provides smooth, gradual scrubbing through the 3 cards */
-    height: 280vh;
-  }
+.srtc-rotary-anchor {
+  position: absolute;
+  top: -96px;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
 }
 
-/* --------------------------------------------------------------------------
-   Sticky Viewport Stage (Pins in viewport and centers card mathematically)
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   Sticky Viewport Stage
+   ========================================================================== */
+
 .srtc-core-sticky-viewport {
-  position: relative;
+  position: sticky;
+  top: 96px;
   width: 100%;
-  background-color: #F8FAFC;
+  height: calc(100vh - 96px);
+  height: calc(100dvh - 96px);
+  min-height: 540px;
   overflow: hidden;
+  contain: layout paint;
+  background-color: #051624;
+  display: flex;
+  align-items: center;
   box-sizing: border-box;
+  --stage-w: 100vw;
+  --stage-h: calc(100vh - 96px);
 }
 
-@media (min-width: 1025px) {
-  .srtc-core-sticky-viewport {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding: clamp(0.75rem, 1.8vh, 1.35rem) 0;
-  }
-}
+/* ==========================================================================
+   1. Unified Stage Background + Pure-GPU Rotating 1:1 Half-Circle Discs
+   ========================================================================== */
 
-@media (max-width: 1024px) {
-  .srtc-core-sticky-viewport {
-    position: relative;
-    height: auto;
-    padding: 3rem 1.25rem 2.5rem;
-  }
-}
-
-/* Expanded Container Width: 1420px Max gives maximum breathing room */
-.srtc-core-inner-container {
-  width: 100%;
-  max-width: 1420px;
-  height: 100%;
-  margin: 0 auto;
-  padding: 0 clamp(1rem, 2.5vw, 2.5rem);
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-@media (max-width: 1024px) {
-  .srtc-core-inner-container {
-    height: auto;
-    padding: 0;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   1. Compact Top Header (Space-Efficient & Centered)
-   -------------------------------------------------------------------------- */
-.srtc-core-top-nav-bar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 1.25rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-  flex-shrink: 0;
-}
-
-.srtc-top-nav-left {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  flex-wrap: wrap;
-}
-
-.srtc-top-kicker-tag {
-  display: inline-flex;
-  align-items: center;
-  background: rgba(200, 157, 53, 0.12);
-  border: 1px solid rgba(200, 157, 53, 0.4);
-  color: #9A751F;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  border-radius: 9999px;
-  padding: 0.22rem 0.65rem;
-  white-space: nowrap;
-}
-
-.srtc-top-main-title {
-  font-size: clamp(1.2rem, 1.8vw, 1.65rem);
-  font-weight: 900;
-  color: #0B2540;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  margin: 0;
-  white-space: nowrap;
-}
-
-/* --------------------------------------------------------------------------
-   2. Card Stacking Deck Stage (Dead-Center in Viewport)
-   -------------------------------------------------------------------------- */
-.srtc-cards-stack-deck {
-  position: relative;
-  width: 100%;
-  margin: auto 0;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-@media (min-width: 1025px) {
-  .srtc-cards-stack-deck {
-    max-height: clamp(480px, 72vh, 570px);
-    height: 100%;
-  }
-}
-
-/* Base Card Styling */
-.srtc-stack-card {
-  background: #FFFFFF;
-  border: 1.5px solid #E2E8F0;
-  border-radius: 20px;
-  box-shadow: 0 10px 32px -6px rgba(11, 37, 64, 0.08);
-  box-sizing: border-box;
+.srtc-rotary-planes {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
   overflow: hidden;
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  align-items: center;
-  gap: clamp(1.25rem, 2.5vw, 2.5rem);
-  padding: clamp(1.15rem, 2vw, 1.75rem) clamp(1.35rem, 2.5vw, 2.25rem);
+  pointer-events: none;
+  --pivot-x: 94%;
+  --pivot-y: 50%;
+  --outer-r: clamp(310px, 43vw, 640px);
+  --inner-r: clamp(195px, 27.5vw, 415px);
 }
 
-/* Desktop Stacking Physics (Card Replacements) */
-@media (min-width: 1025px) {
-  .srtc-stack-card {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    transition: 
-      transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-      opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
-      box-shadow 0.3s ease;
-    will-change: transform, opacity;
-  }
-
-  /* 1. Active Card in View */
-  .srtc-stack-card.is-active {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-    pointer-events: auto;
-    z-index: 20;
-    box-shadow: 0 16px 42px -8px rgba(11, 37, 64, 0.12);
-  }
-
-  /* 2. Passed Card (slides backward / stacks behind) */
-  .srtc-stack-card.is-passed {
-    transform: translateY(-24px) scale(0.96);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 10;
-  }
-
-  /* 3. Upcoming Card (waiting below to slide up) */
-  .srtc-stack-card.is-upcoming {
-    transform: translateY(115%) scale(0.98);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 30;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Left Column: Pure Photography Frame (Clean, Natural, No Badges)
-   -------------------------------------------------------------------------- */
-.srtc-stack-image-col {
+/* Full-Bleed Background Layer */
+.srtc-plane {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  display: flex;
-  align-items: center;
-}
-
-.srtc-stack-image-frame {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  min-height: 360px;
-  max-height: 480px;
-  border-radius: 14px;
   overflow: hidden;
-  border: 1px solid #E2E8F0;
-  background-color: #F1F5F9;
-  box-shadow: 0 4px 16px rgba(11, 37, 64, 0.05);
 }
 
-.srtc-stack-pure-img {
+.srtc-plane--bg {
+  z-index: 1;
+}
+
+.srtc-plane-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center center;
   display: block;
 }
 
-/* --------------------------------------------------------------------------
-   Right Column: Pure Content & Technical Specs (Calibrated Spacing)
-   -------------------------------------------------------------------------- */
-.srtc-stack-content-col {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(0.45rem, 0.9vh, 0.72rem);
-  justify-content: center;
+.srtc-plane-img--incoming-bg {
+  z-index: 2;
 }
 
-/* Meta Row */
-.srtc-stack-meta-row {
+.srtc-plane-img--incoming-bg.is-animating {
+  will-change: transform, opacity;
+  animation: srtcBgMorph 1150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes srtcBgMorph {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1.025);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.srtc-plane-scrim-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: rgba(4, 17, 29, 0.38);
+}
+
+/* Concentric Half-Circle Rotating Disc Containers */
+.srtc-disc {
+  position: absolute;
+  left: var(--pivot-x);
+  top: var(--pivot-y);
+  transform: translate3d(-50%, -50%, 0);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.srtc-disc--outer {
+  width: calc(var(--outer-r) * 2);
+  height: calc(var(--outer-r) * 2);
+  z-index: 2;
+}
+
+.srtc-disc--inner {
+  width: calc(var(--inner-r) * 2);
+  height: calc(var(--inner-r) * 2);
+  z-index: 3;
+}
+
+.srtc-disc-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  transform-origin: center center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.srtc-disc-layer--base {
+  z-index: 1;
+}
+
+.srtc-disc-layer--incoming {
+  z-index: 2;
+}
+
+/* Full-Stage Canvas inside Disc (Locks 1:1 with Background at rotate(0deg)) */
+.srtc-disc-canvas {
+  position: absolute;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  left: calc(50% - var(--stage-w) * 0.94);
+  top: calc(50% - var(--stage-h) * 0.5);
+}
+
+.srtc-disc-img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.srtc-disc-img--primary {
+  left: 0;
+  top: 0;
+}
+
+.srtc-disc-img--right {
+  left: 100%;
+  top: 0;
+  transform: scaleX(-1);
+}
+
+.srtc-disc-img--top {
+  left: 0;
+  top: -100%;
+  transform: scaleY(-1);
+}
+
+.srtc-disc-img--bottom {
+  left: 0;
+  top: 100%;
+  transform: scaleY(-1);
+}
+
+.srtc-disc-scrim-outer {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: rgba(4, 17, 29, 0.14);
+  pointer-events: none;
+}
+
+/* Unhurried Pure-GPU Dual-Disc Counter-Rotation (Zero Mask Repaints) */
+.srtc-disc-layer--outer-spin {
+  will-change: transform, opacity;
+}
+
+.srtc-disc-layer--outer-spin.dir-forward {
+  animation: srtcOuterSpinFwd 1250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.srtc-disc-layer--outer-spin.dir-reverse {
+  animation: srtcOuterSpinRev 1250ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.srtc-disc-layer--inner-spin {
+  will-change: transform, opacity;
+}
+
+.srtc-disc-layer--inner-spin.dir-forward {
+  animation: srtcInnerSpinFwd 1350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.srtc-disc-layer--inner-spin.dir-reverse {
+  animation: srtcInnerSpinRev 1350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes srtcOuterSpinFwd {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-34deg) scale(1.045);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes srtcOuterSpinRev {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(34deg) scale(1.045);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes srtcInnerSpinFwd {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(48deg) scale(1.09);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes srtcInnerSpinRev {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-48deg) scale(1.09);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+/* Lightweight GPU Specular Light-Sweep Arc (Zero <img> overhead) */
+.srtc-light-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform, opacity;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.14) 26deg,
+    rgba(230, 190, 99, 0.12) 48deg,
+    transparent 76deg
+  );
+}
+
+.srtc-light-sweep--outer.dir-forward {
+  animation: srtcSweepArcFwd 1350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.srtc-light-sweep--outer.dir-reverse {
+  animation: srtcSweepArcRev 1350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.srtc-light-sweep--inner.dir-forward {
+  animation: srtcSweepArcRev 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.srtc-light-sweep--inner.dir-reverse {
+  animation: srtcSweepArcFwd 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes srtcSweepArcFwd {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-170deg);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(10deg);
+  }
+}
+
+@keyframes srtcSweepArcRev {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(170deg);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-10deg);
+  }
+}
+
+/* Deep Oxford-Navy Left Scrim for Velvety Editorial Backdrop */
+.srtc-left-contrast-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: linear-gradient(
+    90deg,
+    rgba(4, 17, 29, 0.97) 0%,
+    rgba(4, 17, 29, 0.92) 34%,
+    rgba(5, 22, 36, 0.62) 54%,
+    rgba(5, 22, 36, 0.16) 76%,
+    transparent 100%
+  );
+}
+
+/* Concentric Frosted Glass Rim Borders & Spinning Specular Arcs */
+.srtc-ring-rim {
+  position: absolute;
+  left: var(--pivot-x);
+  top: var(--pivot-y);
+  border-radius: 50%;
+  box-sizing: border-box;
+  pointer-events: none;
+  transform: translate3d(-50%, -50%, 0);
+}
+
+.srtc-ring-rim--outer {
+  z-index: 5;
+  width: calc(var(--outer-r) * 2);
+  height: calc(var(--outer-r) * 2);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-left-color: rgba(255, 255, 255, 0.52);
+  border-top-color: rgba(230, 190, 99, 0.45);
+  box-shadow: -20px 0 54px rgba(2, 11, 20, 0.62);
+}
+
+.srtc-ring-rim--inner {
+  z-index: 6;
+  width: calc(var(--inner-r) * 2);
+  height: calc(var(--inner-r) * 2);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-left-color: rgba(230, 190, 99, 0.62);
+  border-bottom-color: rgba(255, 255, 255, 0.55);
+  box-shadow: -16px 4px 42px rgba(2, 11, 20, 0.72);
+}
+
+.srtc-ring-rim--outer.is-spinning {
+  will-change: transform;
+}
+
+.srtc-ring-rim--outer.is-spinning.dir-forward {
+  animation: srtcRimSpinOuterFwd 1350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.srtc-ring-rim--outer.is-spinning.dir-reverse {
+  animation: srtcRimSpinOuterRev 1350ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.srtc-ring-rim--inner.is-spinning {
+  will-change: transform;
+}
+
+.srtc-ring-rim--inner.is-spinning.dir-forward {
+  animation: srtcRimSpinInnerFwd 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.srtc-ring-rim--inner.is-spinning.dir-reverse {
+  animation: srtcRimSpinInnerRev 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes srtcRimSpinOuterFwd {
+  0% {
+    transform: translate3d(-50%, -50%, 0) rotate(-175deg);
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) rotate(0deg);
+  }
+}
+
+@keyframes srtcRimSpinOuterRev {
+  0% {
+    transform: translate3d(-50%, -50%, 0) rotate(175deg);
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) rotate(0deg);
+  }
+}
+
+@keyframes srtcRimSpinInnerFwd {
+  0% {
+    transform: translate3d(-50%, -50%, 0) rotate(195deg);
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) rotate(0deg);
+  }
+}
+
+@keyframes srtcRimSpinInnerRev {
+  0% {
+    transform: translate3d(-50%, -50%, 0) rotate(-195deg);
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) rotate(0deg);
+  }
+}
+
+/* ==========================================================================
+   2. Foreground Bespoke Editorial Layout (01-05 Rail Preserved)
+   ========================================================================== */
+
+.srtc-rotary-foreground {
+  position: relative;
+  z-index: 7;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1.25rem, 3.5vw, 3rem);
   display: flex;
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 4rem);
+  box-sizing: border-box;
+}
+
+/* Architectural Vertical Index Rail (01..05) */
+.srtc-index-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.95rem;
+  flex-shrink: 0;
+  padding-left: 0.85rem;
+}
+
+.srtc-index-rail::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.srtc-index-rail__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.22rem 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: rgba(226, 234, 242, 0.36);
+  font-family: var(--font-primary);
+  font-size: 0.74rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.1em;
+  transition: color 220ms ease;
+}
+
+.srtc-index-rail__item:hover {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.srtc-index-rail__item.is-active {
+  color: #E2BE68;
+}
+
+.srtc-index-rail__tick {
+  width: 12px;
+  height: 1px;
+  background-color: rgba(226, 234, 242, 0.22);
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease;
+}
+
+.srtc-index-rail__item.is-active .srtc-index-rail__tick {
+  width: 26px;
+  background-color: #E2BE68;
+}
+
+/* Left Editorial Stage */
+.srtc-editorial-stage {
+  position: relative;
+  width: 100%;
+  max-width: 550px;
+}
+
+.srtc-editorial-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.srtc-editorial-panel.is-entering {
+  will-change: transform, opacity;
+}
+
+.srtc-editorial-panel.is-entering.dir-forward {
+  animation: srtcPanelSlideUp 780ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+}
+
+.srtc-editorial-panel.is-entering.dir-reverse {
+  animation: srtcPanelSlideDown 780ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+}
+
+@keyframes srtcPanelSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes srtcPanelSlideDown {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -26px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Editorial Kicker Row */
+.srtc-editorial-kicker {
+  display: inline-flex;
   align-items: center;
   gap: 0.65rem;
+  margin-bottom: 0.8rem;
 }
 
-.srtc-stack-icon-box {
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
-  background: #0B2540;
-  color: #DFB758;
+.srtc-editorial-kicker__bar {
+  width: 22px;
+  height: 1px;
+  background-color: #E2BE68;
+}
+
+.srtc-editorial-step {
+  font-family: var(--font-secondary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.18em;
+  color: #E2BE68;
+}
+
+/* Bespoke Title Case Headline (Matches International Editorial Tone) */
+.srtc-core-rotary-track .srtc-editorial-title {
+  margin: 0;
+  font-family: var(--font-primary);
+  font-size: clamp(2rem, 3.15vw, 3rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  text-shadow: 0 4px 26px rgba(3, 14, 24, 0.65);
+}
+
+/* Architectural Full Hairline + Weighted Gold Precision Bar */
+.srtc-editorial-rule {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  margin: 1.1rem 0 1.25rem;
+  background-color: rgba(255, 255, 255, 0.14);
+  transform-origin: left center;
+}
+
+.srtc-editorial-rule__accent {
+  position: absolute;
+  left: 0;
+  top: -0.5px;
+  width: 48px;
+  height: 2px;
+  background-color: #E2BE68;
+}
+
+.srtc-editorial-panel.is-entering .srtc-editorial-rule {
+  animation: srtcRuleReveal 820ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
+}
+
+@keyframes srtcRuleReveal {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+.srtc-editorial-desc {
+  margin: 0 0 1.45rem;
+  font-family: var(--font-secondary);
+  font-size: clamp(0.92rem, 1.04vw, 1rem);
+  font-weight: 400;
+  line-height: 1.72;
+  letter-spacing: -0.005em;
+  color: rgba(232, 238, 245, 0.86);
+}
+
+/* Tailored Swiss Architectural Capabilities Grid (Numbered, Clean Hairlines) */
+.srtc-editorial-cap-block {
+  width: 100%;
+  margin-bottom: 1.8rem;
+}
+
+.srtc-editorial-cap-label {
+  display: block;
+  font-family: var(--font-secondary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(226, 190, 104, 0.84);
+  margin-bottom: 0.65rem;
+}
+
+.srtc-editorial-cap-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.srtc-editorial-cap-item {
   display: flex;
+  align-items: baseline;
+  gap: 0.68rem;
+  padding: 0.62rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  font-family: var(--font-secondary);
+  font-size: 0.865rem;
+  font-weight: 500;
+  line-height: 1.38;
+  color: #F4F6F9;
+}
+
+.srtc-editorial-cap-num {
+  font-family: var(--font-primary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  color: rgba(226, 190, 104, 0.78);
+  flex-shrink: 0;
+}
+
+.srtc-editorial-cap-text {
+  color: rgba(244, 246, 249, 0.94);
+}
+
+/* Action Row + Quiet Corporate Signature */
+.srtc-editorial-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.srtc-editorial-signature {
+  position: relative;
+  padding-left: 1.25rem;
+  font-family: var(--font-secondary);
+  font-size: 0.76rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: rgba(226, 234, 242, 0.56);
+}
+
+.srtc-editorial-signature::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 16px;
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Single Tailored CTA */
+.srtc-editorial-cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-}
-
-.srtc-stack-category {
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #C89D35;
-}
-
-.srtc-stack-counter {
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: #94A3B8;
-  margin-left: auto;
-  letter-spacing: 0.04em;
-}
-
-/* Title & Tagline */
-.srtc-stack-title {
-  font-size: clamp(1.3rem, 1.7vw, 1.68rem);
-  font-weight: 900;
-  color: #0B2540;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  margin: 0;
-}
-
-.srtc-stack-tagline {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #059669;
-  line-height: 1.4;
-  margin: 0;
-}
-
-.srtc-stack-desc {
-  font-size: 0.84rem;
-  line-height: 1.55;
-  color: #475569;
-  margin: 0;
-}
-
-/* 4-Tile Technical Specifications Matrix */
-.srtc-stack-specs-box {
-  background: #F8FAFC;
-  border: 1px solid #EDF2F7;
-  border-radius: 11px;
-  padding: 0.65rem 0.85rem;
-}
-
-.srtc-stack-specs-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.45rem 0.85rem;
-}
-
-.srtc-stack-spec-tile {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-
-.srtc-stack-spec-lbl {
-  font-size: 0.62rem;
-  font-weight: 700;
-  color: #64748B;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.srtc-stack-spec-val {
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: #0B2540;
-  line-height: 1.2;
-}
-
-/* Key Features & Mandates */
-.srtc-stack-features-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-}
-
-.srtc-stack-feature-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  font-size: 0.78rem;
-  line-height: 1.35;
-  color: #334155;
-}
-
-.srtc-stack-check-icon {
-  color: #059669;
-  flex-shrink: 0;
-  margin-top: 2px;
-}
-
-/* Action Row */
-.srtc-stack-action-row {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 0.25rem;
-  flex-wrap: wrap;
-}
-
-.srtc-stack-cta-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  background: #0B2540;
-  color: #FFFFFF;
-  border-radius: 9px;
-  padding: 0.62rem 1.2rem;
-  font-size: 0.8rem;
-  font-weight: 800;
+  gap: 0.55rem;
+  min-height: 46px;
+  padding: 0 1.55rem;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #E6BE63 0%, #D4A742 100%);
+  color: #051624;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-family: var(--font-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
   text-decoration: none;
-  box-shadow: 0 4px 12px rgba(11, 37, 64, 0.15);
-  transition: all 0.25s ease;
+  white-space: nowrap;
+  box-shadow: 0 10px 28px -6px rgba(3, 14, 24, 0.6);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background 240ms ease;
 }
 
-.srtc-stack-cta-btn:hover {
-  background: #C89D35;
-  color: #0B2540;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(200, 157, 53, 0.3);
+.srtc-editorial-cta::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 45%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-20deg);
+  transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
-.srtc-stack-btn-arrow {
-  transition: transform 0.2s ease;
+.srtc-editorial-cta:hover {
+  background: linear-gradient(180deg, #ECC977 0%, #DDB24E 100%);
+  transform: translateY(-1.5px);
 }
 
-.srtc-stack-cta-btn:hover .srtc-stack-btn-arrow {
-  transform: translateX(4px);
+.srtc-editorial-cta:hover::before {
+  transform: translateX(340%) skewX(-20deg);
 }
 
-.srtc-stack-guarantee-note {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #64748B;
+.srtc-editorial-cta__arrow {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.srtc-stack-shield-icon {
-  color: #C89D35;
-  flex-shrink: 0;
+.srtc-editorial-cta:hover .srtc-editorial-cta__arrow {
+  transform: translateX(3px);
 }
 
-/* Bottom Scroll Hint */
-.srtc-stack-scroll-hint {
-  text-align: center;
-  padding-top: 0.4rem;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #94A3B8;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  flex-shrink: 0;
-}
-
-/* --------------------------------------------------------------------------
-   3. Tablet & Mobile Responsive Architecture (< 1025px)
-   Unpins sticky stage and provides natural, vertical document flow
-   -------------------------------------------------------------------------- */
-@media (max-width: 1024px) {
-  .srtc-core-top-nav-bar {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
+/* ==========================================================================
+   3. Tablet Breakpoint (768px - 1023px)
+   ========================================================================== */
+@media (max-width: 1023px) {
+  .srtc-core-sticky-viewport {
+    top: 68px;
+    height: calc(100vh - 68px);
+    height: calc(100dvh - 68px);
+    --stage-h: calc(100dvh - 68px);
   }
 
-  .srtc-cards-stack-deck {
+  .srtc-rotary-planes {
+    --pivot-x: 96%;
+    --outer-r: clamp(260px, 44vw, 440px);
+    --inner-r: clamp(165px, 28vw, 280px);
+  }
+
+  .srtc-disc-canvas {
+    left: calc(50% - var(--stage-w) * 0.96);
+  }
+
+  .srtc-rotary-foreground {
+    gap: 1.5rem;
+  }
+
+  .srtc-editorial-stage {
+    max-width: 440px;
+  }
+
+  .srtc-editorial-cap-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   4. Mobile Stack (< 768px)
+   ========================================================================== */
+.srtc-mobile-services-stack {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .srtc-core-rotary-track {
+    height: auto;
+    padding: 2rem 1rem 3rem;
+  }
+
+  .srtc-core-sticky-viewport {
+    display: none;
+  }
+
+  .srtc-mobile-services-stack {
     display: flex;
     flex-direction: column;
     gap: 2rem;
-    height: auto;
-    max-height: none;
   }
 
-  .srtc-stack-card {
+  .srtc-mobile-service-card {
+    border-radius: 10px;
+    overflow: hidden;
+    background-color: #071F33;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 14px 36px rgba(2, 11, 20, 0.45);
+  }
+
+  .srtc-mobile-service-visual {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+  }
+
+  .srtc-mobile-service-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% center;
+    display: block;
+  }
+
+  .srtc-mobile-half-ring {
+    position: absolute;
+    right: -12%;
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .srtc-mobile-half-ring--outer {
+    width: 240px;
+    height: 240px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: -10px 0 24px rgba(2, 11, 20, 0.45);
+  }
+
+  .srtc-mobile-half-ring--inner {
+    width: 155px;
+    height: 155px;
+    border: 1.5px solid rgba(230, 190, 99, 0.42);
+  }
+
+  .srtc-mobile-visual-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 40%, #071F33 100%);
+  }
+
+  .srtc-mobile-service-body {
+    padding: 0.75rem 1.25rem 1.65rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .srtc-core-rotary-track .srtc-editorial-title {
+    font-size: 1.45rem;
+  }
+
+  .srtc-editorial-cap-list {
     grid-template-columns: 1fr;
-    gap: 1.5rem;
-    padding: 1.5rem;
-    height: auto;
+    gap: 0;
   }
 
-  .srtc-stack-image-frame {
-    min-height: 220px;
-    max-height: 270px;
-    aspect-ratio: 16 / 10;
+  .srtc-editorial-cta {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .srtc-disc-layer--outer-spin,
+  .srtc-disc-layer--inner-spin,
+  .srtc-light-sweep,
+  .srtc-ring-rim.is-spinning,
+  .srtc-plane-img--incoming-bg.is-animating,
+  .srtc-editorial-panel.is-entering,
+  .srtc-editorial-panel.is-entering .srtc-editorial-rule {
+    animation: none !important;
   }
 
-  .srtc-stack-scroll-hint {
-    display: none;
+  .srtc-editorial-cta,
+  .srtc-editorial-cta::before,
+  .srtc-editorial-cta__arrow,
+  .srtc-index-rail__tick {
+    transition: none !important;
   }
 }

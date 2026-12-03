@@ -11,7 +11,7 @@ export default function ServicesHero({ data }) {
   const titleGold = data?.titleGold || 'Services';
   const subtitle =
     data?.subtitle ||
-    'Comprehensive Transport, Container Linehaul & Scalable Industrial Warehouse Solutions.';
+    'Complete Logistics Solutions for Your Business. From transportation to warehousing, we deliver integrated logistics solutions designed to keep your business moving safely, efficiently and reliably.';
   const breadcrumbHome = data?.breadcrumbHome || 'Home';
   const breadcrumbCurrent = data?.breadcrumbCurrent || 'Our Services';
 

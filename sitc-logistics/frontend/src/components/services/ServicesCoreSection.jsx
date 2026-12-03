@@ -2,332 +2,492 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import {
-  Truck,
-  Package,
-  Warehouse,
-  CheckCircle2,
-  ArrowRight,
-  ShieldCheck,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import './ServicesCoreSection.css';
 
-const ICON_MAP = {
-  Truck,
-  Package,
-  Warehouse,
-  ShieldCheck,
-};
-
-// 3 Core Services — 100% Brochure Aligned (Page 3: Services)
-// Pure authentic content, sequential scroll-driven card replacement
-const CORE_SERVICES = [
+// Exact 5 Active Services from Client Document (Item #05 Fleet Management & Tracking excluded)
+const DOCUMENT_SERVICES = [
   {
-    step: 1,
-    id: 'ftl',
+    id: 'transportation-freight',
     serviceIndex: '01',
-    category: 'Dedicated Transport',
-    title: 'Full Truck Load (FTL)',
-    tagline: 'Dedicated point-to-point road freight with zero mid-route transshipment',
+    title: 'Transportation & Freight Services',
     description:
-      'Our Full Truck Load service provides dedicated vehicle deployment for heavy industrial manufacturers, refineries, and commercial enterprises. Consignments are allocated exclusively to single company-managed vehicles from origin to destination, ensuring your cargo remains untouched, fully secured, and delivered on strict highway transit schedules across Gujarat and national corridors.',
+      'Reliable and flexible transportation solutions tailored to your cargo requirements, ensuring efficient movement from origin to destination. Built on more than two decades of on-road experience and supported by our own fleet, every dispatch is carefully planned, closely coordinated and handled with complete responsibility.',
+    capabilities: [
+      'Full Truck Load (FTL)',
+      'Part Truck Load (PTL)',
+      'Dedicated Vehicle Transportation',
+      'Trailer & Special Cargo',
+    ],
     image: '/images/services/service-truck-1.jpg',
-    imageAlt: 'SRTC Dedicated Full Truck Load (FTL) Freight Transport',
-    icon: Truck,
-    specs: [
-      { label: 'Payload Capacity', val: '16 to 42 Metric Tons (GVW)' },
-      { label: 'Vehicle Types', val: 'Multi-Axle Trailers, Volvo FM & Heavy Haulers' },
-      { label: 'Container Standards', val: '24ft, 28ft, 32ft High-Cube Steel Containers' },
-      { label: 'Transit Security', val: '24/7 GPS Tracking & High-Security E-Seals' },
-    ],
-    features: [
-      'Dedicated vehicle allocated exclusively to a single corporate consignor',
-      'Direct plant-to-warehouse transit with zero transshipment guarantee',
-      'Comprehensive transit marine insurance coverage on every shipment',
-      'Trained commercial drivers with 24/7 central control room monitoring',
-    ],
-    ctaText: 'Inquire FTL Fleet',
+    imageAlt: 'SRTC Royal Blue Multi-Axle Container Truck on Highway Corridor',
+    ctaText: 'Inquire Transport Services',
     ctaHref: '/contact',
   },
   {
-    step: 2,
-    id: 'ptl',
+    id: 'warehousing-storage',
     serviceIndex: '02',
-    category: 'Consolidated Freight',
-    title: 'Part Truck Load (PTL) & Superfast Cargo',
-    tagline: 'Scheduled daily departures for partial consignments and express parcels',
+    title: 'Warehousing & Storage',
     description:
-      'Part Truck Load provides cost-effective highway logistics for shipments that do not require an entire vehicle. Operating on fixed daily departure schedules across regional transit centers, our PTL network combines volumetric cargo efficiency with express transit speed, reliable handling, and transparent pay-per-weight pricing for commercial distribution.',
-    image: '/images/services/service-truck-2.jpg',
-    imageAlt: 'SRTC Part Truck Load and Express Cargo Logistics',
-    icon: Package,
-    specs: [
-      { label: 'Consignment Range', val: '50 Kg to 12 Metric Tons' },
-      { label: 'Departure Schedule', val: 'Daily Fixed Evening Linehaul' },
-      { label: 'Network Coverage', val: '28+ Hub and Spoke Regional Centers' },
-      { label: 'Handling Mandate', val: 'Palletized Staging & Zero-Damage Stacking' },
+      'Efficient warehousing and storage solutions designed to support smooth inventory management, cargo handling and distribution operations. With organized storage, accurate stock control and disciplined dispatch processes, SRTC keeps your goods secure, well-documented and ready to move whenever your business needs them.',
+    capabilities: [
+      'Warehouse Management',
+      'Inventory Handling',
+      'Storage & Dispatch Operations',
+      'Loading & Unloading',
     ],
-    features: [
-      'Economical shared capacity with transparent pay-per-weight pricing',
-      'Daily scheduled linehaul departures with committed delivery windows',
-      'Doorstep pickup and verified last-mile delivery available',
-      'Full compliance with highway safety standards and digital e-Way bills',
-    ],
-    ctaText: 'Book PTL Cargo',
+    image: '/images/services/service-truck-3.jpg',
+    imageAlt: 'SRTC Modern Industrial Warehouse and Blue Container Fleet Yard',
+    ctaText: 'Inquire Warehouse Space',
     ctaHref: '/contact',
   },
   {
-    step: 3,
-    id: 'warehousing',
+    id: 'supply-chain-management',
     serviceIndex: '03',
-    category: 'Contract Storage',
-    title: 'Warehousing & Storage Handling Services',
-    tagline: 'Modern Grade-A storage facilities along major industrial corridors and ports',
+    title: 'End-to-End Supply Chain Management',
     description:
-      'Our warehousing and contract logistics facilities are strategically positioned near major industrial belts, state highways, and ports such as Mundra and Kandla. We provide secure staging, automated inventory tracking, heavy-duty racking, and cross-docking to eliminate supply chain bottlenecks, supporting raw material infeed and finished goods distribution.',
-    image: '/images/services/service-truck-3.jpg',
-    imageAlt: 'SRTC Modern Industrial Warehouse and Contract Storage Facilities',
-    icon: Warehouse,
-    specs: [
-      { label: 'Facility Grade', val: 'Grade-A Industrial Warehousing Hubs' },
-      { label: 'Handling Equipment', val: 'Hydraulic Dock Levelers & Reach Trucks' },
-      { label: 'Security & Safety', val: '24/7 HD CCTV & Fire Suppression Compliance' },
-      { label: 'Contract Models', val: 'Flexible 3PL, Dedicated & Shared Storage' },
+      'Integrated supply chain solutions that connect transportation, warehousing and distribution through coordinated logistics operations. By managing every stage under one accountable partner, SRTC reduces handovers, improves visibility and helps your business run a leaner, more dependable supply chain.',
+    capabilities: [
+      'Logistics Planning',
+      'Material Movement',
+      'Supply Chain Coordination',
+      'Distribution Management',
     ],
-    features: [
-      'Strategic locations near major state highways, ports, and transit nodes',
-      'Dedicated cargo handling, sorting, palletizing, and cross-docking',
-      'Customized inventory staging with digital barcoding and lot tracking',
-      'Climate-buffered staging for sensitive consumer goods and chemicals',
+    image: '/images/services/service-supply-chain.jpg',
+    imageAlt: 'SRTC Integrated Supply Chain Port Hub and Blue Container Truck',
+    ctaText: 'Discuss Supply Chain',
+    ctaHref: '/contact',
+  },
+  {
+    id: 'industrial-logistics',
+    serviceIndex: '04',
+    title: 'Industrial Logistics',
+    description:
+      'Specialized logistics solutions designed to support industrial operations, manufacturing facilities and bulk cargo movement. Having served major industrial clients since our early years, SRTC understands production schedules, safety requirements and the precision that industrial cargo demands.',
+    capabilities: [
+      'Factory Transportation',
+      'Industrial Cargo Handling',
+      'Contract Logistics',
+      'Project & Heavy Cargo',
     ],
-    ctaText: 'Inquire Warehouse Storage',
+    image: '/images/services/service-industrial.jpg',
+    imageAlt: 'SRTC Heavy Industrial Logistics Blue Container Truck at Plant Corridor',
+    ctaText: 'Inquire Industrial Logistics',
+    ctaHref: '/contact',
+  },
+  {
+    id: 'distribution-delivery',
+    serviceIndex: '05',
+    title: 'Distribution & Delivery Solutions',
+    description:
+      'Reliable distribution and delivery coordination to ensure smooth cargo movement and efficient delivery management. From dispatch to final destination, SRTC handles every delivery with care, confirms completion through proof of delivery and supports customers with prompt, responsive communication.',
+    capabilities: [
+      'Dispatch Coordination',
+      'Destination Delivery',
+      'Proof of Delivery (POD)',
+      'Customer Support',
+    ],
+    image: '/images/services/service-truck-2.jpg',
+    imageAlt: 'SRTC Royal Blue Distribution Truck at Express Loading Bay',
+    ctaText: 'Book Distribution',
     ctaHref: '/contact',
   },
 ];
 
+// Asymmetric hysteresis thresholds keep each service parked steadily while reading
+const FORWARD_THRESHOLDS = [0.18, 0.38, 0.58, 0.78];
+const REVERSE_THRESHOLDS = [0.14, 0.34, 0.54, 0.74];
+const SERVICE_DWELL_CENTERS = [0.08, 0.28, 0.48, 0.68, 0.89];
+
+const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+function resolveIndexWithHysteresis(progress, currentIdx, maxIdx) {
+  let idx = currentIdx;
+  while (idx < maxIdx && progress >= FORWARD_THRESHOLDS[idx]) {
+    idx += 1;
+  }
+  while (idx > 0 && progress <= REVERSE_THRESHOLDS[idx - 1]) {
+    idx -= 1;
+  }
+  return idx;
+}
+
+function DiscImagePlane({ src, alt = '' }) {
+  return (
+    <div className="srtc-disc-canvas">
+      {/* Primary 1:1 Aligned Image */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} className="srtc-disc-img srtc-disc-img--primary" decoding="async" />
+      {/* Off-screen seamless edge buffers so physical disc rotation never clips */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" className="srtc-disc-img srtc-disc-img--right" aria-hidden="true" decoding="async" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" className="srtc-disc-img srtc-disc-img--top" aria-hidden="true" decoding="async" />
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt="" className="srtc-disc-img srtc-disc-img--bottom" aria-hidden="true" decoding="async" />
+    </div>
+  );
+}
+
 export default function ServicesCoreSection({ data }) {
-  const sectionRef = useRef(null);
-  const [activeStage, setActiveStage] = useState(1); // 1, 2, or 3
-  const [isDesktop, setIsDesktop] = useState(true);
+  const hasUpdatedCmsServices =
+    Array.isArray(data?.coreServices) &&
+    data.coreServices.length >= 5 &&
+    data.coreServices.some((s) => s.id === 'transportation-freight' || s.id === 'supply-chain-management');
 
-  const title = data?.title || 'Core Logistics & Warehouse Solutions';
+  const services = hasUpdatedCmsServices
+    ? data.coreServices.slice(0, 5).map((service, idx) => {
+        const fallback = DOCUMENT_SERVICES[idx] || DOCUMENT_SERVICES[0];
+        return {
+          id: service.id || fallback.id,
+          serviceIndex: String(idx + 1).padStart(2, '0'),
+          title: service.title || fallback.title,
+          description: service.description || fallback.description,
+          capabilities:
+            Array.isArray(service.features) && service.features.length > 0
+              ? service.features
+              : fallback.capabilities,
+          image: service.image || fallback.image,
+          imageAlt: service.title || fallback.imageAlt,
+          ctaText: service.ctaText || fallback.ctaText,
+          ctaHref: service.ctaHref || fallback.ctaHref,
+        };
+      })
+    : DOCUMENT_SERVICES;
 
-  // Dynamic services array directly sourced from Admin CMS / MongoDB
-  const dynamicServices =
-    data?.coreServices && data.coreServices.length > 0
-      ? data.coreServices.map((service, idx) => {
-          const fallback = CORE_SERVICES[idx] || {};
-          const IconComponent =
-            (typeof service.icon === 'string' ? ICON_MAP[service.icon] : service.icon) ||
-            fallback.icon ||
-            Truck;
-          return {
-            step: idx + 1,
-            id: service.id || fallback.id || `service-${idx + 1}`,
-            serviceIndex: String(idx + 1).padStart(2, '0'),
-            category:
-              service.category ||
-              fallback.category ||
-              (idx === 0
-                ? 'Dedicated Transport'
-                : idx === 1
-                ? 'Consolidated Freight'
-                : 'Contract Storage'),
-            title: service.title || fallback.title || '',
-            tagline:
-              service.tagline ||
-              fallback.tagline ||
-              (service.description ? service.description.slice(0, 80) + '...' : ''),
-            description: service.description || fallback.description || '',
-            image: service.image || fallback.image || '',
-            imageAlt: service.title || fallback.imageAlt || 'SRTC Dedicated Freight Transport',
-            icon: IconComponent,
-            specs:
-              service.specs && service.specs.length > 0 ? service.specs : fallback.specs || [],
-            features:
-              service.features && service.features.length > 0
-                ? service.features
-                : fallback.features || [],
-            ctaText: service.ctaText || fallback.ctaText || 'Inquire Fleet',
-            ctaHref: service.ctaHref || fallback.ctaHref || '/contact',
-          };
-        })
-      : CORE_SERVICES;
+  const trackRef = useRef(null);
+  const stageRef = useRef(null);
+  const activeIdxRef = useRef(0);
 
-  // Detect desktop vs mobile viewport
+  const [slideState, setSlideState] = useState({
+    activeIdx: 0,
+    prevIdx: 0,
+    transitionKey: 0,
+    direction: 'forward',
+  });
+
+  // Preload & pre-decode all 5 service images on mount for zero transition stutter
   useEffect(() => {
-    const handleResize = () => {
-      setIsDesktop(window.innerWidth >= 1025);
+    if (typeof window === 'undefined') return;
+    services.forEach((srv) => {
+      if (!srv.image) return;
+      const img = new window.Image();
+      img.src = srv.image;
+      if (typeof img.decode === 'function') {
+        img.decode().catch(() => {});
+      }
+    });
+  }, [services]);
+
+  // Keep stage dimensions synced cleanly for 1:1 disc registration
+  useEffect(() => {
+    const stageEl = stageRef.current;
+    if (!stageEl || typeof ResizeObserver === 'undefined') return undefined;
+
+    const updateStageDims = () => {
+      const rect = stageEl.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        stageEl.style.setProperty('--stage-w', `${rect.width}px`);
+        stageEl.style.setProperty('--stage-h', `${rect.height}px`);
+      }
     };
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
+
+    updateStageDims();
+    const ro = new ResizeObserver(updateStageDims);
+    ro.observe(stageEl);
+    return () => ro.disconnect();
   }, []);
 
-  // Sticky scroll-pinned tracking
+  // Scroll-locked index updates with hysteresis dwell (zero CSS mutation during reading)
   useEffect(() => {
-    if (!isDesktop) return;
+    if (typeof window === 'undefined') return undefined;
 
     let rafId = null;
 
-    const handleScroll = () => {
-      if (!sectionRef.current) return;
-      const rect = sectionRef.current.getBoundingClientRect();
-      const trackHeight = sectionRef.current.offsetHeight - window.innerHeight;
+    const syncFromScroll = () => {
+      rafId = null;
+      if (!trackRef.current || !stageRef.current || window.innerWidth < 768) return;
 
-      if (trackHeight <= 0) return;
+      const trackRect = trackRef.current.getBoundingClientRect();
+      const stickyOffset = window.innerWidth >= 1024 ? 96 : 68;
+      const scrollableDistance = trackRef.current.offsetHeight - stageRef.current.offsetHeight;
+      if (scrollableDistance <= 0) return;
 
-      // Progress from 0.0 to 1.0 through the 280vh track
-      const progress = Math.min(1, Math.max(0, -rect.top / trackHeight));
+      const progress = clamp01((stickyOffset - trackRect.top) / scrollableDistance);
+      const nextIdx = resolveIndexWithHysteresis(
+        progress,
+        activeIdxRef.current,
+        services.length - 1
+      );
 
-      if (progress < 0.35) {
-        setActiveStage(1);
-      } else if (progress < 0.7) {
-        setActiveStage(2);
-      } else {
-        setActiveStage(3);
+      if (nextIdx !== activeIdxRef.current) {
+        const previous = activeIdxRef.current;
+        activeIdxRef.current = nextIdx;
+        setSlideState((prev) => ({
+          activeIdx: nextIdx,
+          prevIdx: previous,
+          transitionKey: prev.transitionKey + 1,
+          direction: nextIdx > previous ? 'forward' : 'reverse',
+        }));
       }
     };
 
     const onScroll = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(handleScroll);
+      if (!rafId) {
+        rafId = requestAnimationFrame(syncFromScroll);
+      }
     };
 
+    syncFromScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    handleScroll();
+    window.addEventListener('resize', onScroll, { passive: true });
 
     return () => {
       window.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [isDesktop]);
+  }, [services.length]);
+
+  const scrollToService = (index) => {
+    if (!trackRef.current || !stageRef.current || typeof window === 'undefined') return;
+    const trackTop = trackRef.current.getBoundingClientRect().top + window.scrollY;
+    const stickyOffset = window.innerWidth >= 1024 ? 96 : 68;
+    const scrollableDistance = trackRef.current.offsetHeight - stageRef.current.offsetHeight;
+    const targetProgress = SERVICE_DWELL_CENTERS[index] ?? (index + 0.5) / services.length;
+    const targetY = trackTop - stickyOffset + scrollableDistance * targetProgress;
+
+    window.scrollTo({
+      top: Math.max(0, targetY),
+      behavior: 'smooth',
+    });
+  };
+
+  const activeService = services[slideState.activeIdx] || services[0];
+  const prevService = services[slideState.prevIdx] || activeService;
+  const isAnimating = slideState.transitionKey > 0;
 
   return (
     <section
-      className="srtc-core-scroll-section"
+      className="srtc-core-rotary-track"
       id="core-logistics-solutions"
-      ref={sectionRef}
-      aria-label="Core Logistics and Warehouse Solutions"
+      ref={trackRef}
+      aria-label="Core Logistics Services Showcase"
     >
-      {/* Sticky Viewport Stage (Desktop pins until all 3 cards are shown) */}
-      <div className="srtc-core-sticky-viewport">
-        <div className="srtc-core-inner-container">
-          {/* ===================================================================
-              1. Compact Executive Top Header (Clean & Minimal)
-              =================================================================== */}
-          <header className="srtc-core-top-nav-bar">
-            <div className="srtc-top-nav-left">
-              <h2 className="srtc-top-main-title">{title}</h2>
+      {/* Anchor targets for deep links */}
+      {services.map((s) => (
+        <span key={s.id} id={s.id} className="srtc-rotary-anchor" aria-hidden="true" />
+      ))}
+
+      {/* =====================================================================
+          DESKTOP & TABLET STICKY STAGE (>= 768px)
+          Pure GPU Dual-Disc Rotary Choreography + 1:1 Seamless Alignment
+         ===================================================================== */}
+      <div
+        className="srtc-core-sticky-viewport"
+        ref={stageRef}
+        data-dir={slideState.direction}
+      >
+        {/* 1. Unified Stage Background + Pure-GPU Rotating Half-Circle Discs */}
+        <div className="srtc-rotary-planes" aria-hidden="true">
+          {/* LAYER A: Full-Bleed Background */}
+          <div className="srtc-plane srtc-plane--bg">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={prevService.image} alt="" className="srtc-plane-img" decoding="async" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              key={`bg-${slideState.transitionKey}-${activeService.id}`}
+              src={activeService.image}
+              alt=""
+              decoding="async"
+              className={`srtc-plane-img srtc-plane-img--incoming-bg ${
+                isAnimating ? 'is-animating' : ''
+              }`}
+            />
+            <div className="srtc-plane-scrim-bg" />
+          </div>
+
+          {/* LAYER B: Outer Rotating Half-Circle Disc */}
+          <div className="srtc-disc srtc-disc--outer">
+            <div className="srtc-disc-layer srtc-disc-layer--base">
+              <DiscImagePlane src={prevService.image} />
             </div>
-          </header>
 
-          {/* ===================================================================
-              2. Perfectly Centered Card Stacking Deck Stage:
-                 - Expanded width (1420px max)
-                 - Fits comfortably within 100vh on any desktop/laptop
-                 - Zero clipping at top and bottom
-              =================================================================== */}
-          <div className="srtc-cards-stack-deck">
-            {dynamicServices.map((service) => {
-              const ServiceIcon = service.icon;
-              const isCurrent = activeStage === service.step;
-              const isPassed = activeStage > service.step;
-              const isUpcoming = activeStage < service.step;
+            <div
+              key={`outer-rot-${slideState.transitionKey}`}
+              className={`srtc-disc-layer srtc-disc-layer--incoming ${
+                isAnimating ? `srtc-disc-layer--outer-spin dir-${slideState.direction}` : ''
+              }`}
+            >
+              <DiscImagePlane src={activeService.image} />
+            </div>
 
-              let cardStateClass = 'is-active';
-              if (isDesktop) {
-                if (isCurrent) cardStateClass = 'is-active';
-                else if (isPassed) cardStateClass = 'is-passed';
-                else if (isUpcoming) cardStateClass = 'is-upcoming';
-              }
+            {isAnimating && (
+              <div
+                key={`outer-sweep-${slideState.transitionKey}`}
+                className={`srtc-light-sweep srtc-light-sweep--outer dir-${slideState.direction}`}
+              />
+            )}
 
+            <div className="srtc-disc-scrim-outer" />
+          </div>
+
+          {/* LAYER C: Inner Counter-Rotating Half-Circle Disc */}
+          <div className="srtc-disc srtc-disc--inner">
+            <div className="srtc-disc-layer srtc-disc-layer--base">
+              <DiscImagePlane src={prevService.image} />
+            </div>
+
+            <div
+              key={`inner-rot-${slideState.transitionKey}`}
+              className={`srtc-disc-layer srtc-disc-layer--incoming ${
+                isAnimating ? `srtc-disc-layer--inner-spin dir-${slideState.direction}` : ''
+              }`}
+            >
+              <DiscImagePlane src={activeService.image} alt={activeService.imageAlt} />
+            </div>
+
+            {isAnimating && (
+              <div
+                key={`inner-sweep-${slideState.transitionKey}`}
+                className={`srtc-light-sweep srtc-light-sweep--inner dir-${slideState.direction}`}
+              />
+            )}
+          </div>
+
+          {/* Left Editorial Contrast Scrim */}
+          <div className="srtc-left-contrast-scrim" />
+
+          {/* Concentric Glass Rim Borders & Spinning Specular Arcs */}
+          <div
+            key={`rim-outer-${slideState.transitionKey}`}
+            className={`srtc-ring-rim srtc-ring-rim--outer ${
+              isAnimating ? `is-spinning dir-${slideState.direction}` : ''
+            }`}
+          />
+          <div
+            key={`rim-inner-${slideState.transitionKey}`}
+            className={`srtc-ring-rim srtc-ring-rim--inner ${
+              isAnimating ? `is-spinning dir-${slideState.direction}` : ''
+            }`}
+          />
+        </div>
+
+        {/* 2. Foreground Editorial Layout (01-05 Rail Preserved) */}
+        <div className="srtc-rotary-foreground">
+          <nav className="srtc-index-rail" aria-label="Services Step Index">
+            {services.map((srv, idx) => {
+              const isActive = idx === slideState.activeIdx;
               return (
-                <article
-                  key={service.id}
-                  id={service.id}
-                  className={`srtc-stack-card ${cardStateClass}`}
-                  data-step={service.step}
+                <button
+                  key={srv.id}
+                  type="button"
+                  onClick={() => scrollToService(idx)}
+                  className={`srtc-index-rail__item ${isActive ? 'is-active' : ''}`}
+                  aria-label={`Jump to ${srv.title}`}
+                  aria-current={isActive ? 'step' : undefined}
                 >
-                  {/* Left Column: Pure Photography (Natural, Zero Text Overlay) */}
-                  <div className="srtc-stack-image-col">
-                    <div className="srtc-stack-image-frame">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={service.image}
-                        alt={service.imageAlt}
-                        className="srtc-stack-pure-img"
-                        loading={service.step === 1 ? 'eager' : 'lazy'}
-                        fetchPriority={service.step === 1 ? 'high' : 'auto'}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Right Column: Pure Content & Technical Specs */}
-                  <div className="srtc-stack-content-col">
-                    {/* Meta Row */}
-                    <div className="srtc-stack-meta-row">
-                      <div className="srtc-stack-icon-box">
-                        <ServiceIcon size={16} strokeWidth={2.2} />
-                      </div>
-                      <span className="srtc-stack-category">{service.category}</span>
-                      <span className="srtc-stack-counter">
-                        Service {service.serviceIndex} of 03
-                      </span>
-                    </div>
-
-                    {/* Title & Tagline */}
-                    <h3 className="srtc-stack-title">{service.title}</h3>
-                    <p className="srtc-stack-tagline">{service.tagline}</p>
-
-                    {/* Description Paragraph */}
-                    <p className="srtc-stack-desc">{service.description}</p>
-
-                    {/* 4-Tile Technical Specifications Matrix */}
-                    <div className="srtc-stack-specs-box">
-                      <div className="srtc-stack-specs-grid">
-                        {service.specs.map((spec, sIdx) => (
-                          <div key={sIdx} className="srtc-stack-spec-tile">
-                            <span className="srtc-stack-spec-lbl">{spec.label}</span>
-                            <strong className="srtc-stack-spec-val">{spec.val}</strong>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Key Features & Mandates */}
-                    <ul className="srtc-stack-features-list">
-                      {service.features.map((feat, fIdx) => (
-                        <li key={fIdx} className="srtc-stack-feature-item">
-                          <CheckCircle2 size={14} className="srtc-stack-check-icon" />
-                          <span>{feat}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    {/* Action Row */}
-                    <div className="srtc-stack-action-row">
-                      <Link href={service.ctaHref} className="srtc-stack-cta-btn">
-                        <span>{service.ctaText}</span>
-                        <ArrowRight size={14} className="srtc-stack-btn-arrow" />
-                      </Link>
-
-                      <div className="srtc-stack-guarantee-note">
-                        <ShieldCheck size={14} className="srtc-stack-shield-icon" />
-                        <span>100% Insured & GPS Telematics Tracked</span>
-                      </div>
-                    </div>
-                  </div>
-                </article>
+                  <span className="srtc-index-rail__num">{srv.serviceIndex}</span>
+                  <span className="srtc-index-rail__tick" aria-hidden="true" />
+                </button>
               );
             })}
-          </div>
+          </nav>
 
-          {/* Bottom subtle indicator */}
-          <div className="srtc-stack-scroll-hint">
-            <span>Scroll to explore all 3 services • {activeStage} of 3</span>
+          <div className="srtc-editorial-stage">
+            <article
+              key={`panel-${slideState.transitionKey}-${activeService.id}`}
+              className={`srtc-editorial-panel ${
+                isAnimating ? `is-entering dir-${slideState.direction}` : ''
+              }`}
+            >
+              <div className="srtc-editorial-kicker">
+                <span className="srtc-editorial-kicker__bar" aria-hidden="true" />
+                <span className="srtc-editorial-step">
+                  {activeService.serviceIndex} / {String(services.length).padStart(2, '0')}
+                </span>
+              </div>
+
+              <h2 className="srtc-editorial-title">{activeService.title}</h2>
+              <div className="srtc-editorial-rule" aria-hidden="true">
+                <span className="srtc-editorial-rule__accent" />
+              </div>
+              <p className="srtc-editorial-desc">{activeService.description}</p>
+
+              <div className="srtc-editorial-cap-block">
+                <span className="srtc-editorial-cap-label">Our Capabilities</span>
+                <ul className="srtc-editorial-cap-list">
+                  {activeService.capabilities.map((cap, cIdx) => (
+                    <li key={cIdx} className="srtc-editorial-cap-item">
+                      <span className="srtc-editorial-cap-num" aria-hidden="true">
+                        {String(cIdx + 1).padStart(2, '0')}
+                      </span>
+                      <span className="srtc-editorial-cap-text">{cap}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="srtc-editorial-footer">
+                <Link href={activeService.ctaHref} className="srtc-editorial-cta">
+                  <span>{activeService.ctaText}</span>
+                  <ArrowRight size={15} strokeWidth={1.65} className="srtc-editorial-cta__arrow" aria-hidden="true" />
+                </Link>
+                <span className="srtc-editorial-signature">
+                  Moving Business Forward Since 2003
+                </span>
+              </div>
+            </article>
           </div>
         </div>
+      </div>
+
+      {/* =====================================================================
+          MOBILE RESPONSIVE STACK (< 768px)
+         ===================================================================== */}
+      <div className="srtc-mobile-services-stack">
+        {services.map((srv) => (
+          <article key={srv.id} className="srtc-mobile-service-card">
+            <div className="srtc-mobile-service-visual">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={srv.image} alt={srv.imageAlt} className="srtc-mobile-service-img" loading="lazy" />
+              <div className="srtc-mobile-half-ring srtc-mobile-half-ring--outer" aria-hidden="true" />
+              <div className="srtc-mobile-half-ring srtc-mobile-half-ring--inner" aria-hidden="true" />
+              <div className="srtc-mobile-visual-scrim" aria-hidden="true" />
+            </div>
+
+            <div className="srtc-mobile-service-body">
+              <div className="srtc-editorial-kicker">
+                <span className="srtc-editorial-kicker__bar" aria-hidden="true" />
+                <span className="srtc-editorial-step">{srv.serviceIndex} / 05</span>
+              </div>
+              <h2 className="srtc-editorial-title">{srv.title}</h2>
+              <div className="srtc-editorial-rule" aria-hidden="true">
+                <span className="srtc-editorial-rule__accent" />
+              </div>
+              <p className="srtc-editorial-desc">{srv.description}</p>
+
+              <div className="srtc-editorial-cap-block">
+                <span className="srtc-editorial-cap-label">Our Capabilities</span>
+                <ul className="srtc-editorial-cap-list">
+                  {srv.capabilities.map((cap, cIdx) => (
+                    <li key={cIdx} className="srtc-editorial-cap-item">
+                      <span className="srtc-editorial-cap-num" aria-hidden="true">
+                        {String(cIdx + 1).padStart(2, '0')}
+                      </span>
+                      <span className="srtc-editorial-cap-text">{cap}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <Link href={srv.ctaHref} className="srtc-editorial-cta">
+                <span>{srv.ctaText}</span>
+                <ArrowRight size={15} strokeWidth={1.65} className="srtc-editorial-cta__arrow" aria-hidden="true" />
+              </Link>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );

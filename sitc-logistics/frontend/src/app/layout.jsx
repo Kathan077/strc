@@ -1,4 +1,4 @@
-import { Plus_Jakarta_Sans, Inter } from 'next/font/google';
+import { Plus_Jakarta_Sans, Inter, Unbounded } from 'next/font/google';
 import Header from '../components/layout/Header';
 import Footer from '../components/layout/Footer';
 import SRTCPreloader from '../components/common/SRTCPreloader';
@@ -17,6 +17,13 @@ const inter = Inter({
   display: 'swap',
   variable: '--font-secondary',
   weight: ['400', '500', '600', '700'],
+});
+
+const unbounded = Unbounded({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-display',
+  weight: ['900'],
 });
 
 export const metadata = {
@@ -51,7 +58,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${plusJakartaSans.variable} ${inter.variable}`}>
+    <html lang="en" className={`${plusJakartaSans.variable} ${inter.variable} ${unbounded.variable}`}>
       <head>
         {/* Service Worker Cleanup Script: Guarantees 0 lingering SW on localhost */}
         <script

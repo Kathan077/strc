@@ -5,8 +5,6 @@ import Link from 'next/link';
 import {
   ArrowUpRight,
   ShieldCheck,
-  CheckCircle2,
-  Quote,
   Sparkles,
   MapPin,
   TrendingUp,
@@ -17,36 +15,11 @@ import {
 } from 'lucide-react';
 import './AboutSection.css';
 
-// Exact 3 Core Services from Official SRTC Brochure (Page 3)
-const BROCHURE_CAPABILITIES = [
-  {
-    id: '01',
-    title: 'Full Truck Load (FTL)',
-    detail: 'Dedicated point-to-point heavy commercial transport across primary industrial corridors.',
-  },
-  {
-    id: '02',
-    title: 'Part Truck Load (PTL)',
-    detail: 'Scheduled, safe, and cost-effective freight movement ensuring reliable on-time delivery.',
-  },
-  {
-    id: '03',
-    title: 'Warehousing & Storage',
-    detail: 'Scalable, secure storage and modern handling facilities designed to eliminate corporate bottlenecks.',
-  },
-];
-
 function AboutSection({ data }) {
-  const capabilitiesList =
-    Array.isArray(data?.capabilities) && data.capabilities.length > 0
-      ? data.capabilities
-      : BROCHURE_CAPABILITIES;
-
   // Default to 100% visible so mobile, tablets, and slow connections never see blank space
   const [isHeaderVisible, setIsHeaderVisible] = useState(true);
   const [isVisualVisible, setIsVisualVisible] = useState(true);
   const [isTabsVisible, setIsTabsVisible] = useState(true);
-  const [isCapabilitiesVisible, setIsCapabilitiesVisible] = useState(true);
   const [isTestimonialVisible, setIsTestimonialVisible] = useState(true);
 
   // Counter States (Animate smoothly once stepped tabs enter viewport)
@@ -59,7 +32,6 @@ function AboutSection({ data }) {
   const headerRef = useRef(null);
   const visualCardRef = useRef(null);
   const tabsRef = useRef(null);
-  const capabilitiesRef = useRef(null);
   const testimonialRef = useRef(null);
 
   // 1. Desktop Staggered Scroll Observers
@@ -69,7 +41,6 @@ function AboutSection({ data }) {
       setIsHeaderVisible(true);
       setIsVisualVisible(true);
       setIsTabsVisible(true);
-      setIsCapabilitiesVisible(true);
       setIsTestimonialVisible(true);
       return;
     }
@@ -103,7 +74,6 @@ function AboutSection({ data }) {
     createTrigger(headerRef, setIsHeaderVisible);
     createTrigger(visualCardRef, setIsVisualVisible);
     createTrigger(tabsRef, setIsTabsVisible);
-    createTrigger(capabilitiesRef, setIsCapabilitiesVisible);
     createTrigger(testimonialRef, setIsTestimonialVisible);
 
     // Safety timeout: ensure everything is visible after 1.2s
@@ -111,7 +81,6 @@ function AboutSection({ data }) {
       setIsHeaderVisible(true);
       setIsVisualVisible(true);
       setIsTabsVisible(true);
-      setIsCapabilitiesVisible(true);
       setIsTestimonialVisible(true);
     }, 1200);
 
@@ -353,50 +322,38 @@ function AboutSection({ data }) {
           </div>
 
           {/* ------------------------------------------------------------------
-              RIGHT COLUMN: Bespoke Architectural Capabilities Matrix
+              RIGHT COLUMN: Executive Founder's Vision Anchor
               ------------------------------------------------------------------ */}
           <div className="sitc-about-details-col">
-            {/* Core Capabilities Showcase: Clean, Simple Brochure-Aligned Structure */}
-            <div
-              ref={capabilitiesRef}
-              className={`sitc-about-capabilities-card ${isCapabilitiesVisible ? 'is-visible' : ''}`}
-            >
-              <div className="sitc-capabilities-header">
-                <h3 className="sitc-capabilities-title">
-                  Our <span className="sitc-capabilities-title--gold">Core Services</span>
-                </h3>
-              </div>
-
-              <div className="sitc-capabilities-list">
-                {capabilitiesList.map((cap) => (
-                  <div key={cap.id || cap.title} className="sitc-cap-item">
-                    <div className="sitc-cap-item__icon-wrap">
-                      <CheckCircle2 size={16} className="sitc-cap-item__icon" />
-                    </div>
-                    <div className="sitc-cap-item__body">
-                      <h4 className="sitc-cap-item__title">{cap.title}</h4>
-                      {cap.detail && <p className="sitc-cap-item__detail">{cap.detail}</p>}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Bottom Executive Testimonial Anchor: Founder's Vision */}
+            {/* Executive Testimonial Anchor: Founder's Vision */}
             <div ref={testimonialRef} className={`sitc-about-testimonial-card ${isTestimonialVisible ? 'is-visible' : ''}`}>
+              <div className="sitc-testimonial-glow" aria-hidden="true" />
+              <div className="sitc-testimonial-watermark" aria-hidden="true">&ldquo;</div>
+
               <div className="sitc-testimonial-header">
-                <div className="sitc-testimonial-tag">
-                  <Quote size={12} />
-                  <span>FOUNDER’S VISION & COMMITMENT</span>
+                <div className="sitc-testimonial-kicker">
+                  <span className="sitc-testimonial-kicker__line" aria-hidden="true" />
+                  <span>FOUNDER’S VISION &amp; COMMITMENT</span>
                 </div>
+                <span className="sitc-testimonial-est">EST. 2003</span>
               </div>
 
               <blockquote className="sitc-testimonial-quote">
-                “Our vision and dream is to become Gujarat’s foremost and most promising transport service with cutting-edge digital technology, delivering reliability, speed, and value every single time.”
-                <footer style={{ marginTop: '0.85rem', fontSize: '0.82rem', fontWeight: 800, color: '#E8B94F', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-                  — Menand Balubhai Odedara, Founder
-                </footer>
+                <p className="sitc-testimonial-quote__text">
+                  “Our vision and dream is to become Gujarat’s foremost and most promising transport service with cutting-edge digital technology, delivering reliability, speed, and value every single time.”
+                </p>
               </blockquote>
+
+              <footer className="sitc-testimonial-footer">
+                <div className="sitc-testimonial-author">
+                  <div className="sitc-testimonial-monogram" aria-hidden="true">MO</div>
+                  <div className="sitc-testimonial-author-meta">
+                    <span className="sitc-testimonial-name">Menand Balubhai Odedara</span>
+                    <span className="sitc-testimonial-role">Founder &bull; SRTC Supply Chain Pvt. Ltd.</span>
+                  </div>
+                </div>
+                <span className="sitc-testimonial-region">GUJARAT &bull; INDIA</span>
+              </footer>
             </div>
           </div>
         </div>

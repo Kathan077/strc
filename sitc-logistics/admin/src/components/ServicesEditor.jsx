@@ -2,12 +2,17 @@ import React, { useState, useEffect } from 'react';
 import { Save, Plus, Trash2, Loader2, Truck } from 'lucide-react';
 import ImageUploader from './ImageUploader';
 
+const ICON_OPTIONS = ['Truck', 'Warehouse', 'Layers', 'ShieldCheck', 'Package', 'Gauge'];
+
 export default function ServicesEditor({ initialData, onSave, isSaving }) {
   const [data, setData] = useState(
     initialData || {
-      kicker: '',
-      title: '',
+      kicker: 'OUR SERVICES',
+      title: 'Complete Logistics Solutions for Your Business',
       subtitle: '',
+      backgroundImage:
+        'https://res.cloudinary.com/jfikn4yf/image/upload/v1795418239/srtc_logistics/xktwnslisrdiqjzokwak.jpg',
+      footerTagline: 'MOVING BUSINESS FORWARD SINCE 2003',
       serviceCards: [],
     }
   );
@@ -34,15 +39,17 @@ export default function ServicesEditor({ initialData, onSave, isSaving }) {
   };
 
   const addCard = () => {
+    const nextNum = String((data.serviceCards?.length || 0) + 1).padStart(2, '0');
     const newCard = {
       id: `service-${Date.now()}`,
-      category: 'Linehaul Special',
-      title: 'New Transport Category',
-      description: 'Dedicated high-capacity transportation solutions engineered for enterprise clients.',
-      badge: 'SRTC-CUSTOM-SPEC',
-      image: '',
-      specs: ['Pre-Planned Corridors', 'Dedicated GPS'],
-      ctaText: 'Explore System Spec',
+      category: `SERVICE ${nextNum}`,
+      title: 'New Logistics Service',
+      description: 'Dedicated transportation and supply chain solutions engineered for enterprise clients.',
+      badge: `SERVICE ${nextNum}`,
+      icon: 'Truck',
+      image: '/images/services/service-truck-1.jpg',
+      specs: ['Dedicated Fleet', 'Reliable Delivery'],
+      ctaText: 'Explore Service',
       ctaLink: '/services',
     };
     setData({ ...data, serviceCards: [...data.serviceCards, newCard] });
@@ -69,10 +76,10 @@ export default function ServicesEditor({ initialData, onSave, isSaving }) {
       >
         <div>
           <h2 style={{ fontSize: '1.3rem', fontWeight: 800, color: 'var(--navy-primary)' }}>
-            Multi-Modal Services & Fleet Grid
+            Homepage 5-Service Coverflow Showcase
           </h2>
           <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: '2px' }}>
-            Configure headings, top 3 flagship transport cards (FTL, PTL, Warehousing), and specialized industrial container pods.
+            Configure the dark panoramic backdrop, headings, and the 5 core service cards displayed in the auto-rotating homepage carousel.
           </p>
         </div>
         <div style={{ display: 'flex', gap: '12px' }}>
@@ -113,7 +120,7 @@ export default function ServicesEditor({ initialData, onSave, isSaving }) {
         </div>
       </div>
 
-      <div style={{ marginBottom: '26px' }}>
+      <div style={{ marginBottom: '20px' }}>
         <label className="input-label">Subtitle Description</label>
         <textarea
           rows={2}
@@ -121,6 +128,29 @@ export default function ServicesEditor({ initialData, onSave, isSaving }) {
           onChange={(e) => handleFieldChange('subtitle', e.target.value)}
           className="input-field"
         />
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '18px', marginBottom: '26px', alignItems: 'end' }}>
+        <div>
+          <ImageUploader
+            label="Section Panoramic Dark Backdrop Image"
+            value={
+              data.backgroundImage ||
+              'https://res.cloudinary.com/jfikn4yf/image/upload/v1795418239/srtc_logistics/xktwnslisrdiqjzokwak.jpg'
+            }
+            onChange={(val) => handleFieldChange('backgroundImage', val)}
+          />
+        </div>
+        <div>
+          <label className="input-label">Bottom-Right Footer Tagline</label>
+          <input
+            type="text"
+            value={data.footerTagline || ''}
+            onChange={(e) => handleFieldChange('footerTagline', e.target.value)}
+            className="input-field"
+            placeholder="MOVING BUSINESS FORWARD SINCE 2003"
+          />
+        </div>
       </div>
 
       {/* Cards List */}
@@ -178,9 +208,9 @@ export default function ServicesEditor({ initialData, onSave, isSaving }) {
               </button>
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px', marginBottom: '14px' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gap: '16px', marginBottom: '14px' }}>
               <div>
-                <label className="input-label">Card Title</label>
+                <label className="input-label">Service Title</label>
                 <input
                   type="text"
                   value={card.title || ''}
@@ -189,13 +219,27 @@ export default function ServicesEditor({ initialData, onSave, isSaving }) {
                 />
               </div>
               <div>
-                <label className="input-label">Category / Badge Serial</label>
+                <label className="input-label">Step Tag (e.g. SERVICE 01)</label>
                 <input
                   type="text"
                   value={card.badge || ''}
                   onChange={(e) => handleCardChange(cIndex, 'badge', e.target.value)}
                   className="input-field"
                 />
+              </div>
+              <div>
+                <label className="input-label">Card Icon</label>
+                <select
+                  value={card.icon || 'Truck'}
+                  onChange={(e) => handleCardChange(cIndex, 'icon', e.target.value)}
+                  className="input-field"
+                >
+                  {ICON_OPTIONS.map((opt) => (
+                    <option key={opt} value={opt}>
+                      {opt}
+                    </option>
+                  ))}
+                </select>
               </div>
             </div>
 
@@ -209,10 +253,10 @@ export default function ServicesEditor({ initialData, onSave, isSaving }) {
               />
             </div>
 
-            {/* Optional Image for Flagship Cards */}
+            {/* Carousel Top Card Photograph */}
             <div style={{ marginBottom: '14px' }}>
               <ImageUploader
-                label="Card Image (Optional - For Top 3 Flagship Cards)"
+                label="Card Photograph (Top Coverflow Image)"
                 value={card.image}
                 onChange={(val) => handleCardChange(cIndex, 'image', val)}
               />

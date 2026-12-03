@@ -64,12 +64,19 @@ const HomepageContentSchema = new mongoose.Schema(
       ],
     },
     services: {
-      kicker: { type: String, default: 'PRECISION SERVICES & SPECIALIZED FLEET' },
-      title: { type: String, default: 'Integrated Logistics Infrastructure' },
+      kicker: { type: String, default: 'OUR SERVICES' },
+      title: { type: String, default: 'Complete Logistics Solutions for Your Business' },
       subtitle: {
         type: String,
-        default: 'Purpose-built transportation solutions engineered for critical industries across India.',
+        default:
+          'From transportation to warehousing, we deliver integrated logistics solutions designed to keep your business moving safely, efficiently and reliably.',
       },
+      backgroundImage: {
+        type: String,
+        default:
+          'https://res.cloudinary.com/jfikn4yf/image/upload/v1795418239/srtc_logistics/xktwnslisrdiqjzokwak.jpg',
+      },
+      footerTagline: { type: String, default: 'MOVING BUSINESS FORWARD SINCE 2003' },
       serviceCards: [
         {
           id: { type: String, default: '' },
@@ -77,9 +84,10 @@ const HomepageContentSchema = new mongoose.Schema(
           title: { type: String, default: '' },
           description: { type: String, default: '' },
           badge: { type: String, default: '' },
+          icon: { type: String, default: 'Truck' },
           image: { type: String, default: '' },
           specs: [{ type: String }],
-          ctaText: { type: String, default: 'View Service Details' },
+          ctaText: { type: String, default: 'Explore Service' },
           ctaLink: { type: String, default: '/services' },
         },
       ],

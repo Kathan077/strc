@@ -9,7 +9,7 @@ function CodedTruckRealistic({ isDipper = false }) {
   const containerRef = useRef(null);
   const [isInView, setIsInView] = useState(true);
 
-  // Auto-pause heavy GPU SVG animations when truck is offscreen
+  // Pause GPU animations when offscreen
   useEffect(() => {
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver(
@@ -26,17 +26,17 @@ function CodedTruckRealistic({ isDipper = false }) {
     };
   }, []);
 
-  // 28 Vertical corrugation ribs for the 40ft container (100% untouched)
-  const containerRibs = Array.from({ length: 28 }, (_, i) => 105 + i * 28);
+  // 28 Vertical 3D corrugated steel ribs across 40ft container
+  const containerRibs = Array.from({ length: 28 }, (_, i) => 106 + i * 28);
 
-  // Wheel configurations (6 Axles: 3 Trailer + 2 Tractor Drive + 1 Tractor Steer)
+  // 6 Heavy Commercial Axles (3 Trailer + 2 Drive + 1 Steer)
   const wheelPositions = [
-    { cx: 160, cy: 372 }, // Trailer Axle 1 (100% Untouched)
-    { cx: 250, cy: 372 }, // Trailer Axle 2 (100% Untouched)
-    { cx: 340, cy: 372 }, // Trailer Axle 3 (100% Untouched)
-    { cx: 975, cy: 372 }, // Tractor Drive Axle 1 (Tandem)
-    { cx: 1065, cy: 372 }, // Tractor Drive Axle 2 (Tandem)
-    { cx: 1230, cy: 372 }, // Tractor Steer Axle (Centered in front steer wheel well)
+    { cx: 158, cy: 368, r: 36 },
+    { cx: 244, cy: 368, r: 36 },
+    { cx: 330, cy: 368, r: 36 },
+    { cx: 970, cy: 368, r: 36 },
+    { cx: 1058, cy: 368, r: 36 },
+    { cx: 1226, cy: 368, r: 36 },
   ];
 
   return (
@@ -45,1170 +45,865 @@ function CodedTruckRealistic({ isDipper = false }) {
       className={`sitc-coded-truck-wrap ${isDipper ? 'is-dipper-active' : ''} ${!isInView ? 'is-truck-paused' : ''}`}
     >
       <svg
-        viewBox="0 0 1440 450"
+        viewBox="0 0 1440 445"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className="sitc-truck-svg"
         aria-label="SRTC Logistics Heavy Commercial Highway Container Truck"
       >
         <defs>
-          {/* ===============================================================
-              INLINE ANIMATION STYLES (Self-contained, cross-browser bulletproof)
-              =============================================================== */}
           <style>{`
             .is-truck-paused * {
               animation-play-state: paused !important;
             }
-            @keyframes sitcWheelSpinClockwise {
+            @keyframes srtcWheelSpin {
               0% { transform: rotate(0deg); }
               100% { transform: rotate(360deg); }
             }
-            .sitc-wheel-spin {
-              animation: sitcWheelSpinClockwise 0.8s linear infinite;
+            .srtc-wheel-rotator {
+              animation: srtcWheelSpin 0.85s linear infinite;
               transform-box: view-box;
             }
-            @keyframes sitcHighwayDashScroll {
+            @keyframes srtcAsphaltDash {
               0% { stroke-dashoffset: 0; }
-              100% { stroke-dashoffset: 240px; }
+              100% { stroke-dashoffset: 220px; }
             }
-            .sitc-highway-road-dashes {
-              animation: sitcHighwayDashScroll 0.8s linear infinite;
+            .srtc-road-markings {
+              animation: srtcAsphaltDash 0.85s linear infinite;
             }
-            .sitc-highway-shoulder-dashes {
-              animation: sitcHighwayDashScroll 0.8s linear infinite;
-            }
-            @keyframes sitcAirflowSpeedStreak {
-              0% { stroke-dashoffset: 0; }
-              100% { stroke-dashoffset: 480px; }
-            }
-            .sitc-speed-streak-1 { animation: sitcAirflowSpeedStreak 0.7s linear infinite; }
-            .sitc-speed-streak-2 { animation: sitcAirflowSpeedStreak 0.9s linear infinite; }
-            .sitc-speed-streak-3 { animation: sitcAirflowSpeedStreak 0.55s linear infinite; }
-            @keyframes sitcDustPlume {
-              0% {
-                transform: translate(0, 0) scale(0.6);
-                opacity: 0;
-              }
-              20% {
-                opacity: 0.55;
-              }
-              60% {
-                opacity: 0.35;
-                transform: translate(-35px, -6px) scale(1.35);
-              }
-              100% {
-                transform: translate(-75px, -12px) scale(2.2);
-                opacity: 0;
-              }
-            }
-            .sitc-dust-puff {
-              animation: sitcDustPlume 0.9s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
-              transform-box: view-box;
-              transform-origin: center center;
-            }
-            .sitc-dust-puff-1 { animation-delay: 0s; }
-            .sitc-dust-puff-2 { animation-delay: 0.22s; }
-            .sitc-dust-puff-3 { animation-delay: 0.45s; }
-            .sitc-dust-puff-4 { animation-delay: 0.68s; }
-            .sitc-dust-tractor-1 { animation-delay: 0.15s; }
-            .sitc-dust-tractor-2 { animation-delay: 0.58s; }
-            @keyframes sitcRoadDroplet {
-              0% { transform: translate(0, 0); opacity: 0.8; }
-              100% { transform: translate(-60px, -4px); opacity: 0; }
-            }
-            .sitc-spray-drop {
-              animation: sitcRoadDroplet 0.45s linear infinite;
-              transform-box: view-box;
-            }
-            .sitc-spray-drop-1 { animation-delay: 0s; }
-            .sitc-spray-drop-2 { animation-delay: 0.15s; }
-            .sitc-spray-drop-3 { animation-delay: 0.3s; }
-            @keyframes sitcChassisMicroRumble {
+            @keyframes srtcChassisBreath {
               0%, 100% { transform: translateY(0); }
-              50% { transform: translateY(-0.45px); }
+              50% { transform: translateY(-0.35px); }
             }
-            .sitc-truck-cruising-body {
-              animation: sitcChassisMicroRumble 0.22s ease-in-out infinite;
-              transform-origin: center center;
+            .srtc-truck-sprung-body {
+              animation: srtcChassisBreath 0.28s ease-in-out infinite;
             }
           `}</style>
 
           {/* ===============================================================
-              GRADIENTS & FILTERS
+              AUTOMOTIVE STUDIO GRADIENTS & OPTICAL SHADERS
               =============================================================== */}
-          {/* Prime Mover Cabin Deep Navy Automotive Metallic Gradient */}
-          <linearGradient id="cabMetallicNavy" x1="0%" y1="0%" x2="100%" y2="80%">
-            <stop offset="0%" stopColor="#1E527B" />
-            <stop offset="25%" stopColor="#0F3859" />
-            <stop offset="60%" stopColor="#0B2F4A" />
-            <stop offset="90%" stopColor="#072033" />
-            <stop offset="100%" stopColor="#03111C" />
+
+          {/* Studio Asphalt Road Ribbon Fade at Edges */}
+          <linearGradient id="asphaltRoadGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#08131E" stopOpacity="0" />
+            <stop offset="8%" stopColor="#0B1928" stopOpacity="0.96" />
+            <stop offset="50%" stopColor="#0F2033" stopOpacity="1" />
+            <stop offset="92%" stopColor="#0B1928" stopOpacity="0.96" />
+            <stop offset="100%" stopColor="#08131E" stopOpacity="0" />
           </linearGradient>
 
-          {/* Cabin Side Panel Highlight (Adds 3D Curvature to Doors & Cab Wall) */}
-          <linearGradient id="cabPanelShading" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#1B4D73" />
-            <stop offset="35%" stopColor="#0B2F4A" />
-            <stop offset="80%" stopColor="#061D2E" />
-            <stop offset="100%" stopColor="#030E17" />
+          <linearGradient id="asphaltSurfaceDepth" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#1E2D3D" />
+            <stop offset="22%" stopColor="#0F1B29" />
+            <stop offset="75%" stopColor="#08121C" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
           </linearGradient>
 
-          {/* High-Roof Aerodynamic Wind Deflector Crown Gradient */}
-          <linearGradient id="roofDeflectorGrad" x1="0%" y1="100%" x2="0%" y2="0%">
-            <stop offset="0%" stopColor="#072033" />
-            <stop offset="50%" stopColor="#0B2F4A" />
-            <stop offset="100%" stopColor="#1E5D8E" />
-          </linearGradient>
-
-          {/* Heavy Commercial Bumper Metallic Industrial Charcoal */}
-          <linearGradient id="bumperIndustrialGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#1E293B" />
-            <stop offset="35%" stopColor="#0F172A" />
-            <stop offset="100%" stopColor="#020617" />
-          </linearGradient>
-
-          {/* Acoustic Tinted Automotive Windshield Glass */}
-          <linearGradient id="windshieldGlassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#081E2E" stopOpacity="0.96" />
-            <stop offset="45%" stopColor="#0E324C" stopOpacity="0.9" />
-            <stop offset="85%" stopColor="#051622" stopOpacity="0.98" />
-            <stop offset="100%" stopColor="#020A10" stopOpacity="1" />
-          </linearGradient>
-
-          {/* Windshield Daylight Glare Reflection Streak */}
-          <linearGradient id="windshieldStreakGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.65" />
-            <stop offset="28%" stopColor="#FFFFFF" stopOpacity="0.5" />
-            <stop offset="60%" stopColor="#38BDF8" stopOpacity="0.15" />
-            <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
-          </linearGradient>
-
-          {/* Side Driver Window Glass Tint */}
-          <linearGradient id="sideWindowGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#0D2E47" />
-            <stop offset="55%" stopColor="#072033" />
-            <stop offset="100%" stopColor="#020A10" />
-          </linearGradient>
-
-          {/* Ultra-Reflective Polished Chrome (Louvers, Mirrors, Door Handles) */}
-          <linearGradient id="chromeUltraGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="25%" stopColor="#F1F5F9" />
-            <stop offset="48%" stopColor="#CBD5E1" />
-            <stop offset="52%" stopColor="#94A3B8" />
-            <stop offset="78%" stopColor="#E2E8F0" />
-            <stop offset="100%" stopColor="#64748B" />
-          </linearGradient>
-
-          {/* Golden Fleet Corporate Accent Pinstripe */}
-          <linearGradient id="goldSpeedlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#D97706" />
-            <stop offset="50%" stopColor="#E8B94F" />
-            <stop offset="100%" stopColor="#FDE68A" />
-          </linearGradient>
-
-          {/* White Container Fluted Steel Panel Gradient (Untouched) */}
-          <linearGradient id="containerWhiteGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#FFFFFF" />
-            <stop offset="15%" stopColor="#FAFAFC" />
-            <stop offset="85%" stopColor="#F1F5F9" />
-            <stop offset="100%" stopColor="#E2E8F0" />
-          </linearGradient>
-
-          {/* Container Rails & Hardware Deep Navy (Untouched) */}
-          <linearGradient id="containerRailGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#071F33" />
-            <stop offset="50%" stopColor="#0B2F4A" />
-            <stop offset="100%" stopColor="#071F33" />
-          </linearGradient>
-
-          {/* Polished Aluminum Fuel Tank Gradient (Untouched) */}
-          <linearGradient id="fuelTankGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#CBD5E1" />
-            <stop offset="25%" stopColor="#FFFFFF" />
-            <stop offset="55%" stopColor="#94A3B8" />
-            <stop offset="85%" stopColor="#64748B" />
-            <stop offset="100%" stopColor="#334155" />
-          </linearGradient>
-
-          {/* Alcoa Polished Alloy Rim Metallic Radial */}
-          <radialGradient id="alloyRimGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#F8FAFC" />
-            <stop offset="45%" stopColor="#E2E8F0" />
-            <stop offset="75%" stopColor="#94A3B8" />
-            <stop offset="100%" stopColor="#64748B" />
-          </radialGradient>
-
-          {/* Heavy Radial Highway Tire Rubber */}
-          <radialGradient id="tireRubberGrad" cx="50%" cy="50%" r="50%">
-            <stop offset="55%" stopColor="#1E293B" />
-            <stop offset="85%" stopColor="#0F172A" />
-            <stop offset="100%" stopColor="#020617" />
-          </radialGradient>
-
-          {/* Highway Road Dust Plume Gradient */}
-          <radialGradient id="dustCloudGrad" cx="60%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#CBD5E1" stopOpacity="0.45" />
-            <stop offset="45%" stopColor="#94A3B8" stopOpacity="0.25" />
-            <stop offset="80%" stopColor="#94A3B8" stopOpacity="0.08" />
-            <stop offset="100%" stopColor="#94A3B8" stopOpacity="0" />
-          </radialGradient>
-
-          {/* Headlight Low-Beam Light Cone */}
-          <linearGradient id="headlightLowBeamGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.85" />
-            <stop offset="15%" stopColor="#E0F2FE" stopOpacity="0.65" />
-            <stop offset="55%" stopColor="#38BDF8" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
-          </linearGradient>
-
-          {/* Headlight High-Beam Dipper Cone */}
-          <linearGradient id="dipperBeamGrad" x1="0%" y1="50%" x2="100%" y2="50%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="1" />
-            <stop offset="12%" stopColor="#FFF1A8" stopOpacity="0.95" />
-            <stop offset="35%" stopColor="#E8B94F" stopOpacity="0.75" />
-            <stop offset="65%" stopColor="#38BDF8" stopOpacity="0.4" />
-            <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
-          </linearGradient>
-
-          {/* Headlight Road Reflection Glow */}
-          <radialGradient id="roadLightPuddleGrad" cx="20%" cy="50%" r="80%">
-            <stop offset="0%" stopColor="#FFF1A8" stopOpacity={isDipper ? '0.75' : '0.35'} />
-            <stop offset="40%" stopColor="#38BDF8" stopOpacity={isDipper ? '0.45' : '0.15'} />
-            <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
-          </radialGradient>
-
-          {/* Soft Ground Ambient Occlusion Shadow */}
-          <radialGradient id="wheelGroundShadow" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#0B2F4A" stopOpacity="0.6" />
-            <stop offset="50%" stopColor="#0F172A" stopOpacity="0.35" />
-            <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-          </radialGradient>
-
-          {/* Projector Lens Glow Filter */}
-          <filter id="lensGlowFilter" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation={isDipper ? '10' : '4'} result="glow" />
+          {/* Soft Contact Ambient Occlusion Filters */}
+          <filter id="heavyAOBlur" x="-15%" y="-80%" width="130%" height="260%">
+            <feGaussianBlur stdDeviation="5.5" />
+          </filter>
+          <filter id="tireContactBlur" x="-30%" y="-80%" width="160%" height="260%">
+            <feGaussianBlur stdDeviation="3.5" />
+          </filter>
+          <filter id="beamSoftBlur" x="-25%" y="-35%" width="150%" height="170%">
+            <feGaussianBlur stdDeviation={isDipper ? '14' : '9'} />
+          </filter>
+          <filter id="ledCoreGlow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation={isDipper ? '6' : '3'} result="glow" />
             <feMerge>
               <feMergeNode in="glow" />
               <feMergeNode in="SourceGraphic" />
             </feMerge>
           </filter>
+
+          {/* Royal Deep Navy Automotive Clearcoat Paint (3-Tone Metallic Sky-to-Horizon) */}
+          <linearGradient id="containerRoyalNavy" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#1D507A" />
+            <stop offset="14%" stopColor="#103B60" />
+            <stop offset="52%" stopColor="#0B2F4A" />
+            <stop offset="86%" stopColor="#072136" />
+            <stop offset="100%" stopColor="#041422" />
+          </linearGradient>
+
+          {/* Specular Clearcoat Reflection Sheen Across Container & Cab */}
+          <linearGradient id="clearcoatSkySheen" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.16" />
+            <stop offset="35%" stopColor="#BAE6FD" stopOpacity="0.06" />
+            <stop offset="65%" stopColor="#071F33" stopOpacity="0" />
+            <stop offset="100%" stopColor="#E8B94F" stopOpacity="0.05" />
+          </linearGradient>
+
+          {/* Soft Contrast Scrim Behind Container Typography */}
+          <radialGradient id="containerTextScrim" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#041524" stopOpacity="0.68" />
+            <stop offset="55%" stopColor="#051B2E" stopOpacity="0.42" />
+            <stop offset="100%" stopColor="#051B2E" stopOpacity="0" />
+          </radialGradient>
+
+          {/* Prime Mover Sculpted Clearcoat Body */}
+          <linearGradient id="volvoCabClearcoat" x1="15%" y1="0%" x2="85%" y2="100%">
+            <stop offset="0%" stopColor="#266191" />
+            <stop offset="18%" stopColor="#16466F" />
+            <stop offset="50%" stopColor="#0B2F4A" />
+            <stop offset="82%" stopColor="#061D30" />
+            <stop offset="100%" stopColor="#03101B" />
+          </linearGradient>
+
+          {/* Aerodynamic Roof Crown Specular Highlight */}
+          <linearGradient id="roofCrownGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#60A5FA" stopOpacity="0.45" />
+            <stop offset="28%" stopColor="#1D5482" stopOpacity="0.95" />
+            <stop offset="75%" stopColor="#0B2F4A" />
+            <stop offset="100%" stopColor="#051726" />
+          </linearGradient>
+
+          {/* Sculpted Side Skirt & Lower Trim Graphite */}
+          <linearGradient id="aeroSkirtGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#133F63" />
+            <stop offset="30%" stopColor="#09263D" />
+            <stop offset="85%" stopColor="#041320" />
+            <stop offset="100%" stopColor="#020A12" />
+          </linearGradient>
+
+          {/* Smoked Automotive Acoustic Glass */}
+          <linearGradient id="automotiveGlass" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#10293D" />
+            <stop offset="40%" stopColor="#071826" />
+            <stop offset="85%" stopColor="#030C14" />
+            <stop offset="100%" stopColor="#010508" />
+          </linearGradient>
+
+          {/* Soft Glass Sky Reflection Gradient */}
+          <linearGradient id="glassSkyReflection" x1="0%" y1="0%" x2="100%" y2="80%">
+            <stop offset="0%" stopColor="#E0F2FE" stopOpacity="0.34" />
+            <stop offset="35%" stopColor="#7DD3FC" stopOpacity="0.14" />
+            <stop offset="75%" stopColor="#FFFFFF" stopOpacity="0.02" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+          </linearGradient>
+
+          {/* Brushed Metallic Gold Gradient (Matching srtc-logo.png) */}
+          <linearGradient id="srtcBrushedGold" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#FFF3B8" />
+            <stop offset="32%" stopColor="#E8B94F" />
+            <stop offset="68%" stopColor="#C9962B" />
+            <stop offset="100%" stopColor="#F5D77F" />
+          </linearGradient>
+
+          {/* Satin Chrome Hardware */}
+          <linearGradient id="satinChrome" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#F8FAFC" />
+            <stop offset="30%" stopColor="#CBD5E1" />
+            <stop offset="55%" stopColor="#64748B" />
+            <stop offset="80%" stopColor="#E2E8F0" />
+            <stop offset="100%" stopColor="#475569" />
+          </linearGradient>
+
+          {/* Cylindrical Polished Aluminum Fuel Tank */}
+          <linearGradient id="aluminumCylinder" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#64748B" />
+            <stop offset="18%" stopColor="#E2E8F0" />
+            <stop offset="32%" stopColor="#FFFFFF" />
+            <stop offset="55%" stopColor="#94A3B8" />
+            <stop offset="82%" stopColor="#475569" />
+            <stop offset="100%" stopColor="#1E293B" />
+          </linearGradient>
+
+          {/* Industrial Bumper Graphite */}
+          <linearGradient id="bumperGraphite" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#263445" />
+            <stop offset="28%" stopColor="#121C27" />
+            <stop offset="80%" stopColor="#091018" />
+            <stop offset="100%" stopColor="#03060A" />
+          </linearGradient>
+
+          {/* 3D Tire Rubber Depth */}
+          <radialGradient id="rubberTireSidewall" cx="50%" cy="50%" r="50%">
+            <stop offset="58%" stopColor="#18222F" />
+            <stop offset="78%" stopColor="#0F1722" />
+            <stop offset="93%" stopColor="#070B11" />
+            <stop offset="100%" stopColor="#020407" />
+          </radialGradient>
+
+          {/* Forged Alcoa Deep-Dish Wheel Alloy */}
+          <radialGradient id="alcoaDishOuter" cx="50%" cy="46%" r="52%">
+            <stop offset="0%" stopColor="#475569" />
+            <stop offset="48%" stopColor="#94A3B8" />
+            <stop offset="76%" stopColor="#E2E8F0" />
+            <stop offset="90%" stopColor="#CBD5E1" />
+            <stop offset="100%" stopColor="#64748B" />
+          </radialGradient>
+
+          <radialGradient id="alcoaCenterCap" cx="42%" cy="38%" r="60%">
+            <stop offset="0%" stopColor="#FFFFFF" />
+            <stop offset="45%" stopColor="#CBD5E1" />
+            <stop offset="85%" stopColor="#64748B" />
+            <stop offset="100%" stopColor="#334155" />
+          </radialGradient>
+
+          {/* Static Overhead Lighting Rim Overlay (Stays Stationary While Tire Spins) */}
+          <linearGradient id="wheelArchShadowOverlay" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#02060B" stopOpacity="0.88" />
+            <stop offset="32%" stopColor="#02060B" stopOpacity="0.35" />
+            <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0.08" />
+            <stop offset="100%" stopColor="#02060B" stopOpacity="0.22" />
+          </linearGradient>
+
+          {/* Volumetric Headlight Beam Cone */}
+          <linearGradient id="ledBeamSoftCone" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stopColor={isDipper ? '#FFFBEB' : '#E0F2FE'} stopOpacity={isDipper ? '0.92' : '0.62'} />
+            <stop offset="28%" stopColor={isDipper ? '#FDE68A' : '#7DD3FC'} stopOpacity={isDipper ? '0.45' : '0.24'} />
+            <stop offset="70%" stopColor="#38BDF8" stopOpacity={isDipper ? '0.14' : '0.06'} />
+            <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
+          </linearGradient>
+
+          <radialGradient id="roadHeadlightReflection" cx="15%" cy="50%" r="85%">
+            <stop offset="0%" stopColor={isDipper ? '#FEF3C7' : '#BAE6FD'} stopOpacity={isDipper ? '0.55' : '0.28'} />
+            <stop offset="50%" stopColor="#38BDF8" stopOpacity={isDipper ? '0.2' : '0.08'} />
+            <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
+          </radialGradient>
+
+          {/* ClipPaths for Clean Glass & Cabin Reflections */}
+          <clipPath id="windshieldClip">
+            <path d="M 1244,106 L 1286,214 C 1288,219 1283,222 1274,222 L 1218,222 C 1212,182 1208,144 1204,106 Z" />
+          </clipPath>
+          <clipPath id="sideDoorWindowClip">
+            <path d="M 1036,112 L 1196,112 L 1208,186 C 1208,191 1203,194 1193,194 L 1162,194 L 1146,182 L 1036,182 Z" />
+          </clipPath>
+          <clipPath id="containerBodyClip">
+            <rect x="64" y="92" width="846" height="236" rx="3" />
+          </clipPath>
+          <clipPath id="cabBodyClip">
+            <path d="M 914,94 C 955,80 1045,76 1148,76 L 1228,78 C 1248,80 1258,88 1265,104 L 1294,208 C 1300,226 1303,246 1303,268 L 1303,320 L 1286,358 L 1276,358 L 1272,334 C 1268,304 1249,294 1226,294 C 1202,294 1184,306 1179,334 L 1174,326 L 914,326 Z" />
+          </clipPath>
         </defs>
 
         {/* ===================================================================
-            LAYER 0: HIGHWAY ROAD SURFACE, SCENIC MOTION & DASHED MARKINGS
-            (Animated in physical sync with wheel RPM for genuine driving feel)
+            LAYER 0: GROUNDED STUDIO ASPHALT STAGE & WET REFLECTIONS
             =================================================================== */}
-        {/* Subtle Atmospheric High-Speed Airflow Streaks in Background */}
-        <g id="highway-speed-streaks" opacity="0.32">
-          <line x1="-120" y1="65" x2="1560" y2="65" stroke="#38BDF8" strokeWidth="1" strokeDasharray="60 180" className="sitc-speed-streak-1" />
-          <line x1="-120" y1="82" x2="1560" y2="82" stroke="#CBD5E1" strokeWidth="0.8" strokeDasharray="40 220" className="sitc-speed-streak-2" />
-          <line x1="-120" y1="398" x2="1560" y2="398" stroke="#38BDF8" strokeWidth="1.2" strokeDasharray="50 150" className="sitc-speed-streak-3" />
-        </g>
-
-        {/* Solid Highway Guide Surface Line */}
-        <line
-          x1="-100"
-          y1="412"
-          x2="1540"
-          y2="412"
-          stroke="#E2E8F0"
-          strokeWidth="3"
-          strokeLinecap="round"
-        />
-
-        {/* High-Velocity Scrolling Highway Dashed Center Line */}
-        <line
-          x1="-100"
-          y1="412"
-          x2="1540"
-          y2="412"
-          stroke="#94A3B8"
-          strokeWidth="2.5"
-          strokeDasharray="45 35"
-          strokeLinecap="round"
-          className="sitc-highway-road-dashes"
-          opacity="0.85"
-        />
-
-        {/* Lower Shoulder Rumble Strip / Road Edge Markings */}
-        <line
-          x1="-100"
-          y1="417"
-          x2="1540"
-          y2="417"
-          stroke="#CBD5E1"
-          strokeWidth="1.2"
-          strokeDasharray="18 22"
-          strokeLinecap="round"
-          className="sitc-highway-shoulder-dashes"
-          opacity="0.6"
-        />
-
-        {/* Road Surface Light Puddle Illuminated by Headlights */}
-        <ellipse cx="1340" cy="412" rx="140" ry="14" fill="url(#roadLightPuddleGrad)" />
-
-        {/* ===================================================================
-            LAYER 1: VOLUMETRIC HEADLIGHT BEAM CONE
-            =================================================================== */}
-        <polygon
-          points="1295,335 1440,250 1440,412 1295,350"
-          fill="url(#headlightLowBeamGrad)"
-          opacity="0.75"
-        />
-
-        {isDipper && (
-          <g className="sitc-dipper-cone-burst">
-            <polygon
-              points="1295,330 1440,190 1440,432 1295,355"
-              fill="url(#dipperBeamGrad)"
-            />
-            <polygon
-              points="1295,336 1440,280 1440,365 1295,348"
-              fill="#FFFFFF"
-              opacity="0.9"
-            />
-          </g>
-        )}
-
-        {/* ===================================================================
-            LAYER 2: UNDERBODY GROUND SHADOWS & REALISTIC HIGHWAY DUST SPRAY
-            =================================================================== */}
-        <ellipse cx="710" cy="410" rx="630" ry="11" fill="url(#wheelGroundShadow)" opacity="0.65" />
-        <ellipse cx="1110" cy="410" rx="230" ry="13" fill="url(#wheelGroundShadow)" opacity="0.85" />
-
-        {wheelPositions.map((pos, idx) => (
-          <ellipse
-            key={`shadow-${idx}`}
-            cx={pos.cx}
-            cy="411"
-            rx="46"
-            ry="7.5"
-            fill="url(#wheelGroundShadow)"
-            opacity="0.95"
-          />
-        ))}
-
-        {/* -------------------------------------------------------------
-            AUTHENTIC HIGHWAY DUST & ROAD SPRAY PLUMES
-            (Subtle highway mist & road kick-up behind spinning tires)
-            ------------------------------------------------------------- */}
-        <g id="highway-road-dust">
-          {/* Dust Plumes Behind Trailer Wheels (x: 50 to 130) */}
-          <ellipse cx="105" cy="404" rx="14" ry="7" fill="url(#dustCloudGrad)" className="sitc-dust-puff sitc-dust-puff-1" />
-          <ellipse cx="118" cy="407" rx="11" ry="5.5" fill="url(#dustCloudGrad)" className="sitc-dust-puff sitc-dust-puff-2" />
-          <ellipse cx="94" cy="402" rx="16" ry="8" fill="url(#dustCloudGrad)" className="sitc-dust-puff sitc-dust-puff-3" />
-          <ellipse cx="126" cy="406" rx="12" ry="6" fill="url(#dustCloudGrad)" className="sitc-dust-puff sitc-dust-puff-4" />
-
-          {/* High-Velocity Droplets / Road Mist Streaks from Trailer Tires */}
-          <ellipse cx="98" cy="409" rx="3.5" ry="1.2" fill="#94A3B8" className="sitc-spray-drop sitc-spray-drop-1" />
-          <ellipse cx="88" cy="410.5" rx="4.5" ry="1" fill="#CBD5E1" className="sitc-spray-drop sitc-spray-drop-2" />
-          <ellipse cx="108" cy="408.5" rx="2.5" ry="1" fill="#94A3B8" className="sitc-spray-drop sitc-spray-drop-3" />
-
-          {/* Underbody Road Spray Behind Tractor Tandem Mudflaps */}
-          <ellipse cx="920" cy="405" rx="12" ry="6" fill="url(#dustCloudGrad)" className="sitc-dust-puff sitc-dust-tractor-1" />
-          <ellipse cx="932" cy="407" rx="10" ry="5" fill="url(#dustCloudGrad)" className="sitc-dust-puff sitc-dust-tractor-2" />
-        </g>
-
-        {/* ===================================================================
-            LAYER 3, 4, 5: TRUCK CHASSIS, CONTAINER & CABIN
-            (Subtle organic diesel chassis suspension micro-rumble)
-            =================================================================== */}
-        <g id="truck-main-cruising-body" className="sitc-truck-cruising-body">
-          {/* ===============================================================
-              LAYER 3: CHASSIS, FUEL TANK & TRAILER MECHANICALS (100% UNTOUCHED)
-              =============================================================== */}
-          {/* Heavy Steel I-Beam Chassis Rail */}
-          <rect x="80" y="325" width="840" height="14" fill="#071F33" rx="2" />
-          <line x1="80" y1="332" x2="920" y2="332" stroke="#1E3A54" strokeWidth="2" />
-
-          {/* Dual Jost-Style Landing Gear Legs */}
-          <g id="landing-gear">
-            <rect x="448" y="335" width="10" height="42" fill="#0B2F4A" rx="2" />
-            <rect x="466" y="335" width="10" height="42" fill="#071F33" rx="2" />
-            <line x1="448" y1="340" x2="476" y2="370" stroke="#1E4E79" strokeWidth="3" />
-            <rect x="442" y="374" width="22" height="6" fill="#1E293B" rx="1.5" />
-            <rect x="460" y="374" width="22" height="6" fill="#0F172A" rx="1.5" />
-          </g>
-
-          {/* Polished Aluminum Cylindrical Fuel Tank */}
-          <g id="diesel-fuel-tank">
-            <rect
-              x="510"
-              y="332"
-              width="125"
-              height="38"
-              rx="12"
-              fill="url(#fuelTankGrad)"
+        <g id="studio-asphalt-stage">
+          {/* Smooth Asphalt Road Strip */}
+          <mask id="roadRibbonMask">
+            <rect x="0" y="394" width="1440" height="50" fill="url(#asphaltRoadGrad)" />
+          </mask>
+          <g mask="url(#roadRibbonMask)">
+            <rect x="0" y="398" width="1440" height="46" fill="url(#asphaltSurfaceDepth)" />
+            {/* Horizon Curb Specular Highlight */}
+            <line x1="0" y1="398.5" x2="1440" y2="398.5" stroke="#334155" strokeWidth="1" opacity="0.7" />
+            {/* Animated Highway Lane Markings */}
+            <line
+              x1="-120"
+              y1="416"
+              x2="1560"
+              y2="416"
               stroke="#64748B"
-              strokeWidth="1.5"
+              strokeWidth="2"
+              strokeDasharray="48 42"
+              strokeLinecap="round"
+              className="srtc-road-markings"
+              opacity="0.55"
             />
-            <ellipse cx="522" cy="351" rx="10" ry="17" fill="#E2E8F0" stroke="#94A3B8" />
-            <ellipse cx="522" cy="351" rx="6" ry="12" fill="#CBD5E1" />
-            <rect x="540" y="330" width="5" height="42" fill="#0B2F4A" rx="1" />
-            <rect x="600" y="330" width="5" height="42" fill="#0B2F4A" rx="1" />
-            <rect x="580" y="327" width="9" height="6" fill="url(#chromeUltraGrad)" rx="1.5" />
           </g>
 
-          {/* Air Brake Pressure Reservoirs */}
-          <g id="air-tanks">
-            <rect x="655" y="336" width="60" height="18" rx="8" fill="url(#fuelTankGrad)" stroke="#475569" />
-            <rect x="670" y="334" width="3" height="22" fill="#0B2F4A" />
-            <rect x="700" y="334" width="3" height="22" fill="#0B2F4A" />
-          </g>
+          {/* Soft Road Surface Headlight Puddle */}
+          <ellipse cx="1335" cy="404" rx="125" ry="11" fill="url(#roadHeadlightReflection)" />
 
-          {/* Trailer Axles Composite Curved Mudguards */}
-          <path
-            d="M 105,372 C 105,322 170,320 200,320 L 310,320 C 340,320 405,322 405,372 L 392,372 C 392,332 340,330 310,330 L 200,330 C 170,330 118,332 118,372 Z"
-            fill="#071F33"
+          {/* Heavy Chassis Ambient Occlusion Shadow */}
+          <ellipse cx="685" cy="404" rx="615" ry="9" fill="#020810" opacity="0.78" filter="url(#heavyAOBlur)" />
+          <ellipse cx="1095" cy="404" rx="210" ry="11" fill="#020810" opacity="0.88" filter="url(#heavyAOBlur)" />
+
+          {/* Individual Tire Contact Patches */}
+          {wheelPositions.map((pos, idx) => (
+            <ellipse
+              key={`contact-${idx}`}
+              cx={pos.cx}
+              cy="404.5"
+              rx="40"
+              ry="4.5"
+              fill="#010408"
+              opacity="0.95"
+              filter="url(#tireContactBlur)"
+            />
+          ))}
+        </g>
+
+        {/* ===================================================================
+            LAYER 1: VOLUMETRIC SOFT-FEATHERED HEADLIGHT CONE
+            =================================================================== */}
+        <g id="volumetric-headlight-beams" filter="url(#beamSoftBlur)">
+          <polygon
+            points="1298,328 1448,262 1448,408 1298,346"
+            fill="url(#ledBeamSoftCone)"
           />
-          <rect x="100" y="358" width="6" height="26" fill="#0F172A" rx="1.5" />
-
-          {/* ===============================================================
-              LAYER 4: THE 40FT INTERMODAL SHIPPING CONTAINER (100% UNTOUCHED)
-              =============================================================== */}
-          <g id="intermodal-container">
-            {/* Main White Container Body Box */}
-            <rect
-              x="65"
-              y="95"
-              width="845"
-              height="234"
-              fill="url(#containerWhiteGrad)"
-              stroke="#CBD5E1"
-              strokeWidth="1.5"
+          {isDipper && (
+            <polygon
+              points="1298,322 1452,212 1452,425 1298,350"
+              fill="url(#ledBeamSoftCone)"
             />
+          )}
+        </g>
 
-            {/* 28 Vertical Corrugated Steel Ribs */}
+        {/* ===================================================================
+            LAYER 2, 3, 4: CHASSIS, 40FT SRTC CONTAINER & VOLVO FH CABIN
+            =================================================================== */}
+        <g id="truck-sprung-chassis" className="srtc-truck-sprung-body">
+          {/* ---------------------------------------------------------------
+              A. HEAVY TRAILER CHASSIS, LANDING GEAR & POLISHED TANKS
+              --------------------------------------------------------------- */}
+          {/* Steel Chassis I-Beam Rail */}
+          <rect x="68" y="324" width="852" height="12" fill="#04111D" rx="1.5" />
+          <line x1="70" y1="327" x2="918" y2="327" stroke="#1E496E" strokeWidth="1" opacity="0.6" />
+
+          {/* Trailer Rear Underrun Guard & Mudguard */}
+          <path
+            d="M 102,368 C 102,320 140,316 176,316 L 314,316 C 350,316 386,320 386,368 L 376,368 C 376,328 346,324 314,324 L 176,324 C 144,324 112,328 112,368 Z"
+            fill="#040D16"
+            stroke="#0F2D46"
+            strokeWidth="1"
+          />
+          <rect x="96" y="346" width="5" height="32" fill="#02060B" rx="1" />
+          <rect x="96" y="368" width="5" height="5" fill="#DC2626" />
+
+          {/* Dual Heavy Jost Landing Gear Legs */}
+          <g id="jost-landing-gear">
+            <rect x="442" y="334" width="9" height="44" fill="#06192B" rx="1.5" />
+            <rect x="462" y="334" width="9" height="44" fill="#09243B" rx="1.5" />
+            <line x1="444" y1="340" x2="469" y2="368" stroke="#163E5F" strokeWidth="2.5" />
+            <rect x="436" y="376" width="20" height="5" fill="#0E1722" rx="1" />
+            <rect x="456" y="376" width="20" height="5" fill="#182433" rx="1" />
+          </g>
+
+          {/* Twin Brushed Aluminum Cylindrical Fuel Tanks */}
+          <g id="aluminum-fuel-tanks">
+            <rect x="515" y="330" width="142" height="38" rx="10" fill="url(#aluminumCylinder)" stroke="#334155" strokeWidth="1" />
+            <ellipse cx="525" cy="349" rx="7" ry="17" fill="#CBD5E1" stroke="#475569" strokeWidth="0.8" />
+            <rect x="546" y="329" width="4.5" height="40" fill="#071B2C" rx="1" />
+            <rect x="618" y="329" width="4.5" height="40" fill="#071B2C" rx="1" />
+            <rect x="580" y="326" width="10" height="5" rx="1.5" fill="url(#satinChrome)" />
+
+            {/* Secondary Air Reservoir */}
+            <rect x="676" y="334" width="68" height="20" rx="8" fill="url(#aluminumCylinder)" stroke="#334155" strokeWidth="0.8" />
+            <rect x="692" y="333" width="3.5" height="22" fill="#071B2C" />
+            <rect x="722" y="333" width="3.5" height="22" fill="#071B2C" />
+          </g>
+
+          {/* ---------------------------------------------------------------
+              B. 40FT ROYAL-NAVY ISO STEEL CONTAINER WITH SRTC FALCON LIVERY
+              --------------------------------------------------------------- */}
+          <g id="srtc-40ft-container" clipPath="url(#containerBodyClip)">
+            {/* Base Deep Royal Navy Container Body */}
+            <rect x="64" y="92" width="846" height="236" fill="url(#containerRoyalNavy)" />
+
+            {/* 28 Realistic 3D Corrugated Steel Panel Ribs (Light Edge + Shadow Trough) */}
             {containerRibs.map((xPos, idx) => (
               <g key={`rib-${idx}`}>
-                <line
-                  x1={xPos}
-                  y1="109"
-                  x2={xPos}
-                  y2="315"
-                  stroke="#0B2F4A"
-                  strokeWidth="2.5"
-                  opacity="0.08"
-                />
-                <line
-                  x1={xPos + 2.5}
-                  y1="109"
-                  x2={xPos + 2.5}
-                  y2="315"
-                  stroke="#FFFFFF"
-                  strokeWidth="1.8"
-                  opacity="0.9"
-                />
+                <rect x={xPos} y="106" width="10" height="206" fill="#03121E" opacity="0.28" />
+                <line x1={xPos + 10.5} y1="106" x2={xPos + 10.5} y2="312" stroke="#60A5FA" strokeWidth="1" opacity="0.16" />
               </g>
             ))}
 
-            {/* Top Heavy Steel Rail with Rivet Accents */}
-            <rect x="65" y="95" width="845" height="15" fill="url(#containerRailGrad)" />
-            {Array.from({ length: 24 }).map((_, i) => (
-              <circle
-                key={`rivet-top-${i}`}
-                cx={95 + i * 34}
-                cy="102.5"
-                r="2"
-                fill="#E8B94F"
-                opacity="0.8"
-              />
-            ))}
+            {/* Clearcoat Sky-to-Horizon Sheen Across Steel Ribs */}
+            <rect x="64" y="92" width="846" height="236" fill="url(#clearcoatSkySheen)" />
 
-            {/* Bottom Heavy Steel Rail with Rivet Accents */}
-            <rect x="65" y="315" width="845" height="14" fill="url(#containerRailGrad)" />
-            {Array.from({ length: 24 }).map((_, i) => (
-              <circle
-                key={`rivet-bot-${i}`}
-                cx={95 + i * 34}
-                cy="322"
-                r="2"
-                fill="#E8B94F"
-                opacity="0.8"
-              />
-            ))}
+            {/* Top & Bottom Structural Container Frame Rails */}
+            <rect x="64" y="92" width="846" height="14" fill="#051828" />
+            <line x1="64" y1="93" x2="910" y2="93" stroke="#3B82F6" strokeWidth="1" opacity="0.32" />
+            <rect x="64" y="312" width="846" height="16" fill="#041422" />
+            <line x1="64" y1="312.5" x2="910" y2="312.5" stroke="#E8B94F" strokeWidth="1.2" opacity="0.55" />
 
-            {/* 4 Heavy Industrial ISO Corner Castings */}
-            <rect x="65" y="95" width="22" height="22" fill="#071F33" stroke="#0B2F4A" strokeWidth="2" />
-            <ellipse cx="76" cy="106" rx="4.5" ry="6.5" fill="#FFFFFF" />
-            <rect x="888" y="95" width="22" height="22" fill="#071F33" stroke="#0B2F4A" strokeWidth="2" />
-            <ellipse cx="899" cy="106" rx="4.5" ry="6.5" fill="#FFFFFF" />
-            <rect x="65" y="307" width="22" height="22" fill="#071F33" stroke="#0B2F4A" strokeWidth="2" />
-            <ellipse cx="76" cy="318" rx="4.5" ry="6.5" fill="#FFFFFF" />
-            <rect x="888" y="307" width="22" height="22" fill="#071F33" stroke="#0B2F4A" strokeWidth="2" />
-            <ellipse cx="899" cy="318" rx="4.5" ry="6.5" fill="#FFFFFF" />
-
-            {/* Container Rear Door Hardware */}
-            <g id="door-lock-rods">
-              <rect x="82" y="104" width="4" height="215" fill="url(#chromeUltraGrad)" rx="1.5" />
-              <rect x="79" y="195" width="10" height="14" fill="#0B2F4A" rx="2" />
-              <rect x="94" y="104" width="4" height="215" fill="url(#chromeUltraGrad)" rx="1.5" />
-              <rect x="91" y="195" width="10" height="14" fill="#0B2F4A" rx="2" />
-              <rect x="89" y="218" width="6" height="12" fill="#10B981" rx="1.5" />
+            {/* Rear ISO Door Locking Rods (Satin Chrome) */}
+            <g id="container-door-rods">
+              <rect x="80" y="100" width="3.5" height="218" fill="url(#satinChrome)" rx="1" />
+              <rect x="77" y="196" width="9.5" height="14" fill="#051624" rx="1.5" />
+              <rect x="92" y="100" width="3.5" height="218" fill="url(#satinChrome)" rx="1" />
+              <rect x="89" y="196" width="9.5" height="14" fill="#051624" rx="1.5" />
             </g>
 
-            {/* Central CONTACT US Display */}
-            <text
-              x="485"
-              y="218"
-              fontFamily="system-ui, -apple-system, sans-serif"
-              fontSize="48"
-              fontWeight="900"
-              letterSpacing="0.08em"
-              fill="#0B2F4A"
-              textAnchor="middle"
-            >
-              CONTACT US
-            </text>
+            {/* 4 Corner ISO Castings */}
+            <rect x="64" y="92" width="20" height="20" fill="#04111D" />
+            <ellipse cx="74" cy="102" rx="3.8" ry="5.5" fill="#0B2338" stroke="#1E496E" strokeWidth="1" />
+            <rect x="890" y="92" width="20" height="20" fill="#04111D" />
+            <ellipse cx="900" cy="102" rx="3.8" ry="5.5" fill="#0B2338" stroke="#1E496E" strokeWidth="1" />
+            <rect x="64" y="308" width="20" height="20" fill="#04111D" />
+            <ellipse cx="74" cy="318" rx="3.8" ry="5.5" fill="#0B2338" stroke="#1E496E" strokeWidth="1" />
+            <rect x="890" y="308" width="20" height="20" fill="#04111D" />
+            <ellipse cx="900" cy="318" rx="3.8" ry="5.5" fill="#0B2338" stroke="#1E496E" strokeWidth="1" />
 
-            <text
-              x="485"
-              y="238"
-              fontFamily="var(--font-primary), sans-serif"
-              fontSize="9"
-              fontWeight="800"
-              letterSpacing="0.18em"
-              fill="#0284C7"
-              textAnchor="middle"
-            >
-              IMMEDIATE ROUTE ASSIGNMENT &bull; DEDICATED FLEET
-            </text>
+            {/* Soft Contrast Halo So Typography Reads Cleanly Over Ribs */}
+            <ellipse cx="496" cy="202" rx="310" ry="78" fill="url(#containerTextScrim)" />
 
-            <rect
-              x="355"
-              y="254"
-              width="260"
-              height="30"
-              rx="7"
-              fill="url(#chromeUltraGrad)"
-              stroke="#D99B16"
-              strokeWidth="1.8"
-            />
-            <rect x="357" y="256" width="256" height="26" rx="5" fill="#E8B94F" />
-            <text
-              x="485"
-              y="273"
-              fontFamily="var(--font-primary), sans-serif"
-              fontSize="9.5"
-              fontWeight="900"
-              letterSpacing="0.1em"
-              fill="#071F33"
-              textAnchor="middle"
-            >
-              INITIATE FREIGHT SHIPMENT &rarr;
-            </text>
-          </g>
-
-          {/* ===============================================================
-              LAYER 5: RE-ENGINEERED 100% REALISTIC HIGHWAY CABOVER TRACTOR
-              (BharatBenz / Volvo FH / Scania Heavy Commercial Port Haulage Spec)
-              ZERO WHITE GAPS • ZERO BUGS • ZERO SNOUT • 100% GAPLESS FOUNDATION
-              =============================================================== */}
-          <g id="realistic-cabover-tractor">
-            {/* -------------------------------------------------------------
-                A. GAPLESS UNDERBODY FOUNDATION (Zero White Background Bleed)
-                ------------------------------------------------------------- */}
-            {/* Solid Heavy Chassis Foundation Beam (from Container to Bumper) */}
-            <rect x="910" y="328" width="375" height="14" fill="#040F18" />
-            <line x1="910" y1="334" x2="1285" y2="334" stroke="#0B2F4A" strokeWidth="2" />
-
-            {/* Solid Black Inner Wheel Wells (Guarantees NO white showing behind tires) */}
-            {/* Drive Axles Inner Wheel Well */}
-            <path
-              d="M 928,372 
-                 L 928,340 
-                 C 928,318 948,312 975,312 
-                 C 1002,312 1020,320 1020,340 
-                 C 1020,320 1038,312 1065,312 
-                 C 1092,312 1112,318 1112,340 
-                 L 1112,372 
-                 Z"
-              fill="#02070C"
-            />
-
-            {/* Steer Axle Inner Wheel Well Cavity (cx: 1230, r: 38) */}
-            <path
-              d="M 1175,372 
-                 L 1175,342 
-                 C 1175,308 1200,302 1230,302 
-                 C 1260,302 1285,308 1285,342 
-                 L 1285,372 
-                 Z"
-              fill="#02070C"
-            />
-
-            {/* Mid-Chassis Aerodynamic Side Fairing Panel */}
-            <path
-              d="M 1110,328 
-                 L 1178,328 
-                 L 1178,368 
-                 L 1110,368 
-                 Z"
-              fill="#072033"
-              stroke="#0B2F4A"
-              strokeWidth="1.2"
-            />
-            {/* Aluminum Auxiliary Battery/DEF Tank Access Hatch */}
-            <rect x="1118" y="335" width="52" height="24" rx="3" fill="#04121D" stroke="#0E3859" strokeWidth="1" />
-            <circle cx="1125" cy="347" r="1.8" fill="#94A3B8" />
-            <circle cx="1163" cy="347" r="1.8" fill="#94A3B8" />
-            <rect x="1132" y="342" width="24" height="10" rx="1.5" fill="#E8B94F" opacity="0.85" />
-            <text x="1144" y="349.5" fontFamily="var(--font-primary), sans-serif" fontSize="4.5" fontWeight="900" fill="#071F33" textAnchor="middle">
-              DEF
-            </text>
-
-            {/* -------------------------------------------------------------
-                B. DRIVE AXLES TANDEM MUDGUARDS & QUARTER FENDERS (cx: 975, 1065)
-                ------------------------------------------------------------- */}
-            <path
-              d="M 928,370 
-                 L 928,345 
-                 C 928,320 948,314 975,314 
-                 C 1002,314 1020,322 1020,345 
-                 C 1020,322 1038,314 1065,314 
-                 C 1092,314 1112,320 1112,345 
-                 L 1112,370 
-                 L 1105,370 
-                 C 1105,326 1088,320 1065,320 
-                 C 1042,320 1026,326 1026,350 
-                 L 1014,350 
-                 C 1014,326 998,320 975,320 
-                 C 952,320 935,326 935,370 
-                 Z"
-              fill="#030A10"
-              stroke="#0B2F4A"
-              strokeWidth="1.2"
-            />
-            {/* Heavy Rear Rubber Mudflap with DOT Red Reflector */}
-            <rect x="923" y="348" width="5" height="34" fill="#02060A" rx="1" />
-            <rect x="923" y="372" width="5" height="4" fill="#EF4444" />
-
-            {/* -------------------------------------------------------------
-                C. MAIN WATERTIGHT CABOVER CABIN BODY (Zero Gaps, 100% Solid)
-                ------------------------------------------------------------- */}
-            {/* Master Cabin Shell Polygon (Completely fills cab from 914 to 1292) */}
-            <path
-              d="M 914,94 
-                 L 1080,86 
-                 C 1140,84 1210,84 1242,88 
-                 C 1252,90 1258,96 1262,106 
-                 L 1286,215 
-                 C 1289,222 1290,230 1290,240 
-                 L 1290,320 
-                 L 1292,364 
-                 C 1292,366 1288,368 1282,368 
-                 L 1282,342 
-                 C 1282,308 1258,304 1230,304 
-                 C 1202,304 1178,308 1178,342 
-                 L 1178,328 
-                 L 914,328 
-                 Z"
-              fill="url(#cabMetallicNavy)"
-              stroke="#071F33"
-              strokeWidth="1.5"
-            />
-
-            {/* Aerodynamic Cab Collar / Container Rubber Seal (Bridges 910 to 918) */}
-            <rect x="910" y="94" width="8" height="234" fill="#030A10" stroke="#071F33" strokeWidth="0.8" />
-            <line x1="914" y1="96" x2="914" y2="326" stroke="#0B2F4A" strokeWidth="1" strokeDasharray="3 3" />
-
-            {/* -------------------------------------------------------------
-                D. AERODYNAMIC ROOF DEFLECTOR & CLEARANCE LIGHTING
-                ------------------------------------------------------------- */}
-            {/* Streamlined High-Roof Air Deflector Cap */}
-            <path
-              d="M 914,95 
-                 C 940,88 1020,84 1120,84 
-                 L 1240,84 
-                 C 1252,84 1260,88 1265,96 
-                 L 1254,106 
-                 L 922,106 
-                 Z"
-              fill="url(#roofDeflectorGrad)"
-              stroke="#072033"
-              strokeWidth="1"
-            />
-
-            {/* 5 Heavy Commercial Highway Amber Bullet Clearance Lights */}
-            <ellipse cx="1140" cy="87" rx="3.5" ry="1.8" fill="#F59E0B" />
-            <ellipse cx="1168" cy="87" rx="3.5" ry="1.8" fill="#F59E0B" />
-            <ellipse cx="1195" cy="87" rx="3.5" ry="1.8" fill="#F59E0B" />
-            <ellipse cx="1222" cy="87" rx="3.5" ry="1.8" fill="#F59E0B" />
-            <ellipse cx="1248" cy="89" rx="3.5" ry="1.8" fill="#F59E0B" />
-
-            {/* Dual Chrome Roof Air Horns */}
-            <path d="M 1080,80 L 1130,79 L 1132,82 L 1080,82 Z" fill="url(#chromeUltraGrad)" />
-            <ellipse cx="1131" cy="80.5" rx="2" ry="3.5" fill="#CBD5E1" stroke="#64748B" strokeWidth="0.5" />
-            <path d="M 1090,83 L 1140,82 L 1142,85 L 1090,85 Z" fill="url(#chromeUltraGrad)" />
-            <ellipse cx="1141" cy="83.5" rx="2" ry="3.5" fill="#CBD5E1" stroke="#64748B" strokeWidth="0.5" />
-
-            {/* -------------------------------------------------------------
-                E. PANORAMIC RAKED WINDSHIELD & VISOR (True Cabover Scale)
-                ------------------------------------------------------------- */}
-            {/* Matte Black Tinted Sun-Visor Strip with Chrome Brow */}
-            <path
-              d="M 1248,96 
-                 L 1274,103 
-                 C 1278,104 1278,109 1274,111 
-                 L 1250,107 
-                 Z"
-              fill="#02080D"
-              stroke="url(#chromeUltraGrad)"
-              strokeWidth="0.8"
-            />
-            <circle cx="1268" cy="106" r="1.6" fill="#F59E0B" />
-
-            {/* Large Raked Windshield Glass (10° - 15° European Cabover Rake) */}
-            <path
-              d="M 1252,106 
-                 L 1283,214 
-                 C 1284,218 1280,222 1272,222 
-                 L 1228,222 
-                 C 1220,182 1214,142 1208,106 
-                 Z"
-              fill="url(#windshieldGlassGrad)"
-              stroke="#030A10"
-              strokeWidth="2.5"
-            />
-
-            {/* Windshield Daylight Glare Reflection Streak */}
-            <path
-              d="M 1254,110 
-                 L 1282,212 
-                 L 1268,220 
-                 L 1238,126 
-                 Z"
-              fill="url(#windshieldStreakGrad)"
-            />
-
-            {/* Dual Articulated Heavy-Duty Black Windshield Wipers */}
-            <line x1="1242" y1="220" x2="1268" y2="162" stroke="#000000" strokeWidth="2.5" strokeLinecap="round" />
-            <line x1="1268" y1="162" x2="1278" y2="160" stroke="#000000" strokeWidth="1.8" strokeLinecap="round" />
-            <line x1="1255" y1="220" x2="1276" y2="170" stroke="#000000" strokeWidth="2.5" strokeLinecap="round" />
-
-            {/* -------------------------------------------------------------
-                F. DRIVER SIDE DOOR, WINDOW & LUXURY CABIN DETAILS
-                ------------------------------------------------------------- */}
-            {/* Driver Door Outer Perimeter Shutline */}
-            <path
-              d="M 1030,105 
-                 L 1215,105 
-                 L 1228,222 
-                 L 1222,318 
-                 L 1175,318 
-                 L 1175,328 
-                 L 1030,328 
-                 Z"
-              fill="url(#cabPanelShading)"
-              stroke="#051522"
-              strokeWidth="1.5"
-            />
-
-            {/* Side Driver Window (Volvo / Scania Iconic Dipped Mirror Notch) */}
-            <path
-              d="M 1045,114 
-                 L 1206,114 
-                 L 1216,182 
-                 C 1216,186 1210,190 1200,190 
-                 L 1045,190 
-                 Z"
-              fill="url(#sideWindowGrad)"
-              stroke="#040F18"
-              strokeWidth="2"
-            />
-            {/* Window Specular Highlight */}
-            <line x1="1055" y1="118" x2="1195" y2="182" stroke="#38BDF8" strokeWidth="2" opacity="0.35" />
-
-            {/* Interior Driver Seat & Steering Wheel Depth */}
-            <g id="driver-interior-silhouette" opacity="0.8">
-              {/* Captain Seat Headrest */}
-              <rect x="1065" y="126" width="16" height="22" rx="5" fill="#02080D" />
-              {/* Driver Shoulder Profile */}
-              <path d="M 1055,185 C 1055,155 1072,148 1092,148 C 1112,148 1124,155 1124,185 Z" fill="#030C14" />
-              {/* Steering Wheel Rim */}
-              <ellipse cx="1182" cy="172" rx="4.5" ry="9" fill="none" stroke="#04121D" strokeWidth="2.5" transform="rotate(-15 1182 172)" />
-            </g>
-
-            {/* Flush Polished Chrome Exterior Door Handle */}
-            <rect
-              x="1052"
-              y="218"
-              width="26"
-              height="7"
-              rx="3"
-              fill="url(#chromeUltraGrad)"
-              stroke="#475569"
-              strokeWidth="0.8"
-            />
-            <circle cx="1072" cy="221.5" r="1.2" fill="#0F172A" />
-
-            {/* Premium Fleet Badging */}
-            <text
-              x="1052"
-              y="242"
-              fontFamily="var(--font-primary), sans-serif"
-              fontSize="6.8"
-              fontWeight="900"
-              letterSpacing="0.1em"
-              fill="#E8B94F"
-            >
-              SRTC 5528 T
-            </text>
-            <text
-              x="1052"
-              y="253"
-              fontFamily="var(--font-primary), sans-serif"
-              fontSize="5.2"
-              fontWeight="800"
-              letterSpacing="0.08em"
-              fill="#94A3B8"
-            >
-              POWERLINE V8 &bull; EURO-VI
-            </text>
-
-            {/* Sleeper Window with Chrome Bezel (Rear Cab Section) */}
-            <rect
-              x="946"
-              y="142"
-              width="52"
-              height="28"
-              rx="6"
-              fill="#030C14"
-              stroke="url(#chromeUltraGrad)"
-              strokeWidth="1.8"
-            />
-            <rect x="950" y="146" width="44" height="20" rx="4" fill="url(#sideWindowGrad)" />
-            <line x1="954" y1="148" x2="986" y2="162" stroke="#38BDF8" strokeWidth="1.2" opacity="0.45" />
-
-            {/* Sleeper Under-Bunk Exterior Tool / Luggage Locker Hatch */}
-            <rect
-              x="942"
-              y="245"
-              width="60"
-              height="40"
-              rx="3"
-              fill="#051928"
-              stroke="#030E17"
-              strokeWidth="1.5"
-            />
-            <circle cx="994" cy="265" r="2.5" fill="url(#chromeUltraGrad)" />
-            <line x1="942" y1="285" x2="1002" y2="285" stroke="#0B2F4A" strokeWidth="1" />
-
-            {/* Golden Fleet Waistline Pinstripe Across Entire Cabin */}
-            <line
-              x1="918"
-              y1="202"
-              x2="1285"
-              y2="202"
-              stroke="url(#goldSpeedlineGrad)"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-            />
-            <line
-              x1="918"
-              y1="205"
-              x2="1285"
-              y2="205"
-              stroke="#0B2F4A"
-              strokeWidth="0.8"
-            />
-
-            {/* -------------------------------------------------------------
-                G. INTEGRATED DRIVER INGRESS BOARDING STEPS
-                ------------------------------------------------------------- */}
-            <g id="boarding-ladder-steps">
-              {/* Recessed Step Well Cavity */}
-              <path
-                d="M 1175,270 
-                   L 1215,270 
-                   L 1215,320 
-                   L 1175,320 
-                   Z"
-                fill="#030A10"
-                stroke="#071F33"
-                strokeWidth="1"
-              />
-              {/* Step 1 */}
-              <rect x="1178" y="278" width="34" height="5" rx="1" fill="url(#chromeUltraGrad)" stroke="#475569" strokeWidth="0.5" />
-              {/* Step 2 */}
-              <rect x="1178" y="294" width="34" height="5" rx="1" fill="url(#chromeUltraGrad)" stroke="#475569" strokeWidth="0.5" />
-              {/* Step 3 */}
-              <rect x="1178" y="310" width="34" height="5" rx="1" fill="url(#chromeUltraGrad)" stroke="#475569" strokeWidth="0.5" />
-              {/* Anti-Slip Perforated Slots */}
-              {Array.from({ length: 4 }).map((_, i) => (
-                <circle key={`step-hole-1-${i}`} cx={1184 + i * 8} cy="280.5" r="1" fill="#0F172A" />
-              ))}
-              {Array.from({ length: 4 }).map((_, i) => (
-                <circle key={`step-hole-2-${i}`} cx={1184 + i * 8} cy="296.5" r="1" fill="#0F172A" />
-              ))}
-              {Array.from({ length: 4 }).map((_, i) => (
-                <circle key={`step-hole-3-${i}`} cx={1184 + i * 8} cy="312.5" r="1" fill="#0F172A" />
-              ))}
-            </g>
-
-            {/* -------------------------------------------------------------
-                H. DUAL-ARM AERODYNAMIC HIGHWAY MIRRORS (Scania / Volvo Spec)
-                ------------------------------------------------------------- */}
-            <g id="side-mirror-assembly">
-              {/* Top & Bottom Mounting Brackets */}
-              <line x1="1218" y1="128" x2="1234" y2="132" stroke="#02060A" strokeWidth="3" strokeLinecap="round" />
-              <line x1="1224" y1="188" x2="1236" y2="182" stroke="#02060A" strokeWidth="3" strokeLinecap="round" />
-              {/* Main Aerodynamic Mirror Housing Shell */}
-              <rect
-                x="1232"
-                y="124"
-                width="15"
-                height="68"
-                rx="6"
-                fill="#061D2E"
-                stroke="#02080D"
-                strokeWidth="1.5"
-              />
-              {/* Primary Flat Mirror Glass */}
-              <rect x="1234" y="128" width="4.5" height="40" rx="1.5" fill="#38BDF8" opacity="0.65" />
-              {/* Lower Wide-Angle Convex Spotter Glass */}
-              <rect x="1234" y="172" width="4.5" height="16" rx="1.5" fill="#38BDF8" opacity="0.45" />
-              {/* Outer Amber LED Side Turn Indicator Repeater Bar */}
-              <rect x="1243" y="146" width="3" height="20" rx="1.5" fill="#F59E0B" />
-            </g>
-
-            {/* -------------------------------------------------------------
-                I. FRONT FASCIA & RADIATOR GRILLE (The Bold Face of the Truck)
-                ------------------------------------------------------------- */}
-            <g id="front-radiator-grille">
-              {/* Front Grille Recessed Cavity with Honeycomb Texture Backing */}
-              <path
-                d="M 1282,222 
-                   L 1290,222 
-                   L 1290,320 
-                   L 1276,320 
-                   Z"
-                fill="#01060A"
-                stroke="#072033"
-                strokeWidth="1"
-              />
-
-              {/* Corner Aerodynamic Air Deflector Vanes */}
-              <path
-                d="M 1278,222 
-                   C 1284,250 1282,290 1276,318 
-                   L 1272,318 
-                   C 1278,290 1280,250 1274,222 
-                   Z"
-                fill="#164E78"
-              />
-
-              {/* 6 Horizontal Polished Chrome Radiator Louvers */}
-              <line x1="1278" y1="234" x2="1290" y2="234" stroke="url(#chromeUltraGrad)" strokeWidth="3" strokeLinecap="round" />
-              <line x1="1277" y1="248" x2="1290" y2="248" stroke="url(#chromeUltraGrad)" strokeWidth="3" strokeLinecap="round" />
-              <line x1="1276" y1="262" x2="1290" y2="262" stroke="url(#chromeUltraGrad)" strokeWidth="3" strokeLinecap="round" />
-              <line x1="1275" y1="276" x2="1290" y2="276" stroke="url(#chromeUltraGrad)" strokeWidth="3" strokeLinecap="round" />
-              <line x1="1274" y1="290" x2="1290" y2="290" stroke="url(#chromeUltraGrad)" strokeWidth="3" strokeLinecap="round" />
-              <line x1="1273" y1="304" x2="1290" y2="304" stroke="url(#chromeUltraGrad)" strokeWidth="3" strokeLinecap="round" />
-
-              {/* Signature Golden SRTC Eagle Medallion at Grille Center */}
-              <rect x="1282" y="258" width="10" height="12" rx="2" fill="#0B2F4A" stroke="#E8B94F" strokeWidth="1.2" />
-              <circle cx="1287" cy="264" r="3" fill="#E8B94F" />
+            {/* Centered Editorial Dispatch Callout on 40ft Container */}
+            <g id="srtc-container-cta-livery" transform="translate(496, 136)">
+              <line x1="-220" y1="4" x2="-138" y2="4" stroke="#E8B94F" strokeWidth="1.1" opacity="0.6" />
+              <line x1="138" y1="4" x2="220" y2="4" stroke="#E8B94F" strokeWidth="1.1" opacity="0.6" />
               <text
-                x="1287"
-                y="266.5"
-                fontFamily="var(--font-primary), sans-serif"
-                fontSize="4"
-                fontWeight="900"
-                fill="#071F33"
+                x="0"
+                y="8"
+                fontFamily="var(--font-primary), 'Plus Jakarta Sans', system-ui, sans-serif"
+                fontSize="11.5"
+                fontWeight="700"
+                letterSpacing="0.24em"
+                fill="#F3CA62"
                 textAnchor="middle"
               >
-                ★
+                CENTRAL DISPATCH &bull; 24/7
               </text>
+
+              <text
+                x="0"
+                y="58"
+                fontFamily="var(--font-primary), 'Plus Jakarta Sans', system-ui, sans-serif"
+                fontSize="48"
+                fontWeight="800"
+                letterSpacing="0.06em"
+                fill="#020B14"
+                opacity="0.65"
+                textAnchor="middle"
+                aria-hidden="true"
+              >
+                CONTACT US
+              </text>
+              <text
+                x="0"
+                y="56"
+                fontFamily="var(--font-primary), 'Plus Jakarta Sans', system-ui, sans-serif"
+                fontSize="48"
+                fontWeight="800"
+                letterSpacing="0.06em"
+                fill="#FFFFFF"
+                textAnchor="middle"
+              >
+                CONTACT US
+              </text>
+
+              <text
+                x="0"
+                y="79"
+                fontFamily="var(--font-secondary), 'Inter', sans-serif"
+                fontSize="14.5"
+                fontWeight="500"
+                letterSpacing="0.025em"
+                fill="#E2E8F0"
+                textAnchor="middle"
+              >
+                Dedicated Linehaul &amp; Instant Fleet Allocation
+              </text>
+
+              {/* Refined Soft-Square Champagne Button Badge */}
+              <rect x="-116" y="98" width="232" height="36" rx="5.5" fill="#020A12" opacity="0.45" />
+              <rect x="-116" y="96" width="232" height="36" rx="5.5" fill="url(#srtcBrushedGold)" />
+              <rect
+                x="-115"
+                y="97"
+                width="230"
+                height="34"
+                rx="5"
+                fill="none"
+                stroke="#FFF8D6"
+                strokeOpacity="0.45"
+                strokeWidth="0.85"
+              />
+              <text
+                x="-9"
+                y="118.5"
+                fontFamily="var(--font-primary), 'Plus Jakarta Sans', system-ui, sans-serif"
+                fontSize="12.5"
+                fontWeight="800"
+                letterSpacing="0.1em"
+                fill="#051624"
+                textAnchor="middle"
+              >
+                REQUEST QUOTE
+              </text>
+              <path
+                d="M 62,114 L 74,114 M 69.5,109.5 L 74,114 L 69.5,118.5"
+                stroke="#051624"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="none"
+              />
             </g>
 
-            {/* -------------------------------------------------------------
-                J. STEER AXLE CONCENTRIC FLARED FENDER ARCH (cx: 1230)
-                ------------------------------------------------------------- */}
-            {/* Flared Molded Composite Wheel Arch Over Steer Wheel */}
-            <path
-              d="M 1175,368 
-                 C 1175,312 1200,306 1230,306 
-                 C 1260,306 1285,312 1285,368 
-                 L 1290,368 
-                 C 1290,304 1262,298 1230,298 
-                 C 1198,298 1170,304 1170,368 
-                 Z"
-              fill="#12446A"
-              stroke="#072033"
-              strokeWidth="1"
-            />
-            {/* Steer Wheel Mudflap */}
-            <rect x="1168" y="346" width="5" height="26" fill="#030A10" rx="1" />
+            {/* Continuous Satin Gold Fleet Accent Line */}
+            <line x1="96" y1="298" x2="910" y2="298" stroke="url(#srtcBrushedGold)" strokeWidth="1.5" opacity="0.7" />
+          </g>
+          {/* Container Crisp Perimeter Rim */}
+          <rect x="64" y="92" width="846" height="236" rx="3" stroke="#1E496E" strokeWidth="1" />
 
-            {/* -------------------------------------------------------------
-                K. HEAVY INDUSTRIAL COMMERCIAL BUMPER & LED HEADLAMPS
-                ------------------------------------------------------------- */}
-            <g id="front-bumper-assembly">
-              {/* Heavy-Duty Sculpted Bumper Shell */}
+          {/* ---------------------------------------------------------------
+              C. SCULPTED EUROPEAN PRIME MOVER CABIN (Volvo FH Spec)
+              --------------------------------------------------------------- */}
+          <g id="volvo-fh-cabin">
+            {/* Dark Inner Wheel Well Cavities (Zero White Bleed) */}
+            <path
+              d="M 924,368 L 924,332 C 924,308 946,302 970,302 C 994,302 1014,312 1014,334 C 1014,312 1034,302 1058,302 C 1082,302 1104,308 1104,332 L 1104,368 Z"
+              fill="#02070C"
+            />
+            <path
+              d="M 1172,368 L 1172,334 C 1172,300 1198,294 1226,294 C 1254,294 1278,300 1278,334 L 1278,368 Z"
+              fill="#02070C"
+            />
+
+            {/* Gapless Rubber Collar Between Container & Cab */}
+            <rect x="908" y="96" width="10" height="232" fill="#030A11" />
+
+            {/* Sculpted Master Cab Body Shell */}
+            <g clipPath="url(#cabBodyClip)">
+              <rect x="910" y="72" width="402" height="296" fill="url(#volvoCabClearcoat)" />
+
+              {/* Aerodynamic Roof Wind Deflector Crown & Smooth Globetrotter Brow */}
               <path
-                d="M 1268,320 
-                   L 1292,320 
-                   C 1296,320 1298,326 1298,332 
-                   L 1295,356 
-                   C 1293,364 1288,368 1280,368 
-                   L 1268,368 
-                   Z"
-                fill="url(#bumperIndustrialGrad)"
-                stroke="#0B2F4A"
-                strokeWidth="1.5"
+                d="M 914,94 C 955,80 1045,76 1148,76 L 1228,78 C 1248,80 1258,88 1265,104 L 1250,108 L 914,108 Z"
+                fill="url(#roofCrownGloss)"
+              />
+              <path
+                d="M 922,93 C 964,81 1048,78 1148,78 L 1226,79.5 C 1243,81 1253,87 1259,98"
+                stroke="#93C5FD"
+                strokeWidth="1.2"
+                opacity="0.48"
+                fill="none"
               />
 
-              {/* Lower Aerodynamic Air Dam / Road Splitter Chin */}
-              <rect x="1272" y="364" width="24" height="4.5" rx="1.5" fill="#02060A" />
+              {/* Upper Shoulder Clearcoat Specular Reflection */}
+              <path
+                d="M 914,196 L 1296,204 L 1296,226 L 914,220 Z"
+                fill="#FFFFFF"
+                opacity="0.06"
+              />
 
-              {/* Front License Plate (Indian Highway Specification) */}
-              <rect x="1275" y="352" width="20" height="9.5" rx="1.5" fill="#FFFFFF" stroke="#0F172A" strokeWidth="0.8" />
-              <rect x="1275.8" y="352.8" width="2.5" height="8" fill="#0284C7" />
+              {/* Sleek Flush Narrow Sleeper Quarter Glass (Clean Realistic Proportion) */}
+              <rect
+                x="964"
+                y="120"
+                width="42"
+                height="56"
+                rx="5"
+                fill="#061420"
+                stroke="#0F2C44"
+                strokeWidth="1"
+              />
+              <polygon points="967,122 1002,122 988,174 966,174" fill="url(#glassSkyReflection)" opacity="0.4" />
+
+              {/* Lower Aerodynamic Sculpted Swage Crease */}
+              <path
+                d="M 914,250 L 1272,250"
+                stroke="#030D16"
+                strokeWidth="1.8"
+                opacity="0.85"
+              />
+              <path
+                d="M 914,252 L 1272,252"
+                stroke="#38BDF8"
+                strokeWidth="0.7"
+                opacity="0.2"
+              />
+
+              {/* Continuous Gold Speedline Flowing From Container */}
+              <path
+                d="M 914,298 L 1185,298"
+                stroke="url(#srtcBrushedGold)"
+                strokeWidth="1.5"
+                opacity="0.85"
+              />
+
+              {/* Door Shutline */}
+              <path
+                d="M 1030,104 L 1202,104 L 1216,222 L 1208,318 L 1174,318 L 1174,326 L 1030,326 Z"
+                fill="none"
+                stroke="#030D16"
+                strokeWidth="1.5"
+              />
+              <path
+                d="M 1031.5,105.5 L 1200.5,105.5"
+                stroke="#60A5FA"
+                strokeWidth="0.8"
+                opacity="0.22"
+              />
+
+              {/* Front Corner Sculpted Cheek Air-Curtain Vent (Above Bumper) */}
+              <path
+                d="M 1244,228 C 1252,246 1252,272 1246,294 L 1238,294 C 1244,272 1244,246 1236,228 Z"
+                fill="#04111D"
+              />
+              <path
+                d="M 1245,228 C 1253,246 1253,272 1247,294"
+                stroke="#38BDF8"
+                strokeWidth="0.7"
+                opacity="0.25"
+                fill="none"
+              />
+
+              {/* Painted Upper Nose Hood Section with Subtle Chrome Molding (y: 222..250) */}
+              <path
+                d="M 1258,222 L 1296,222 L 1301,248 L 1262,248 Z"
+                fill="url(#volvoCabClearcoat)"
+              />
+              <line x1="1264" y1="227" x2="1297" y2="227" stroke="url(#satinChrome)" strokeWidth="1.6" />
+              <line x1="1266" y1="238" x2="1299" y2="238" stroke="url(#srtcBrushedGold)" strokeWidth="1.2" opacity="0.85" />
+            </g>
+
+            {/* Driver Side Window (Iconic Volvo Dipped Mirror Notch) */}
+            <path
+              d="M 1036,112 L 1196,112 L 1208,186 C 1208,191 1203,194 1193,194 L 1162,194 L 1146,182 L 1036,182 Z"
+              fill="url(#automotiveGlass)"
+              stroke="#030B12"
+              strokeWidth="2"
+            />
+            {/* Interior Seat & Steering Wheel Silhouette */}
+            <g clipPath="url(#sideDoorWindowClip)" opacity="0.72">
+              <rect x="1060" y="122" width="16" height="24" rx="5" fill="#02080E" />
+              <path d="M 1050,186 C 1050,156 1066,148 1088,148 C 1108,148 1120,158 1120,186 Z" fill="#030D16" />
+              <ellipse cx="1174" cy="170" rx="5" ry="11" fill="none" stroke="#092136" strokeWidth="2.5" transform="rotate(-18 1174 170)" />
+              <polygon points="1042,112 1170,112 1136,186 1036,186" fill="url(#glassSkyReflection)" />
+            </g>
+
+            {/* Flush Brushed Door Handle */}
+            <rect x="1044" y="216" width="22" height="5.5" rx="2.5" fill="url(#satinChrome)" />
+            <rect x="1059" y="217.2" width="4.5" height="3" rx="1" fill="#0F172A" />
+
+            {/* Restrained Door Fleet Badge */}
+            <text
+              x="1044"
+              y="237"
+              fontFamily="var(--font-primary), sans-serif"
+              fontSize="6.8"
+              fontWeight="800"
+              letterSpacing="0.12em"
+              fill="#E8B94F"
+            >
+              SRTC FH16 &bull; 540
+            </text>
+
+            {/* Sculpted Mid-Chassis Aero Side Skirt Fairing */}
+            <path
+              d="M 1106,326 L 1172,326 L 1172,366 L 1108,366 C 1106,366 1106,362 1106,356 Z"
+              fill="url(#aeroSkirtGrad)"
+              stroke="#0D2F4C"
+              strokeWidth="1"
+            />
+            <line x1="1110" y1="334" x2="1168" y2="334" stroke="#E8B94F" strokeWidth="1" opacity="0.45" />
+            <rect x="1122" y="344" width="34" height="10" rx="2" fill="#04111D" stroke="#133B5C" strokeWidth="0.8" />
+
+            {/* Clean Integrated Lower Door Ingress Pocket (Subtle Recessed Dark Steps) */}
+            <g id="driver-ingress-steps">
+              <path d="M 1172,276 L 1204,276 L 1204,316 L 1172,316 Z" fill="#04111D" stroke="#0B2A45" strokeWidth="0.8" />
+              <rect x="1175" y="283" width="26" height="3.2" rx="1" fill="#1E3A54" />
+              <rect x="1175" y="295" width="26" height="3.2" rx="1" fill="#1E3A54" />
+              <rect x="1175" y="307" width="26" height="3.2" rx="1" fill="#1E3A54" />
+            </g>
+
+            {/* Panoramic Raked Windshield Framed by Painted A-Pillar */}
+            <path
+              d="M 1244,106 L 1286,214 C 1288,219 1283,222 1274,222 L 1218,222 C 1212,182 1208,144 1204,106 Z"
+              fill="url(#automotiveGlass)"
+              stroke="#030A11"
+              strokeWidth="2"
+            />
+            <g clipPath="url(#windshieldClip)">
+              <polygon points="1226,106 1268,106 1290,218 1246,222" fill="url(#glassSkyReflection)" />
+              {/* Wiper Blades */}
+              <line x1="1240" y1="220" x2="1268" y2="176" stroke="#02060B" strokeWidth="2.2" strokeLinecap="round" />
+              <line x1="1256" y1="220" x2="1279" y2="182" stroke="#02060B" strokeWidth="2.2" strokeLinecap="round" />
+            </g>
+
+            {/* Flush Contoured Upper Brow Sun-Visor (Smoothly Blended, Not Spiky) */}
+            <path
+              d="M 1204,96 C 1232,96 1252,98 1266,104 L 1269,112 C 1252,107 1232,106 1204,106 Z"
+              fill="#040E17"
+              stroke="#143D5E"
+              strokeWidth="0.8"
+            />
+            <ellipse cx="1252" cy="103" rx="2.6" ry="1.1" fill="#F59E0B" />
+            <ellipse cx="1263" cy="106" rx="2.2" ry="1.1" fill="#F59E0B" />
+
+            {/* Roof Amber Marker Lights */}
+            <ellipse cx="1146" cy="79" rx="3" ry="1.4" fill="#F59E0B" opacity="0.9" />
+            <ellipse cx="1178" cy="79" rx="3" ry="1.4" fill="#F59E0B" opacity="0.9" />
+            <ellipse cx="1210" cy="80" rx="3" ry="1.4" fill="#F59E0B" opacity="0.9" />
+
+            {/* Painted Royal-Navy Aerodynamic Dual-Mirror Cap & Slim Stalks */}
+            <g id="aerodynamic-wing-mirror">
+              <path d="M 1204,126 L 1226,130 L 1226,133.5 L 1204,130 Z" fill="#030A11" />
+              <path d="M 1208,186 L 1228,179 L 1228,182.5 L 1209,189.5 Z" fill="#030A11" />
+              <rect x="1222" y="122" width="15" height="64" rx="6" fill="url(#volvoCabClearcoat)" stroke="#030B12" strokeWidth="1.2" />
+              <line x1="1235" y1="128" x2="1235" y2="180" stroke="#93C5FD" strokeWidth="0.9" opacity="0.4" />
+              <rect x="1224" y="127" width="3.8" height="36" rx="1.4" fill="#1E3A54" />
+              <rect x="1224" y="167" width="3.8" height="14" rx="1.4" fill="#162E44" />
+              <rect x="1234" y="144" width="2" height="16" rx="1" fill="#F59E0B" />
+            </g>
+
+            {/* Recessed Lower Radiator Grille (y: 250..314, Angled Front Profile) */}
+            <g id="front-grille-fascia">
+              <path d="M 1266,250 L 1301,250 L 1303,316 L 1263,316 Z" fill="#02080E" stroke="#0B2A45" strokeWidth="1" />
+              <line x1="1270" y1="262" x2="1301" y2="262" stroke="url(#satinChrome)" strokeWidth="2.2" strokeLinecap="round" />
+              <line x1="1269" y1="275" x2="1302" y2="275" stroke="url(#satinChrome)" strokeWidth="2.2" strokeLinecap="round" />
+              <line x1="1268" y1="288" x2="1302" y2="288" stroke="url(#satinChrome)" strokeWidth="2.2" strokeLinecap="round" />
+              <line x1="1267" y1="301" x2="1303" y2="301" stroke="url(#satinChrome)" strokeWidth="2.2" strokeLinecap="round" />
+              {/* Sleek Painted Outer Corner Framing */}
+              <path d="M 1262,248 L 1272,248 L 1269,318 L 1258,318 Z" fill="#0C3556" />
+              {/* Subtle Gold Nose Crest Centered on Upper Grille/Hood Lip */}
+              <rect x="1288" y="232" width="8" height="9" rx="1.5" fill="#051624" stroke="#E8B94F" strokeWidth="1" />
+              <circle cx="1292" cy="236.5" r="2" fill="#E8B94F" />
+            </g>
+
+            {/* Sculpted Matte-Graphite Flared Wheel Arches */}
+            <path
+              d="M 922,366 C 922,312 944,304 970,304 C 994,304 1012,316 1014,340 C 1016,316 1034,304 1058,304 C 1084,304 1106,312 1106,366 L 1100,366 C 1100,320 1080,312 1058,312 C 1036,312 1020,322 1020,348 L 1008,348 C 1008,322 992,312 970,312 C 948,312 928,320 928,366 Z"
+              fill="#071B2C"
+              stroke="#123856"
+              strokeWidth="1"
+            />
+            <rect x="918" y="346" width="5" height="30" fill="#02060B" rx="1" />
+            <rect x="918" y="368" width="5" height="4" fill="#DC2626" />
+
+            <path
+              d="M 1170,366 C 1170,308 1196,298 1226,298 C 1256,298 1282,308 1282,366 L 1276,366 C 1276,316 1252,306 1226,306 C 1200,306 1176,316 1176,366 Z"
+              fill="#0C2D49"
+              stroke="#184C75"
+              strokeWidth="1"
+            />
+            <rect x="1165" y="346" width="4.5" height="24" fill="#02060B" rx="1" />
+
+            {/* Wrap-Around Sculpted Bumper & Swept Volvo V-DRL LED Headlamp */}
+            <g id="bumper-and-headlamps">
+              <path
+                d="M 1262,316 L 1303,316 C 1308,318 1310,324 1308,334 L 1304,356 C 1302,363 1296,366 1288,366 L 1266,366 Z"
+                fill="url(#bumperGraphite)"
+                stroke="#15324B"
+                strokeWidth="1.2"
+              />
+              {/* Lower Chin Spoiler */}
+              <path d="M 1268,362 L 1302,362 L 1300,367 L 1268,367 Z" fill="#02060B" />
+
+              {/* Swept-Back Angled LED Headlamp Housing Hugging Bumper Corner */}
+              <path
+                d="M 1274,322 L 1306,321 C 1308,326 1306,338 1301,346 L 1278,346 C 1275,338 1274,330 1274,322 Z"
+                fill="#02070C"
+                stroke="#16324A"
+                strokeWidth="1"
+              />
+              {/* Iconic Swept V-DRL Light Tube */}
+              <path
+                d="M 1279,325 L 1302,324 L 1295,343"
+                fill="none"
+                stroke={isDipper ? '#FFFFFF' : '#BAE6FD'}
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                filter="url(#ledCoreGlow)"
+              />
+              {/* Dual Projector Optics */}
+              <circle
+                cx="1296"
+                cy="334"
+                r="4.2"
+                fill={isDipper ? '#FFFFFF' : '#E0F2FE'}
+                filter="url(#ledCoreGlow)"
+              />
+              <circle cx="1296" cy="334" r="2" fill="#FFFFFF" />
+              <circle cx="1285" cy="338" r="2.2" fill="#7DD3FC" opacity="0.85" />
+
+              {/* Integrated Front Number Plate */}
+              <rect x="1280" y="351" width="21" height="8.5" rx="1.2" fill="#F8FAFC" />
+              <rect x="1280.6" y="351.6" width="2.2" height="7.3" fill="#0284C7" />
               <text
-                x="1286"
-                y="359.5"
+                x="1291.5"
+                y="357.8"
                 fontFamily="var(--font-primary), sans-serif"
-                fontSize="4.8"
-                fontWeight="900"
+                fontSize="4.6"
+                fontWeight="800"
                 fill="#0F172A"
                 textAnchor="middle"
               >
                 GJ-06
               </text>
-
-              {/* High-Tech Projector LED Headlamp Cluster */}
-              <g id="headlight-cluster">
-                {/* Outer Polycarbonate Housing */}
-                <path
-                  d="M 1286,326 
-                     L 1296,326 
-                     L 1294,348 
-                     L 1284,348 
-                     Z"
-                  fill="#02080D"
-                  stroke="#38BDF8"
-                  strokeWidth="1.2"
-                  rx="2"
-                />
-
-                {/* L-Shaped Cyan Daytime Running Light (DRL) LED Tube */}
-                <path
-                  d="M 1288,328 L 1294,328 L 1293,344"
-                  fill="none"
-                  stroke="#38BDF8"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-
-                {/* Primary High-Intensity Projector LED Lens with Dynamic Glow */}
-                <circle
-                  cx="1290"
-                  cy="337"
-                  r="5.5"
-                  fill={isDipper ? '#FFFFFF' : '#38BDF8'}
-                  filter="url(#lensGlowFilter)"
-                />
-                <circle cx="1290" cy="337" r="2.8" fill="#FFFFFF" />
-
-                {/* Lower Auxiliary Fog Light Projector */}
-                <circle cx="1288" cy="344" r="2.2" fill="#38BDF8" opacity="0.85" />
-              </g>
             </g>
           </g>
         </g>
 
         {/* ===================================================================
-            LAYER 6: 6 REALISTIC MULTI-AXLE ALCOA ALLOY WHEELS
-            (Rotates smoothly around each wheel's exact center coordinates)
+            LAYER 5: 6 DEEP-DISH ALCOA ALLOY WHEELS (Spinning Inner + Static Lighting)
             =================================================================== */}
-        <g id="all-wheels">
+        <g id="alcoa-multi-axle-wheels">
           {wheelPositions.map((wh, idx) => (
-            <g
-              key={`wheel-${idx}`}
-              className="sitc-wheel-spin"
-              style={{
-                transformOrigin: `${wh.cx}px ${wh.cy}px`,
-              }}
-            >
-              {/* Outer Heavy Rubber Radial Tire */}
+            <g key={`wheel-unit-${idx}`}>
+              {/* Spinning Tire & Forged Rim */}
+              <g
+                className="srtc-wheel-rotator"
+                style={{ transformOrigin: `${wh.cx}px ${wh.cy}px` }}
+              >
+                {/* Heavy Rubber Tire */}
+                <circle cx={wh.cx} cy={wh.cy} r={wh.r} fill="url(#rubberTireSidewall)" />
+                {/* Subtle Dark Tread Pattern */}
+                <circle
+                  cx={wh.cx}
+                  cy={wh.cy}
+                  r={wh.r - 1.5}
+                  fill="none"
+                  stroke="#04080E"
+                  strokeWidth="2.5"
+                  strokeDasharray="3.5 3"
+                />
+                {/* Tire Bead Lip */}
+                <circle cx={wh.cx} cy={wh.cy} r="25.5" fill="none" stroke="#060B12" strokeWidth="2" />
+
+                {/* Deep-Dish Forged Alcoa Rim */}
+                <circle cx={wh.cx} cy={wh.cy} r="23.5" fill="url(#alcoaDishOuter)" stroke="#475569" strokeWidth="1" />
+                {/* Recessed Inner Brake Barrel Shadow */}
+                <circle cx={wh.cx} cy={wh.cy} r="19" fill="#0B131E" opacity="0.35" />
+                <circle cx={wh.cx} cy={wh.cy} r="18.2" fill="url(#alcoaDishOuter)" />
+
+                {/* 10 Chamfered Alcoa Ventilation Holes with Inner Bevel */}
+                {Array.from({ length: 10 }).map((_, hIdx) => {
+                  const angle = (hIdx * 36 * Math.PI) / 180;
+                  const holeX = r2(wh.cx + 14.5 * Math.cos(angle));
+                  const holeY = r2(wh.cy + 14.5 * Math.sin(angle));
+                  return (
+                    <circle
+                      key={`vent-${idx}-${hIdx}`}
+                      cx={holeX}
+                      cy={holeY}
+                      r="2.4"
+                      fill="#070D14"
+                      stroke="#64748B"
+                      strokeWidth="0.6"
+                    />
+                  );
+                })}
+
+                {/* Raised Center Hub Barrel & 8 Lug Nuts */}
+                <circle cx={wh.cx} cy={wh.cy} r="9.8" fill="url(#alcoaCenterCap)" stroke="#475569" strokeWidth="0.8" />
+                {Array.from({ length: 8 }).map((_, nIdx) => {
+                  const nutAngle = (nIdx * 45 * Math.PI) / 180;
+                  const nutX = r2(wh.cx + 7.2 * Math.cos(nutAngle));
+                  const nutY = r2(wh.cy + 7.2 * Math.sin(nutAngle));
+                  return (
+                    <circle
+                      key={`lug-${idx}-${nIdx}`}
+                      cx={nutX}
+                      cy={nutY}
+                      r="1.15"
+                      fill="#E2E8F0"
+                      stroke="#334155"
+                      strokeWidth="0.4"
+                    />
+                  );
+                })}
+                {/* Gold SRTC Hub Emblem */}
+                <circle cx={wh.cx} cy={wh.cy} r="3.6" fill="#071F33" />
+                <circle cx={wh.cx} cy={wh.cy} r="1.8" fill="#E8B94F" />
+              </g>
+
+              {/* Static Overhead Lighting & Fender Arch Cast Shadow (Does NOT rotate) */}
               <circle
                 cx={wh.cx}
                 cy={wh.cy}
-                r="38"
-                fill="url(#tireRubberGrad)"
-                stroke="#020617"
-                strokeWidth="2"
+                r={wh.r}
+                fill="url(#wheelArchShadowOverlay)"
+                pointerEvents="none"
               />
-              {/* Radial Tread Depth Ring */}
-              <circle
-                cx={wh.cx}
-                cy={wh.cy}
-                r="35"
-                fill="none"
-                stroke="#334155"
-                strokeWidth="1"
-                strokeDasharray="4 2.5"
-              />
-              {/* Sidewall Bevel Highlight */}
-              <circle cx={wh.cx} cy={wh.cy} r="28" fill="#1E293B" stroke="#0F172A" strokeWidth="1.5" />
-
-              {/* Polished Alcoa 10-Hole Forged Alloy Rim */}
-              <circle
-                cx={wh.cx}
-                cy={wh.cy}
-                r="24"
-                fill="url(#alloyRimGrad)"
-                stroke="#64748B"
-                strokeWidth="1.5"
-              />
-
-              {/* 10 Circular Rim Ventilation Holes */}
-              {Array.from({ length: 10 }).map((_, hIdx) => {
-                const angle = (hIdx * 36 * Math.PI) / 180;
-                const holeX = r2(wh.cx + 16 * Math.cos(angle));
-                const holeY = r2(wh.cy + 16 * Math.sin(angle));
-                return (
-                  <circle
-                    key={`hole-${idx}-${hIdx}`}
-                    cx={holeX}
-                    cy={holeY}
-                    r="2.8"
-                    fill="#0F172A"
-                  />
-                );
-              })}
-
-              {/* Center Chrome Hubcap Housing */}
-              <circle
-                cx={wh.cx}
-                cy={wh.cy}
-                r="10.5"
-                fill="url(#chromeUltraGrad)"
-                stroke="#475569"
-                strokeWidth="1"
-              />
-
-              {/* 8 Chrome Lug Nut Bolts */}
-              {Array.from({ length: 8 }).map((_, nIdx) => {
-                const nutAngle = (nIdx * 45 * Math.PI) / 180;
-                const nutX = r2(wh.cx + 7.5 * Math.cos(nutAngle));
-                const nutY = r2(wh.cy + 7.5 * Math.sin(nutAngle));
-                return (
-                  <circle
-                    key={`nut-${idx}-${nIdx}`}
-                    cx={nutX}
-                    cy={nutY}
-                    r="1.2"
-                    fill="#FFFFFF"
-                  />
-                );
-              })}
-
-              {/* Center SRTC Corporate Medallion */}
-              <circle cx={wh.cx} cy={wh.cy} r="4" fill="#0B2F4A" />
-              <circle cx={wh.cx} cy={wh.cy} r="2" fill="#E8B94F" />
             </g>
           ))}
         </g>

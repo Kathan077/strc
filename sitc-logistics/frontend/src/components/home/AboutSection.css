@@ -552,7 +552,7 @@
 
 .sitc-about-visual-card {
   position: relative;
-  min-height: 590px;
+  min-height: 430px;
   border-radius: 28px;
   overflow: hidden;
   background-color: #071F33;
@@ -841,48 +841,171 @@
 
 
 /* --------------------------------------------------------------------------
-   Executive Testimonial Anchor Card (Deep Navy Luxury)
+   Executive Testimonial Anchor Card (Deep Oxford Navy Architectural Plaque)
    -------------------------------------------------------------------------- */
 
 .sitc-about-testimonial-card {
-  background: #0B2F4A; /* Deep Navy Blue Luxury Anchor */
-  border: 1.5px solid rgba(232, 185, 79, 0.4);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.75rem;
+  background: linear-gradient(148deg, #0b2f4a 0%, #072035 58%, #041320 100%);
+  border: 1px solid rgba(232, 185, 79, 0.35);
   color: #FFFFFF;
-  padding: 1.6rem 1.6rem 1.4rem 1.6rem;
+  padding: 2.25rem 2.35rem;
   position: relative;
   overflow: hidden;
-  border-radius: 20px;
-  box-shadow: 0 12px 34px rgba(11, 47, 74, 0.22);
+  border-radius: 26px;
+  box-shadow:
+    0 20px 48px rgba(6, 26, 43, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
+}
+
+.sitc-testimonial-glow {
+  position: absolute;
+  top: -70px;
+  right: -60px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232, 185, 79, 0.16) 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.sitc-testimonial-watermark {
+  position: absolute;
+  top: 0.4rem;
+  right: 1.65rem;
+  font-family: Georgia, serif;
+  font-size: 7.5rem;
+  line-height: 1;
+  color: rgba(232, 185, 79, 0.08);
+  pointer-events: none;
+  user-select: none;
 }
 
 .sitc-testimonial-header {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.85rem;
+  gap: 1rem;
+  flex-wrap: wrap;
 }
 
-.sitc-testimonial-tag {
+.sitc-testimonial-kicker {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.32rem 0.85rem;
-  background: linear-gradient(135deg, #E8B94F 0%, #DCA738 100%);
-  color: #0B2F4A;
-  font-size: 0.65rem;
-  font-weight: 850;
-  letter-spacing: 0.08em;
-  border-radius: 6px;
+  gap: 0.65rem;
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #E8B94F;
 }
 
+.sitc-testimonial-kicker__line {
+  width: 22px;
+  height: 1.5px;
+  background: linear-gradient(90deg, #E8B94F, rgba(232, 185, 79, 0.2));
+}
 
+.sitc-testimonial-est {
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(246, 220, 147, 0.85);
+  border: 1px solid rgba(232, 185, 79, 0.28);
+  background: rgba(232, 185, 79, 0.07);
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+}
 
 .sitc-testimonial-quote {
-  font-size: 0.94rem;
-  line-height: 1.65;
-  color: #E2E8F0;
-  font-style: italic;
+  position: relative;
+  z-index: 2;
   margin: 0;
+  padding-left: 1.35rem;
+  border-left: 2.5px solid #E8B94F;
+}
+
+.sitc-testimonial-quote__text {
+  font-family: var(--font-primary), sans-serif;
+  font-size: clamp(1.08rem, 1.45vw, 1.32rem);
+  font-weight: 500;
+  line-height: 1.62;
+  letter-spacing: -0.01em;
+  color: #F8FAFC;
+  margin: 0;
+}
+
+.sitc-testimonial-footer {
+  position: relative;
+  z-index: 2;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.sitc-testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.sitc-testimonial-monogram {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, rgba(232, 185, 79, 0.22) 0%, rgba(232, 185, 79, 0.06) 100%);
+  border: 1px solid rgba(232, 185, 79, 0.45);
+  color: #F6DC93;
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sitc-testimonial-author-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.sitc-testimonial-name {
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.01em;
+}
+
+.sitc-testimonial-role {
+  font-family: var(--font-secondary), sans-serif;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #94A3B8;
+}
+
+.sitc-testimonial-region {
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: rgba(232, 185, 79, 0.78);
 }
 
 /* ==========================================================================
@@ -1236,8 +1359,18 @@
   }
 
   .sitc-about-testimonial-card {
-    padding: 1.4rem 1.25rem;
+    padding: 1.65rem 1.45rem;
     border-radius: 18px;
+    gap: 1.35rem;
+  }
+
+  .sitc-testimonial-quote {
+    padding-left: 1rem;
+  }
+
+  .sitc-testimonial-quote__text {
+    font-size: 1rem;
+    line-height: 1.58;
   }
 }
 
@@ -1360,13 +1493,18 @@
   }
 
   .sitc-about-testimonial-card {
-    padding: 1.25rem 1.05rem;
+    padding: 1.45rem 1.15rem;
     border-radius: 16px;
+    gap: 1.15rem;
   }
 
-  .sitc-testimonial-quote {
-    font-size: 0.86rem;
+  .sitc-testimonial-quote__text {
+    font-size: 0.94rem;
     line-height: 1.55;
+  }
+
+  .sitc-testimonial-region {
+    display: none;
   }
 }
 

@@ -1,7 +1,6 @@
 import ServicesHero from '@/components/services/ServicesHero';
 import ServicesCoreSection from '@/components/services/ServicesCoreSection';
 import ServicesIndustryContainerSection from '@/components/services/ServicesIndustryContainerSection';
-import ServicesProcessWorkflowSection from '@/components/services/ServicesProcessWorkflowSection';
 import ServicesClientsTrustSection from '@/components/services/ServicesClientsTrustSection';
 import TruckContactCTA from '@/components/home/TruckContactCTA';
 import LazySection from '@/components/common/LazySection';
@@ -51,17 +50,12 @@ export default async function ServicesPage() {
         <ServicesIndustryContainerSection data={content?.industries} />
       </LazySection>
 
-      {/* 4. 4-Step Industrial Freight Execution Pipeline & Quality Compliance */}
-      <LazySection minHeight="600px">
-        <ServicesProcessWorkflowSection data={content?.workflow} />
-      </LazySection>
-
-      {/* 5. Enterprise Client Trust & Verified Corporate Corridors */}
+      {/* 4. Enterprise Client Trust & Verified Corporate Corridors */}
       <LazySection minHeight="550px">
         <ServicesClientsTrustSection data={content?.trustClients} />
       </LazySection>
 
-      {/* 6. Grand Finale Interactive Highway Container Truck Contact CTA */}
+      {/* 5. Grand Finale Interactive Highway Container Truck Contact CTA */}
       <LazySection minHeight="580px">
         <TruckContactCTA data={content?.truckContactCTA} />
       </LazySection>
