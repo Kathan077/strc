@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import {
   CalendarCheck,
   PackageCheck,
@@ -79,8 +79,6 @@ const DEFAULT_STEPS = [
 ];
 
 export default function AboutProcessSection({ data }) {
-  const [hoveredIdx, setHoveredIdx] = useState(null);
-
   const steps = data?.steps && data.steps.length > 0 ? data.steps : DEFAULT_STEPS;
   const title = data?.title || 'Simple, Transparent &';
   const titleGold = data?.titleGold || 'Precision-Driven.';
@@ -94,7 +92,7 @@ export default function AboutProcessSection({ data }) {
         {/* ====================================================================
             HEADER: 100% English, Confident & Minimalist
             ==================================================================== */}
-        <div className="srtc-process-clean__header">
+        <div className="srtc-process-clean__header" data-reveal="up">
           <h2 className="srtc-process-clean__title">
             {title} <span className="srtc-process-gold">{titleGold}</span>
           </h2>
@@ -108,14 +106,12 @@ export default function AboutProcessSection({ data }) {
             ==================================================================== */}
         <div className="srtc-wheel-fleet-grid">
           {steps.map((step, idx) => {
-            const isHovered = hoveredIdx === idx;
-
             return (
               <div
                 key={step._id || step.id || `process-wheel-step-${step.number || idx}-${idx}`}
-                className={`srtc-wheel-unit-card ${isHovered ? 'is-wheel-hovered' : ''}`}
-                onMouseEnter={() => setHoveredIdx(idx)}
-                onMouseLeave={() => setHoveredIdx(null)}
+                data-reveal="scale"
+                style={{ '--reveal-delay': `${idx * 90}ms` }}
+                className="srtc-wheel-unit-card"
               >
                 {/* ------------------------------------------------------------
                     PHOTOREALISTIC COMMERCIAL TRUCK TIRE & ALCOA ALLOY WHEEL SVG

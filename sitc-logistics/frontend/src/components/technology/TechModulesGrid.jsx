@@ -39,7 +39,7 @@ export default function TechModulesGrid() {
     <section className="srtc-tech-modules-section">
       <div className="srtc-tech-modules-container">
         {/* Header (Clean Title & Subtitle, No Pill Badge) */}
-        <div className="srtc-tech-modules-header">
+        <div className="srtc-tech-modules-header" data-reveal="up">
           <h2 className="srtc-tech-modules-title">
             Core Operational Modules
           </h2>
@@ -51,8 +51,13 @@ export default function TechModulesGrid() {
 
         {/* 4 Clean Container Cards Grid */}
         <div className="srtc-tech-grid">
-          {TECH_MODULES.map((mod) => (
-            <article key={mod.id} className="srtc-tech-card srtc-container-box">
+          {TECH_MODULES.map((mod, idx) => (
+            <article
+              key={mod.id}
+              data-reveal="scale"
+              style={{ '--reveal-delay': `${idx * 80}ms` }}
+              className="srtc-tech-card srtc-container-box"
+            >
               {/* ISO Container Corner Castings */}
               <span className="srtc-casting srtc-casting--tl" aria-hidden="true" />
               <span className="srtc-casting srtc-casting--tr" aria-hidden="true" />

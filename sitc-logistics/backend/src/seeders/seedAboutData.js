@@ -32,11 +32,11 @@ const aboutSeedData = {
         delay: '80ms',
       },
       {
-        id: 'fleet',
-        title: 'Privately Owned Fleet',
-        number: 'Largest',
-        icon: 'Truck',
-        description: 'One of India’s largest privately owned fleets operating 24/7.',
+        id: 'clients',
+        title: 'Active Clients',
+        number: '300+',
+        icon: 'Users',
+        description: 'Trusted by 300+ corporates and industrial enterprises across India.',
         variant: 'gold',
         delay: '160ms',
       },
@@ -276,6 +276,117 @@ const aboutSeedData = {
     statusText: '24/7 NATIONWIDE LINEHAUL FLEET READY FOR DISPATCH',
     buttonText: 'Contact Dispatch / Book Linehaul',
     buttonLink: '/contact',
+  },
+  challenges: {
+    kicker: 'SRTC SUPPLY CHAIN PVT. LTD.',
+    title: 'CHALLENGES WE HANDLE, SOLUTIONS WE DELIVER',
+    tagline:
+      'Every Challenge Demands Experience, Every Situation Requires Action, and Every Delivery Deserves Responsibility.',
+    introParagraphs: [
+      "No logistics plan survives the road unchanged. Highways close, weather turns, vehicles break down and schedules shift. A dependable partner isn't one that never faces problems. It's one that handles them well.",
+      "Since 2003, SRTC Supply Chain Pvt. Ltd. has learned through 23 years on the ground that every shipment carries our customer's commitment to their business. When something goes wrong, we act fast: we assess the situation, explore every practical option and keep customers informed at every step.",
+      'Here are the challenges we face most often, and how we respond.',
+    ],
+    items: [
+      {
+        id: 'transportation-delays',
+        number: '01',
+        shortTitle: 'Transportation Delays',
+        title: '01. Transportation Delays: Keeping Shipments Moving When Roads Stand Still',
+        subtitle: 'When the route changes, our planning changes with it.',
+        challenge:
+          'A single accident on a national highway, an unannounced construction zone or a sudden entry restriction can hold a loaded truck for hours. Route diversions add distance and time, and a delivery window that looked comfortable in the morning can be at risk by afternoon. For the customer, a delayed truck can mean an idle production line, a missed retail slot or a disappointed end client.',
+        response:
+          'Our operations team stays in direct contact with drivers to understand exactly where the vehicle is held and why. We assess how long the hold is likely to last, evaluate alternative routes that are practical for the vehicle and the cargo, and guide the driver accordingly. Where the original schedule can no longer be met, we inform the customer early, share a realistic revised arrival time and coordinate with the receiving team so unloading can be planned around it.',
+        commitment:
+          'We cannot control traffic, but we take full responsibility for how a delay is managed: clear information, sensible decisions and steady progress towards safe delivery.',
+        icon: 'Clock',
+      },
+      {
+        id: 'vehicle-fleet-challenges',
+        number: '02',
+        shortTitle: 'Vehicle & Fleet Challenges',
+        title: '02. Vehicle & Fleet Challenges: When the Truck Stops, the Response Begins',
+        subtitle: 'A breakdown halts the vehicle, never our coordination.',
+        challenge:
+          "Even well-maintained vehicles face the unexpected: a tyre puncture on a remote stretch, a mechanical failure mid-journey or a vehicle unavailable at the time of loading. Each of these leaves cargo exposed and a delivery schedule uncertain. The longer a stranded vehicle waits without a plan, the greater the risk to the goods and to the customer's operations.",
+        response:
+          "The moment a driver reports a problem, our team establishes the vehicle's location, the nature of the fault and the condition of the cargo. We coordinate maintenance support to bring the vehicle back on the road wherever a quick repair is possible. If the repair will take too long, we evaluate alternative vehicle arrangements and plan a safe transfer of goods. Throughout, we focus on securing the cargo and keeping the customer updated on the expected recovery time.",
+        commitment:
+          'When a vehicle fails, the goods remain our responsibility. We act quickly, protect the load and work to keep the delay as short as possible.',
+        icon: 'Wrench',
+      },
+      {
+        id: 'weather-road-conditions',
+        number: '03',
+        shortTitle: 'Weather & Road Conditions',
+        title: '03. Weather & Road Conditions: Safety First, in Every Season',
+        subtitle: 'We respect the weather, and we plan around it.',
+        challenge:
+          "India's monsoon brings heavy rainfall, flooded underpasses and waterlogged highways. Winter fog cuts visibility to a few metres, and damaged or washed-out roads can make familiar routes unsafe overnight. In these conditions, pushing ahead at any cost puts drivers, vehicles and cargo at serious risk, while waiting without direction only adds to the uncertainty.",
+        response:
+          'Our team gathers information from drivers on the ground about current road and weather conditions before deciding how to proceed. Where a route is unsafe, we consider safer alternatives, even if they are longer. When travel must pause, we advise drivers to halt at secure locations until conditions improve. We review the transportation schedule, communicate revised timelines to the customer and take care that goods are protected from water and moisture during transit and halts.',
+        commitment:
+          'We will not trade safety for speed. Our decisions in bad weather are made to protect people and cargo, and to deliver as soon as it is responsible to do so.',
+        icon: 'CloudRain',
+      },
+      {
+        id: 'urgent-shipment-requirements',
+        number: '04',
+        shortTitle: 'Urgent Shipment Requirements',
+        title: '04. Urgent Shipment Requirements: Responding When Time Is the Priority',
+        subtitle: 'When your deadline is close, our response is closer.',
+        challenge:
+          'Some requests cannot wait for the next planned dispatch. A plant runs short of raw material, a production deadline moves forward, or a priority consignment must leave the same day. Last-minute requirements put pressure on vehicle availability, loading teams and documentation, and a slow response can cost the customer far more than the freight itself.',
+        response:
+          "We begin by understanding the real urgency: the quantity, the destination, the required arrival time and what is at stake if it slips. Our team then checks vehicle availability across our own resources and trusted transport partners, and selects an option suited to the cargo and the timeline. We coordinate loading, paperwork and dispatch closely with the customer's site so no time is lost at the gate, and we give an honest assessment of what can be achieved within the available window.",
+        commitment:
+          'We treat urgent requests with the seriousness they deserve, giving fast answers, realistic timelines and focused coordination from loading to arrival.',
+        icon: 'Zap',
+      },
+      {
+        id: 'warehouse-inventory-challenges',
+        number: '05',
+        shortTitle: 'Warehouse & Inventory',
+        title: '05. Warehouse & Inventory Challenges: Order and Accuracy Behind Every Dispatch',
+        subtitle: 'A well-run warehouse is where reliable delivery begins.',
+        challenge:
+          'Warehouse problems rarely announce themselves. A stock count that does not match the records, goods stored where they cannot be easily identified, limited space during peak inflow or a queue of trucks waiting to load can all slow the entire supply chain. Errors at this stage travel forward, turning into short shipments, wrong deliveries and lost time.',
+        response:
+          'Our warehousing approach is built on organised storage and disciplined verification. We arrange stock so it can be located and moved efficiently, and we check quantities at receipt and before dispatch to identify mismatches early. When discrepancies arise, our team investigates them with the customer instead of letting them pass downstream. We plan space around expected inflows, schedule loading and unloading to reduce waiting time, and make sure goods are handled with the care their nature requires.',
+        commitment:
+          "We treat the customer's inventory as if it were our own, keeping it accounted for, properly handled and ready to move when the business needs it.",
+        icon: 'Warehouse',
+      },
+      {
+        id: 'supply-chain-disruptions',
+        number: '06',
+        shortTitle: 'Supply Chain Disruptions',
+        title: '06. Supply Chain Disruptions: Steady Coordination When the Chain Is Tested',
+        subtitle: 'When one link weakens, we help strengthen the rest.',
+        challenge:
+          'Modern supply chains are tightly connected, so a problem in one place is quickly felt everywhere. A supplier misses a dispatch, raw material runs short, a production line stops, transport capacity tightens in peak season or a distribution route is interrupted. Customers are then left balancing competing priorities with limited information and limited time.',
+        response:
+          'Our team works alongside the customer to understand which shipments matter most and why. We coordinate with suppliers, transporters, warehouse teams and consignees to build a clear picture of what is available and when. Based on that picture, we help reorganise dispatch priorities, review transportation and warehousing options, and plan interim storage or phased movements where they make sense. Regular updates keep every stakeholder working from the same information.',
+        commitment:
+          "In a disruption, we act as an extension of the customer's own team, bringing structure, coordination and practical options to keep critical goods moving.",
+        icon: 'Network',
+      },
+      {
+        id: 'managing-unexpected-situations',
+        number: '07',
+        shortTitle: 'Unexpected Situations',
+        title: '07. Managing Unexpected Situations: Prepared for What No Plan Predicts',
+        subtitle: 'Experience is knowing what to do when nothing goes to plan.',
+        challenge:
+          'Some situations fit no checklist. A route closes without notice, a cargo-related issue appears mid-transit, the delivery location changes after dispatch, an emergency vehicle is needed within hours, or operations at a site are suddenly interrupted. These moments test a logistics partner more than any routine shipment ever will.',
+        response:
+          'We do not wait for a problem to resolve itself. Our operations team moves quickly to understand what has happened, what is at risk and who needs to be involved. We coordinate at ground level with drivers, transporters, warehouse staff and the customer, and make practical decisions based on the facts in front of us. Where needed, we put alternative arrangements in place, whether that means a revised route, a different vehicle or a new delivery plan. We keep the customer informed and follow up continuously until the situation is fully resolved.',
+        commitment:
+          'When the unexpected happens, SRTC takes ownership. We stay involved, stay accountable and stay with the shipment until it reaches the right hands.',
+        icon: 'ShieldAlert',
+      },
+    ],
   },
 };
 

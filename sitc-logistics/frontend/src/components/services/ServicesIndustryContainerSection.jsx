@@ -50,7 +50,7 @@ export default function ServicesIndustryContainerSection({ data }) {
     >
       <div className="srtc-ind-container">
         {/* Section Header */}
-        <div className="srtc-ind-header">
+        <div className="srtc-ind-header" data-reveal="up">
           <h2 className="srtc-ind-title">
             {title}
           </h2>
@@ -67,6 +67,8 @@ export default function ServicesIndustryContainerSection({ data }) {
             return (
               <article
                 key={item.id}
+                data-reveal="scale"
+                style={{ '--reveal-delay': `${idx * 80}ms` }}
                 className={`srtc-ind-card ${item.isFeatured ? 'srtc-ind-card--featured' : ''}`}
               >
 

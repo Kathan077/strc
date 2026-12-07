@@ -44,9 +44,9 @@ const HomepageContentSchema = new mongoose.Schema(
         sub: { type: String, default: 'Est. 2003 by Menandbhai' },
       },
       tabCard2: {
-        label: { type: String, default: 'Freight Network' },
-        stat: { type: String, default: 'Largest' },
-        sub: { type: String, default: 'Privately Owned Fleets' },
+        label: { type: String, default: 'Client Network' },
+        stat: { type: String, default: '300+' },
+        sub: { type: String, default: 'Active Clients' },
       },
       stats: {
         shipments: { type: Number, default: 50000 },
@@ -160,10 +160,11 @@ const HomepageContentSchema = new mongoose.Schema(
     },
     values: {
       image: { type: String, default: '/images/values/srtc-blue-linehaul-truck.jpg' },
-      title: { type: String, default: 'Built on Trust, Safety & Operational Excellence' },
+      kicker: { type: String, default: 'SRTC SUPPLY CHAIN PVT. LTD.' },
+      title: { type: String, default: 'Our Strength in Numbers' },
       subtitle: {
         type: String,
-        default: 'Every consignment entrusted to SRTC moves under uncompromised corporate governance, strict safety mandates, and verified sustainability practices.',
+        default: 'Numbers that reflect our experience, operational capabilities and commitment to excellence.',
       },
       pillars: [
         {
@@ -174,6 +175,25 @@ const HomepageContentSchema = new mongoose.Schema(
           badge: { type: String, default: '' },
           desc: { type: String, default: '' },
           metric: { type: String, default: '' },
+        },
+      ],
+      establishment: {
+        label: { type: String, default: 'Company Establishment' },
+        year: { type: String, default: '2003' },
+        sublabel: { type: String, default: 'Established Since' },
+      },
+    },
+    whyChooseUs: {
+      kicker: { type: String, default: 'WHY CHOOSE SRTC SUPPLY CHAIN?' },
+      title: { type: String, default: 'A Logistics Partner You Can Rely On.' },
+      paragraphs: [{ type: String }],
+      listHeading: { type: String, default: 'Why Businesses Choose Us:' },
+      reasons: [
+        {
+          id: { type: String, default: '' },
+          title: { type: String, default: '' },
+          description: { type: String, default: '' },
+          icon: { type: String, default: 'Award' },
         },
       ],
     },

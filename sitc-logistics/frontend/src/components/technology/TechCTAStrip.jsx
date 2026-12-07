@@ -9,7 +9,7 @@ export default function TechCTAStrip() {
   return (
     <section className="srtc-tech-cta-section">
       <div className="srtc-tech-cta-container">
-        <div className="srtc-tech-cta-card">
+        <div className="srtc-tech-cta-card" data-reveal="scale">
           <div className="srtc-tech-cta-content">
             <h2 className="srtc-tech-cta-title">
               Ready to Book Your Commercial Freight?

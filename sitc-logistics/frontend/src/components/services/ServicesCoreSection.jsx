@@ -374,7 +374,7 @@ export default function ServicesCoreSection({ data }) {
         </div>
 
         {/* 2. Foreground Editorial Layout (01-05 Rail Preserved) */}
-        <div className="srtc-rotary-foreground">
+        <div className="srtc-rotary-foreground" data-reveal="up">
           <nav className="srtc-index-rail" aria-label="Services Step Index">
             {services.map((srv, idx) => {
               const isActive = idx === slideState.activeIdx;
@@ -447,7 +447,7 @@ export default function ServicesCoreSection({ data }) {
          ===================================================================== */}
       <div className="srtc-mobile-services-stack">
         {services.map((srv) => (
-          <article key={srv.id} className="srtc-mobile-service-card">
+          <article key={srv.id} data-reveal="up" className="srtc-mobile-service-card">
             <div className="srtc-mobile-service-visual">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={srv.image} alt={srv.imageAlt} className="srtc-mobile-service-img" loading="lazy" />

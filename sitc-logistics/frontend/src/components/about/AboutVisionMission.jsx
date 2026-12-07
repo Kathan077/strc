@@ -37,7 +37,7 @@ export default function AboutVisionMission({ data }) {
         {/* ====================================================================
             HEADER: Title & Subtitle (Kicker & Filter Bar Removed)
             ==================================================================== */}
-        <div className="srtc-vm-header">
+        <div className="srtc-vm-header" data-reveal="up">
           <h2 className="srtc-vm-title">
             {title.includes('Mission') && title.includes('Vision') ? (
               <>
@@ -59,7 +59,7 @@ export default function AboutVisionMission({ data }) {
           {/* ------------------------------------------------------------------
               VAULT 1: THE MISSION CONTAINER (Deep Imperial Navy with Corrugated Steel)
               ------------------------------------------------------------------ */}
-          <article className="srtc-container-vault srtc-container-vault--mission">
+          <article className="srtc-container-vault srtc-container-vault--mission" data-reveal="scale">
             {/* Container Top Casting Header Frame */}
             <div className="srtc-vault-header-frame">
               <div className="srtc-vault-casting srtc-vault-casting--left">
@@ -158,7 +158,7 @@ export default function AboutVisionMission({ data }) {
           {/* ------------------------------------------------------------------
               VAULT 2: THE VISION CONTAINER (Imperial Navy with Corrugated Steel)
               ------------------------------------------------------------------ */}
-          <article className="srtc-container-vault srtc-container-vault--vision">
+          <article className="srtc-container-vault srtc-container-vault--vision" data-reveal="scale" style={{ '--reveal-delay': '120ms' }}>
             <div className="srtc-vault-header-frame">
               <div className="srtc-vault-casting srtc-vault-casting--left">
                 <div className="srtc-vault-twistlock" />

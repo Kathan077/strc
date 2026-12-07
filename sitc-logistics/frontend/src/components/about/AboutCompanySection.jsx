@@ -101,7 +101,7 @@ export default function AboutCompanySection({ data }) {
             - Badges positioned cleanly with ZERO image cutoff or obstruction
             ==================================================================== */}
         <div className="srtc-about-company__media-col">
-          <div className="srtc-about-company__collage">
+          <div className="srtc-about-company__collage" data-reveal="scale">
             {/* Top Main Card: Operations Supervisor / Founder */}
             <div className="srtc-about-company__card-top">
               <img
@@ -125,7 +125,7 @@ export default function AboutCompanySection({ data }) {
         {/* ====================================================================
             RIGHT COLUMN: Content Column (100% Preserved Styles & Class Names)
             ==================================================================== */}
-        <div className="srtc-about-company__content-col">
+        <div className="srtc-about-company__content-col" data-reveal="up" style={{ '--reveal-delay': '90ms' }}>
           {/* Main Headline */}
           <h2 className="srtc-about-company__title">
             {title} <span className="srtc-title-accent">{titleAccent}</span> {titleSuffix}
@@ -143,8 +143,9 @@ export default function AboutCompanySection({ data }) {
               return (
                 <div
                   key={item._id || item.year || idx}
+                  data-reveal="up"
                   className="srtc-history-card"
-                  style={{ '--milestone-delay': item.delay || `${(idx + 1) * 80}ms` }}
+                  style={{ '--milestone-delay': item.delay || `${(idx + 1) * 80}ms`, '--reveal-delay': item.delay || `${(idx + 1) * 80}ms` }}
                 >
                   <div className="srtc-history-card__header">
                     <span className="srtc-history-card__badge">{item.year}</span>

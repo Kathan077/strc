@@ -11,14 +11,10 @@ const seedBlogs = async () => {
     await connectDB();
     console.log('[Blog Seeder] Connected to MongoDB Atlas...');
 
+    await BlogPost.deleteMany({});
     for (const post of BLOG_POSTS) {
-      const existing = await BlogPost.findOne({ slug: post.slug });
-      if (!existing) {
-        await BlogPost.create(post);
-        console.log(`[Blog Seeder] Seeded post: ${post.slug}`);
-      } else {
-        console.log(`[Blog Seeder] Post already exists: ${post.slug} (skipping)`);
-      }
+      await BlogPost.create(post);
+      console.log(`[Blog Seeder] Seeded post: ${post.slug}`);
     }
 
     const count = await BlogPost.countDocuments();

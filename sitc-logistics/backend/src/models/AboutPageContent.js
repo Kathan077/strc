@@ -200,6 +200,31 @@ const AboutPageContentSchema = new mongoose.Schema(
       buttonText: { type: String, default: 'Initiate Urgent Fleet Request' },
       buttonLink: { type: String, default: '/contact' },
     },
+
+    // Challenges We Handle, Solutions We Deliver
+    challenges: {
+      kicker: { type: String, default: 'SRTC SUPPLY CHAIN PVT. LTD.' },
+      title: { type: String, default: 'CHALLENGES WE HANDLE, SOLUTIONS WE DELIVER' },
+      tagline: {
+        type: String,
+        default:
+          'Every Challenge Demands Experience, Every Situation Requires Action, and Every Delivery Deserves Responsibility.',
+      },
+      introParagraphs: [{ type: String }],
+      items: [
+        {
+          id: { type: String, default: '' },
+          number: { type: String, default: '' },
+          shortTitle: { type: String, default: '' },
+          title: { type: String, default: '' },
+          subtitle: { type: String, default: '' },
+          challenge: { type: String, default: '' },
+          response: { type: String, default: '' },
+          commitment: { type: String, default: '' },
+          icon: { type: String, default: 'Clock' },
+        },
+      ],
+    },
   },
   { timestamps: true }
 );

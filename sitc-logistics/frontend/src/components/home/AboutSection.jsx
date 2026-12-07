@@ -6,7 +6,7 @@ import {
   ArrowUpRight,
   ShieldCheck,
   Sparkles,
-  MapPin,
+  Users,
   TrendingUp,
   Radio,
   Activity,
@@ -229,7 +229,7 @@ function AboutSection({ data }) {
         {/* ==========================================================================
             1. Section Header Row (Big Bold Editorial Typography + Corporate Narrative)
             ========================================================================== */}
-        <header ref={headerRef} className={`sitc-about-header ${isHeaderVisible ? 'is-visible' : ''}`}>
+        <header ref={headerRef} data-reveal="up" className={`sitc-about-header ${isHeaderVisible ? 'is-visible' : ''}`}>
           <div className="sitc-about-header__left">
             <h2 className="sitc-about-title">
               {data?.titleLine1 || 'Reliable'} <br />
@@ -271,6 +271,7 @@ function AboutSection({ data }) {
               ------------------------------------------------------------------ */}
           <div
             ref={visualCardRef}
+            data-reveal="scale"
             className={`sitc-about-visual-card ${isVisualVisible ? 'is-visible' : ''}`}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
@@ -309,13 +310,13 @@ function AboutSection({ data }) {
                 <div className="sitc-sculpted-tab__notch-cut" />
                 <div className="sitc-sculpted-tab__inner">
                   <div className="sitc-sculpted-tab__meta">
-                    <span className="sitc-sculpted-tab__label">{data?.tabCard2?.label || 'Freight Network'}</span>
-                    <MapPin size={14} className="sitc-sculpted-tab__icon" />
+                    <span className="sitc-sculpted-tab__label">{data?.tabCard2?.label || 'Client Network'}</span>
+                    <Users size={14} className="sitc-sculpted-tab__icon" />
                   </div>
                   <div className="sitc-sculpted-tab__stat">
-                    {data?.tabCard2?.stat || 'Largest'}
+                    {data?.tabCard2?.stat || '300+'}
                   </div>
-                  <div className="sitc-sculpted-tab__sub">{data?.tabCard2?.sub || 'Privately Owned Fleets'}</div>
+                  <div className="sitc-sculpted-tab__sub">{data?.tabCard2?.sub || 'Active Clients'}</div>
                 </div>
               </div>
             </div>
@@ -326,7 +327,7 @@ function AboutSection({ data }) {
               ------------------------------------------------------------------ */}
           <div className="sitc-about-details-col">
             {/* Executive Testimonial Anchor: Founder's Vision */}
-            <div ref={testimonialRef} className={`sitc-about-testimonial-card ${isTestimonialVisible ? 'is-visible' : ''}`}>
+            <div ref={testimonialRef} data-reveal="up" style={{ '--reveal-delay': '120ms' }} className={`sitc-about-testimonial-card ${isTestimonialVisible ? 'is-visible' : ''}`}>
               <div className="sitc-testimonial-glow" aria-hidden="true" />
               <div className="sitc-testimonial-watermark" aria-hidden="true">&ldquo;</div>
 

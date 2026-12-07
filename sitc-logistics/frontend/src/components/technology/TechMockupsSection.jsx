@@ -16,7 +16,7 @@ export default function TechMockupsSection() {
             =================================================================== */}
         <div className="srtc-showcase-row srtc-showcase-row--laptop">
           {/* Column 1: Laptop Realistic 3D Mockup Image */}
-          <div className="srtc-showcase-col srtc-showcase-col--mockup">
+          <div className="srtc-showcase-col srtc-showcase-col--mockup" data-reveal="scale">
             <div className="srtc-mockup-wrapper srtc-mockup-wrapper--laptop">
               <div className="srtc-mockup-ambient-glow" aria-hidden="true" />
               <img
@@ -29,7 +29,7 @@ export default function TechMockupsSection() {
           </div>
 
           {/* Column 2: Text Explanations */}
-          <div className="srtc-showcase-col srtc-showcase-col--text">
+          <div className="srtc-showcase-col srtc-showcase-col--text" data-reveal="up" style={{ '--reveal-delay': '100ms' }}>
             <h2 className="srtc-feature-title">
               Central Freight Dispatch Console
             </h2>
@@ -83,7 +83,7 @@ export default function TechMockupsSection() {
             =================================================================== */}
         <div className="srtc-showcase-row srtc-showcase-row--phone">
           {/* Column 1: Text Explanations */}
-          <div className="srtc-showcase-col srtc-showcase-col--text">
+          <div className="srtc-showcase-col srtc-showcase-col--text" data-reveal="up">
             <h2 className="srtc-feature-title">
               Driver &amp; Dock Handover Mobile App
             </h2>
@@ -132,7 +132,7 @@ export default function TechMockupsSection() {
           </div>
 
           {/* Column 2: Smartphone Realistic 3D Mockup Image */}
-          <div className="srtc-showcase-col srtc-showcase-col--mockup srtc-showcase-col--phone-center">
+          <div className="srtc-showcase-col srtc-showcase-col--mockup srtc-showcase-col--phone-center" data-reveal="scale" style={{ '--reveal-delay': '100ms' }}>
             <div className="srtc-mockup-wrapper srtc-mockup-wrapper--phone">
               <div className="srtc-mockup-ambient-glow" aria-hidden="true" />
               <img

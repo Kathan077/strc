@@ -131,9 +131,9 @@ const initialHomepageData = {
       {
         id: 'transportation-freight',
         category: 'SERVICE 01',
-        title: 'Transportation & Freight Services',
+        title: 'Transportation & Freight',
         description:
-          'Reliable and flexible transportation solutions tailored to your cargo requirements, ensuring efficient movement from origin to destination. Built on more than two decades of on-road experience and supported by our own fleet, every dispatch is carefully planned, closely coordinated and handled with complete responsibility.',
+          'Full and part loads, plus express movement for urgent cargo. Every dispatch planned by a team on the road since 2003.',
         badge: 'SERVICE 01',
         icon: 'Truck',
         image: '/images/services/service-truck-1.jpg',
@@ -146,7 +146,7 @@ const initialHomepageData = {
         category: 'SERVICE 02',
         title: 'Warehousing & Storage',
         description:
-          'Efficient warehousing and storage solutions designed to support smooth inventory management, cargo handling and distribution operations. With organized storage, accurate stock control and disciplined dispatch processes, SRTC keeps your goods secure, well-documented and ready to move whenever your business needs them.',
+          'Secure space, accurate stock and fast turnaround. Your inventory, protected and always order-ready.',
         badge: 'SERVICE 02',
         icon: 'Warehouse',
         image: '/images/services/service-truck-3.jpg',
@@ -159,7 +159,7 @@ const initialHomepageData = {
         category: 'SERVICE 03',
         title: 'End-to-End Supply Chain Management',
         description:
-          'Integrated supply chain solutions that connect transportation, warehousing and distribution through coordinated logistics operations. By managing every stage under one accountable partner, SRTC reduces handovers, improves visibility and helps your business run a leaner, more dependable supply chain.',
+          'A single, joined-up operation from supplier to end customer. Fewer handovers, lower costs, total accountability.',
         badge: 'SERVICE 03',
         icon: 'Layers',
         image: '/images/services/service-supply-chain.jpg',
@@ -172,7 +172,7 @@ const initialHomepageData = {
         category: 'SERVICE 04',
         title: 'Industrial Logistics',
         description:
-          'Specialized logistics solutions designed to support industrial operations, manufacturing facilities and bulk cargo movement. Having served major industrial clients since our early years, SRTC understands production schedules, safety requirements and the precision that industrial cargo demands.',
+          'Comprehensive industrial logistics solutions ensuring smooth material movement, efficient handling and reliable supply chain operations.',
         badge: 'SERVICE 04',
         icon: 'ShieldCheck',
         image: '/images/services/service-industrial.jpg',
@@ -199,7 +199,7 @@ const initialHomepageData = {
     kicker: 'HOW WE WORK • TRANSPARENT LOGISTICS PROCESS',
     title: 'Our Step-by-Step Freight & Transportation Process',
     subtitle:
-      'From initial vehicle allocation to dock handover, every consignment moves through an accountable, verified operational workflow built on two decades of Gujarat linehaul excellence.',
+      'From initial vehicle allocation to final delivery confirmation, every consignment moves through a structured and transparent process, backed by over two decades of logistics and transportation experience.',
     stages: [
       {
         id: 'stage-1',
@@ -209,11 +209,11 @@ const initialHomepageData = {
         title: 'Freight Requirement & Vehicle Allocation',
         subtitle: 'Fast consignment assessment and direct vehicle assignment.',
         description:
-          'Consignor shares cargo specifications (volume, tonnage, and delivery node). We allocate dedicated vehicles (FTL, PTL, or heavy multi-axle trailers) from our fleet with immediate dispatch scheduling.',
-        highlight: 'Immediate vehicle allocation & confirmed reporting schedule',
+          'Customers share their cargo requirements, delivery location and transportation specifications. We allocate suitable fleet vehicles (FTL, PTL or Trailers) with planned dispatch scheduling.',
+        highlight: 'Dedicated Vehicle Allocation & Confirmed Dispatch Schedule.',
         icon: 'ClipboardCheck',
-        meta: 'Immediate Vehicle Allocation',
-        specs: ['Vehicle Assignment: Dedicated Fleet', 'Fleet: 20ft/40ft Multi-Axle'],
+        meta: 'Dedicated Vehicle Allocation',
+        specs: ['Vehicle Assignment: FTL, PTL or Trailers', 'Dispatch: Planned Scheduling'],
       },
       {
         id: 'stage-2',
@@ -221,41 +221,55 @@ const initialHomepageData = {
         stepTag: 'LOADING & COMPLIANCE',
         category: 'LOADING & COMPLIANCE',
         title: 'Dock Loading, Securing & Documentation',
-        subtitle: 'Expert industrial dock securing and verified transit paperwork.',
+        subtitle: 'Supervised dock loading and verified transport documentation.',
         description:
-          'Loading supervised by trained staff with high-tensile lashing, weight distribution, and weather-proof sealing. Full paperwork compliance with verified E-Way Bill and Bilty (LR).',
-        highlight: 'Zero-damage lashing & 100% transit paperwork clearance',
+          'Cargo is carefully loaded and secured under supervision, with proper weight distribution, safety measures and necessary transportation documentation, including E-Way Bill and LR.',
+        highlight: 'Secure Cargo Loading & Verified Transport Documentation.',
         icon: 'Boxes',
-        meta: 'E-Way Bill & Bilty Linked',
-        specs: ['Lashing: High-Tensile Steel Tie-Downs', 'Compliance: 100% Tax & E-Way Ready'],
+        meta: 'E-Way Bill & LR Verified',
+        specs: ['Loading: Supervised Weight Distribution', 'Compliance: E-Way Bill & LR Ready'],
       },
       {
         id: 'stage-3',
         number: '03',
         stepTag: 'HIGHWAY TRANSIT',
         category: 'HIGHWAY TRANSIT',
-        title: 'Dedicated Corridor Transit & GPS Tracking',
-        subtitle: 'Direct industrial corridor linehaul with 24/7 route governance.',
+        title: 'Dedicated Transit & GPS Tracking',
+        subtitle: 'Planned transportation routes with continuous GPS-based tracking.',
         description:
-          'Direct point-to-point transit via national arterial highway spines with zero mid-route transshipment. Professional verified drivers and continuous 24/7 central desk tracking.',
-        highlight: 'Direct highway linehaul with continuous 24/7 route tracking',
+          'Shipments move through planned transportation routes with continuous movement monitoring and GPS-based tracking to maintain visibility throughout the journey.',
+        highlight: 'Monitored Transit & Shipment Tracking Updates.',
         icon: 'Truck',
-        meta: 'Continuous 24/7 Route Tracking',
-        specs: ['Highway Corridors: NH-48 & National Spines', 'Transit: Zero Transshipment Guarantee'],
+        meta: 'GPS-Based Tracking',
+        specs: ['Routes: Planned Transportation Corridors', 'Visibility: Continuous Movement Monitoring'],
       },
       {
         id: 'stage-4',
         number: '04',
         stepTag: 'DESTINATION DELIVERY',
         category: 'DESTINATION DELIVERY',
-        title: 'Safe Dock Handover & Signed POD',
-        subtitle: 'Prompt dock arrival, physical verification, and instant e-POD handover.',
+        title: 'Safe Dock Handover & Delivery Confirmation',
+        subtitle: 'Supervised handover with receiver verification and signed POD.',
         description:
-          'Direct arrival at receiving bay, supervised unloading, and physical verification in the presence of receiver staff, followed by instant signed Proof of Delivery (e-POD).',
-        highlight: 'Verified physical cargo handover & same-day signed POD',
+          'Upon reaching the destination, cargo is handed over under supervision with receiver verification and delivery confirmation through a signed Proof of Delivery (POD).',
+        highlight: 'Verified Delivery & Signed POD Confirmation.',
         icon: 'FileCheck2',
-        meta: 'Signed e-POD Handover',
-        specs: ['Delivery: Direct Receiving Bay', 'POD: Verified Paperless e-POD Handover'],
+        meta: 'Signed POD Confirmation',
+        specs: ['Handover: Supervised Receiver Verification', 'Confirmation: Signed Proof of Delivery (POD)'],
+      },
+      {
+        id: 'stage-5',
+        number: '05',
+        stepTag: 'POST-DELIVERY & CUSTOMER SUPPORT',
+        category: 'POST-DELIVERY & CUSTOMER SUPPORT',
+        title: 'Documentation, Reporting & Customer Assistance',
+        subtitle: 'Completed delivery records, POD sharing, and customer support.',
+        description:
+          'After successful delivery, we complete delivery documentation, share POD records and coordinate with customers for any post-delivery requirements and feedback.',
+        highlight: 'Completed Delivery Records & Customer Support.',
+        icon: 'Headphones',
+        meta: 'POD Records & Support',
+        specs: ['Reporting: Completed Delivery Documentation', 'Support: Post-Delivery Assistance & Feedback'],
       },
     ],
   },
@@ -288,6 +302,59 @@ const initialHomepageData = {
         title: 'Deliver with Confidence',
         desc: 'Safe, punctual delivery backed by strict zero-loss handling protocols and instant digital proof of delivery (e-POD).',
         pill: 'ZERO LOSS',
+      },
+    ],
+  },
+  whyChooseUs: {
+    kicker: 'WHY CHOOSE SRTC SUPPLY CHAIN?',
+    title: 'A Logistics Partner You Can Rely On.',
+    paragraphs: [
+      'Choosing the right logistics partner means choosing reliability, experience, and long-term operational support.',
+      'At SRTC Supply Chain Pvt. Ltd., we go beyond conventional logistics services. We believe in building lasting business relationships through consistent service, customer-focused solutions, and a deep understanding of industry requirements.',
+    ],
+    listHeading: 'Why Businesses Choose Us:',
+    reasons: [
+      {
+        id: 'experience',
+        title: '23+ Years of Experience',
+        description:
+          'More than two decades of industry knowledge and logistics expertise.',
+        icon: 'Award',
+      },
+      {
+        id: 'customer-focused',
+        title: 'Customer-Focused Approach',
+        description:
+          'Solutions developed around individual business and operational requirements.',
+        icon: 'Users',
+      },
+      {
+        id: 'integrated-services',
+        title: 'Integrated Services',
+        description:
+          'Transportation, warehousing, and supply chain solutions under one roof.',
+        icon: 'Layers',
+      },
+      {
+        id: 'industry-understanding',
+        title: 'Industry Understanding',
+        description:
+          'Practical experience in managing diverse industrial logistics requirements.',
+        icon: 'Factory',
+      },
+      {
+        id: 'operational-reliability',
+        title: 'Operational Reliability',
+        description:
+          'Focus on systematic planning, coordination, and dependable execution.',
+        icon: 'ShieldCheck',
+      },
+      {
+        id: 'long-term-partnerships',
+        title: 'Long-Term Partnerships',
+        description:
+          'Building relationships through trust, commitment, and consistent service.',
+        icon: 'Handshake',
       },
     ],
   },
@@ -341,48 +408,80 @@ const initialHomepageData = {
   },
   values: {
     image: '/images/values/srtc-blue-linehaul-truck.jpg',
-    kicker: 'OUR COMMITMENT & FOUNDATIONAL VALUES',
-    title: 'Built on Trust, Safety & Operational Excellence',
+    kicker: 'SRTC SUPPLY CHAIN PVT. LTD.',
+    title: 'Our Strength in Numbers',
     subtitle:
-      'Every consignment entrusted to SRTC moves under uncompromised corporate governance, strict safety mandates, and verified sustainability practices.',
+      'Numbers that reflect our experience, operational capabilities and commitment to excellence.',
     pillars: [
       {
-        id: 'safety',
+        id: 'experience',
         stepNumber: 1,
-        stepLabel: 'Safety',
-        title: 'Safety First Protocol',
-        badge: 'ZERO-HARM STANDARD',
-        desc: 'Advanced telematics, 100% insured cargo transit, and rigorous driver safety audits across every highway mile.',
-        metric: '100% Insured',
+        stepLabel: 'Experience',
+        title: 'Years of Logistic Experience',
+        badge: '',
+        desc: '',
+        metric: '23+',
       },
       {
-        id: 'customer',
+        id: 'daily-transportation',
         stepNumber: 2,
-        stepLabel: 'Customer',
-        title: 'Customer-Centric Focus',
-        badge: 'DEDICATED KEY MGRS',
-        desc: 'Tailored enterprise contracts, proactive status notifications, and dedicated single-point-of-contact account managers.',
-        metric: '24/7 Response',
+        stepLabel: 'Transportation',
+        title: 'Daily Transportation',
+        badge: '',
+        desc: '',
+        metric: '1,100+ MT',
       },
       {
-        id: 'green',
+        id: 'operational-locations',
         stepNumber: 3,
-        stepLabel: 'Green',
-        title: 'Sustainable Fleet Routing',
-        badge: 'ECO-TRANSIT INITIATIVE',
-        desc: 'Optimized multi-axle payloads and smart corridor dispatch reducing fuel burn and highway emissions across India.',
-        metric: 'BS-VI Fleet',
+        stepLabel: 'Locations',
+        title: 'Operational Locations',
+        badge: '',
+        desc: '',
+        metric: '15+',
       },
       {
-        id: 'excellence',
+        id: 'on-time-delivery',
         stepNumber: 4,
-        stepLabel: 'Excellence',
-        title: 'Operational Excellence',
-        badge: '99.4% ON-TIME SLA',
-        desc: 'Continuous highway operations, disciplined bay marshaling, and zero-defect transit standards honed over 23 years.',
-        metric: '99.4% SLA',
+        stepLabel: 'Delivery',
+        title: 'Commitment to On-Time Delivery',
+        badge: '',
+        desc: '',
+        metric: '100%',
+      },
+      {
+        id: 'active-clients',
+        stepNumber: 5,
+        stepLabel: 'Clients',
+        title: 'Active Clients',
+        badge: '',
+        desc: '',
+        metric: '300+',
+      },
+      {
+        id: 'daily-vehicles',
+        stepNumber: 6,
+        stepLabel: 'Vehicles',
+        title: 'Vehicles in Daily Operations',
+        badge: '',
+        desc: '',
+        metric: '44+',
+      },
+      {
+        id: 'safe-goods-movement',
+        stepNumber: 7,
+        stepLabel: 'Safety',
+        title: 'Focus on Safe Goods Movement',
+        badge: '',
+        desc: '',
+        metric: '100%',
       },
     ],
+    establishment: {
+      label: 'Company Establishment',
+      year: '2003',
+      sublabel: 'Established Since',
+    },
   },
   truckContactCTA: {
     statusText: 'SRTC CENTRAL FREIGHT DISPATCH // ACTIVE FLEET',
@@ -413,11 +512,13 @@ const seedHomepageContent = async () => {
     content.process = initialHomepageData.process;
     content.faq = initialHomepageData.faq;
     content.values = initialHomepageData.values;
+    content.whyChooseUs = initialHomepageData.whyChooseUs;
     content.truckContactCTA = initialHomepageData.truckContactCTA;
     content.markModified('services');
     content.markModified('about');
     content.markModified('hero');
     content.markModified('faq');
+    content.markModified('whyChooseUs');
     await content.save();
     console.log('[Seed] Homepage Content verified & refreshed in MongoDB Atlas.');
   }

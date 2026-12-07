@@ -1,8 +1,10 @@
 import React from 'react';
 import TechHero from '@/components/technology/TechHero';
 import TechMockupsSection from '@/components/technology/TechMockupsSection';
+import TechInnovationSection from '@/components/technology/TechInnovationSection';
 import TechModulesGrid from '@/components/technology/TechModulesGrid';
 import TechCTAStrip from '@/components/technology/TechCTAStrip';
+import HomeScrollReveal from '@/components/home/HomeScrollReveal';
 
 export const metadata = {
   title: 'Technology & Logistics Software Engineering | SRTC Supply Chain',
@@ -13,17 +15,22 @@ export const metadata = {
 export default function TechnologyPage() {
   return (
     <main className="srtc-technology-page">
-      {/* 1. Hero: Custom-Engineered Software Platform */}
-      <TechHero />
+      <HomeScrollReveal>
+        {/* 1. Hero: Custom-Engineered Software Platform */}
+        <TechHero />
 
-      {/* 2. Dual Mockups Showcase: Central Dispatch Console (Laptop) & Field App (Phone) */}
-      <TechMockupsSection />
+        {/* 2. Dual Mockups Showcase: Central Dispatch Console (Laptop) & Field App (Phone) */}
+        <TechMockupsSection />
 
-      {/* 3. Four Core Operational Modules (Container-Themed Grid) */}
-      <TechModulesGrid />
+        {/* 3. Technology & Innovation */}
+        <TechInnovationSection />
 
-      {/* 4. Bottom Action & Freight Booking Strip */}
-      <TechCTAStrip />
+        {/* 4. Four Core Operational Modules (Container-Themed Grid) */}
+        <TechModulesGrid />
+
+        {/* 5. Bottom Action & Freight Booking Strip */}
+        <TechCTAStrip />
+      </HomeScrollReveal>
     </main>
   );
 }

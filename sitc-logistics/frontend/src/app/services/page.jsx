@@ -4,6 +4,7 @@ import ServicesIndustryContainerSection from '@/components/services/ServicesIndu
 import ServicesClientsTrustSection from '@/components/services/ServicesClientsTrustSection';
 import TruckContactCTA from '@/components/home/TruckContactCTA';
 import LazySection from '@/components/common/LazySection';
+import HomeScrollReveal from '@/components/home/HomeScrollReveal';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -39,26 +40,28 @@ export default async function ServicesPage() {
 
   return (
     <main className="srtc-services-page" style={{ backgroundColor: '#FFFFFF', minHeight: '100vh' }}>
-      {/* 1. Header Hero Banner — Eager */}
-      <ServicesHero data={content?.hero} />
+      <HomeScrollReveal>
+        {/* 1. Header Hero Banner — Eager */}
+        <ServicesHero data={content?.hero} />
 
-      {/* 2. Core Service Pillars: FTL, PTL & Superfast Cargo, Warehousing (Directly Rendered from Admin Data) */}
-      <ServicesCoreSection data={content?.core} />
+        {/* 2. Core Service Pillars: FTL, PTL & Superfast Cargo, Warehousing (Directly Rendered from Admin Data) */}
+        <ServicesCoreSection data={content?.core} />
 
-      {/* 3. Specialized Intermodal Container Architecture (6 Vertical Industry Solutions) */}
-      <LazySection minHeight="750px">
-        <ServicesIndustryContainerSection data={content?.industries} />
-      </LazySection>
+        {/* 3. Specialized Intermodal Container Architecture (6 Vertical Industry Solutions) */}
+        <LazySection minHeight="750px">
+          <ServicesIndustryContainerSection data={content?.industries} />
+        </LazySection>
 
-      {/* 4. Enterprise Client Trust & Verified Corporate Corridors */}
-      <LazySection minHeight="550px">
-        <ServicesClientsTrustSection data={content?.trustClients} />
-      </LazySection>
+        {/* 4. Enterprise Client Trust & Verified Corporate Corridors */}
+        <LazySection minHeight="550px">
+          <ServicesClientsTrustSection data={content?.trustClients} />
+        </LazySection>
 
-      {/* 5. Grand Finale Interactive Highway Container Truck Contact CTA */}
-      <LazySection minHeight="580px">
-        <TruckContactCTA data={content?.truckContactCTA} />
-      </LazySection>
+        {/* 5. Grand Finale Interactive Highway Container Truck Contact CTA */}
+        <LazySection minHeight="580px">
+          <TruckContactCTA data={content?.truckContactCTA} />
+        </LazySection>
+      </HomeScrollReveal>
     </main>
   );
 }

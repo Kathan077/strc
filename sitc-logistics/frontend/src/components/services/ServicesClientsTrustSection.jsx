@@ -74,7 +74,7 @@ export default function ServicesClientsTrustSection({ data }) {
     <section className="srtc-clients-trust-section" aria-label="Our Top Clients">
       <div className="srtc-clients-container">
         {/* Section Header */}
-        <div className="srtc-clients-header">
+        <div className="srtc-clients-header" data-reveal="up">
           <h2 className="srtc-clients-title">
             {title}
           </h2>
@@ -89,8 +89,14 @@ export default function ServicesClientsTrustSection({ data }) {
             Universal Anti-Clipping Protected Stage Container
             =================================================================== */}
         <div className="srtc-brochure-clients-grid">
-          {dynamicClients.map((client) => (
-            <div key={client.id} className="srtc-brochure-client-card" title={client.name}>
+          {dynamicClients.map((client, idx) => (
+            <div
+              key={client.id}
+              data-reveal="scale"
+              style={{ '--reveal-delay': `${(idx % 6) * 60}ms` }}
+              className="srtc-brochure-client-card"
+              title={client.name}
+            >
               <div className="srtc-client-logo-stage">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img

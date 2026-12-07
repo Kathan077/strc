@@ -5,6 +5,7 @@ import {
   History,
   Route,
   Truck,
+  Users,
   ShieldCheck,
   ArrowRight,
   Sparkles,
@@ -15,6 +16,7 @@ const ICON_MAP = {
   History,
   Route,
   Truck,
+  Users,
   ShieldCheck,
 };
 
@@ -27,11 +29,11 @@ const DEFAULT_STATS = [
     description: 'Established in 2003 with over two decades of highway transport trust.',
   },
   {
-    id: 'fleet',
-    title: 'Privately Owned Fleet',
-    number: 'Largest',
-    icon: 'Truck',
-    description: 'One of India’s largest privately owned fleets operating 24/7.',
+    id: 'clients',
+    title: 'Active Clients',
+    number: '300+',
+    icon: 'Users',
+    description: 'Trusted by 300+ corporates and industrial enterprises across India.',
   },
   {
     id: 'services',
@@ -76,7 +78,7 @@ export default function AboutStatsSection({ data }) {
         {/* ====================================================================
             LEFT COLUMN: Chamfered Hero Image + Headline + Action CTA
             ==================================================================== */}
-        <div className="srtc-about-stats__left-col">
+        <div className="srtc-about-stats__left-col" data-reveal="up">
           <div className="srtc-stats-image-card">
             <img
               src={imgUrl}
@@ -116,6 +118,8 @@ export default function AboutStatsSection({ data }) {
                 return (
                   <div
                     key={stat.id || idx}
+                    data-reveal="scale"
+                    style={{ '--reveal-delay': `${idx * 80}ms` }}
                     className={`srtc-pro-stat-item srtc-pro-stat-item--${idx + 1}`}
                   >
                     {/* Executive Icon Badge */}

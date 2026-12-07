@@ -6,7 +6,11 @@ import {
   Boxes,
   Truck,
   FileCheck2,
+  Headphones,
   Check,
+  ArrowLeft,
+  ArrowRight,
+  CheckCircle2,
 } from 'lucide-react';
 import './OperationalSystemsSection.css';
 
@@ -17,8 +21,8 @@ const PROCESS_STEPS = [
     category: 'CONSIGNMENT BOOKING',
     title: 'Freight Requirement & Vehicle Allocation',
     description:
-      'Consignor shares cargo specifications; we allocate dedicated fleet vehicles (FTL, PTL, or trailers) with prompt dispatch scheduling.',
-    deliverable: 'Immediate vehicle allocation & confirmed reporting schedule',
+      'Customers share their cargo requirements, delivery location and transportation specifications. We allocate suitable fleet vehicles (FTL, PTL or Trailers) with planned dispatch scheduling.',
+    deliverable: 'Dedicated Vehicle Allocation & Confirmed Dispatch Schedule.',
     icon: 'ClipboardCheck',
   },
   {
@@ -27,29 +31,39 @@ const PROCESS_STEPS = [
     category: 'LOADING & COMPLIANCE',
     title: 'Dock Loading, Securing & Documentation',
     description:
-      'Supervised dock loading with industrial lashing, weight distribution, weather-proof sealing, and full E-Way bill & LR compliance.',
-    deliverable: 'Zero-damage lashing & 100% transit paperwork clearance',
+      'Cargo is carefully loaded and secured under supervision, with proper weight distribution, safety measures and necessary transportation documentation, including E-Way Bill and LR.',
+    deliverable: 'Secure Cargo Loading & Verified Transport Documentation.',
     icon: 'Boxes',
   },
   {
     id: 'step-3',
     number: '03',
     category: 'HIGHWAY TRANSIT',
-    title: 'Dedicated Corridor Transit & GPS Tracking',
+    title: 'Dedicated Transit & GPS Tracking',
     description:
-      'Direct point-to-point transit via key industrial corridors with zero mid-route transshipment and continuous 24/7 route tracking.',
-    deliverable: 'Direct highway linehaul with continuous 24/7 route tracking',
+      'Shipments move through planned transportation routes with continuous movement monitoring and GPS-based tracking to maintain visibility throughout the journey.',
+    deliverable: 'Monitored Transit & Shipment Tracking Updates.',
     icon: 'Truck',
   },
   {
     id: 'step-4',
     number: '04',
     category: 'DESTINATION DELIVERY',
-    title: 'Safe Dock Handover & Signed POD',
+    title: 'Safe Dock Handover & Delivery Confirmation',
     description:
-      'Supervised dock arrival and cargo verification in receiver presence, followed by prompt signed Proof of Delivery (e-POD).',
-    deliverable: 'Verified physical cargo handover & same-day signed POD',
+      'Upon reaching the destination, cargo is handed over under supervision with receiver verification and delivery confirmation through a signed Proof of Delivery (POD).',
+    deliverable: 'Verified Delivery & Signed POD Confirmation.',
     icon: 'FileCheck2',
+  },
+  {
+    id: 'step-5',
+    number: '05',
+    category: 'POST-DELIVERY & CUSTOMER SUPPORT',
+    title: 'Documentation, Reporting & Customer Assistance',
+    description:
+      'After successful delivery, we complete delivery documentation, share POD records and coordinate with customers for any post-delivery requirements and feedback.',
+    deliverable: 'Completed Delivery Records & Customer Support.',
+    icon: 'Headphones',
   },
 ];
 
@@ -58,6 +72,7 @@ const STAGE_ICONS = {
   Boxes,
   Truck,
   FileCheck2,
+  Headphones,
 };
 
 function OperationalSystemsSection({ data }) {
@@ -71,7 +86,7 @@ function OperationalSystemsSection({ data }) {
   const title = data?.title || 'Our Step-by-Step Freight & Transportation Process';
   const subtitle =
     data?.subtitle ||
-    'From initial vehicle allocation to dock handover, every consignment moves through an accountable, verified operational workflow built on two decades of Gujarat linehaul excellence.';
+    'From initial vehicle allocation to final delivery confirmation, every consignment moves through a structured and transparent process, backed by over two decades of logistics and transportation experience.';
 
   const steps =
     data?.stages && data.stages.length > 0
@@ -86,7 +101,6 @@ function OperationalSystemsSection({ data }) {
         }))
       : PROCESS_STEPS;
 
-  // Reveal choreography + viewport tracking so ambient pulse runs only while visible
   useEffect(() => {
     const el = sectionRef.current;
     if (!el || typeof window === 'undefined' || !('IntersectionObserver' in window)) {
@@ -113,7 +127,6 @@ function OperationalSystemsSection({ data }) {
 
     observer.observe(el);
 
-    // Ensure lazy-mounted content never stays unrevealed
     const revealFallback = setTimeout(() => {
       setHasRevealed(true);
     }, 550);
@@ -125,7 +138,6 @@ function OperationalSystemsSection({ data }) {
     };
   }, []);
 
-  // Subtle automated active-step progression while visible and not hovered
   useEffect(() => {
     if (!hasRevealed || !isInView || isPaused || steps.length <= 1) return;
     if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -134,12 +146,29 @@ function OperationalSystemsSection({ data }) {
 
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % steps.length);
-    }, 3400);
+    }, 4000);
 
     return () => clearInterval(timer);
   }, [hasRevealed, isInView, isPaused, steps.length]);
 
+  const activeStep = steps[activeIndex] || steps[0];
+  const ActiveIcon = STAGE_ICONS[activeStep?.icon] || ClipboardCheck;
   const progressRatio = steps.length > 1 ? activeIndex / (steps.length - 1) : 1;
+
+  const handleSelectStep = (idx) => {
+    setActiveIndex(idx);
+    setIsPaused(true);
+  };
+
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + steps.length) % steps.length);
+    setIsPaused(true);
+  };
+
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % steps.length);
+    setIsPaused(true);
+  };
 
   return (
     <section
@@ -148,13 +177,12 @@ function OperationalSystemsSection({ data }) {
       className={`srtc-process-section ${hasRevealed ? 'is-revealed' : ''}`}
       aria-label="Our Step-by-Step Logistics Process"
     >
-      {/* Whisper-Subtle Architectural Surface Glows */}
       <div className="srtc-process-ambient srtc-process-ambient--top" aria-hidden="true" />
       <div className="srtc-process-ambient srtc-process-ambient--bottom" aria-hidden="true" />
 
       <div className="srtc-process-container">
         {/* Editorial Section Header */}
-        <header className="srtc-process-header">
+        <header className="srtc-process-header" data-reveal="up">
           <div className="srtc-process-kicker-row">
             <span className="srtc-process-kicker-line" aria-hidden="true" />
             <span className="srtc-process-kicker">{kicker}</span>
@@ -164,113 +192,99 @@ function OperationalSystemsSection({ data }) {
           <p className="srtc-process-subtitle">{subtitle}</p>
         </header>
 
-        {/* Desktop Precision Route Progress Spine */}
-        <div className="srtc-process-rail-wrap">
-          <div className="srtc-process-rail-track" aria-hidden="true">
-            <div
-              className="srtc-process-rail-fill"
-              style={{ transform: `scaleX(${progressRatio})` }}
-            />
-          </div>
-          <div className="srtc-process-rail-nodes">
-            {steps.map((step, idx) => {
-              const isCurrent = idx === activeIndex;
-              const isCompleted = idx < activeIndex;
-              return (
-                <button
-                  key={`node-${step.id || idx}`}
-                  type="button"
-                  aria-label={`Highlight step ${step.number}: ${step.title}`}
-                  aria-pressed={isCurrent}
-                  className={`srtc-rail-node ${isCurrent ? 'is-current' : ''} ${
-                    isCompleted ? 'is-completed' : ''
-                  }`}
-                  onClick={() => {
-                    setActiveIndex(idx);
-                    setIsPaused(true);
-                  }}
-                >
-                  <span className="srtc-rail-node__dot" aria-hidden="true">
-                    {isCompleted ? <Check size={10} strokeWidth={3} /> : <span>{step.number}</span>}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* 4 Luxury Editorial Workflow Cards */}
         <div
-          className="srtc-process-grid"
+          className="srtc-process-interactive"
+          data-reveal="scale"
+          style={{ '--reveal-delay': '100ms' }}
           onMouseLeave={() => setIsPaused(false)}
         >
-          {steps.map((step, idx) => {
-            const IconComponent = STAGE_ICONS[step.icon] || ClipboardCheck;
-            const isActive = idx === activeIndex;
-
-            return (
+          {/* Top 5-Node Horizontal Route Stepper */}
+          <div className="srtc-process-rail-wrap">
+            <div className="srtc-process-rail-track" aria-hidden="true">
               <div
-                key={step.id || idx}
-                className="srtc-process-slot"
-                style={{ '--stagger-delay': `${idx * 110}ms` }}
-              >
-                <article
-                  className={`srtc-process-card ${isActive ? 'is-active' : ''}`}
-                  onMouseEnter={() => {
-                    setActiveIndex(idx);
-                    setIsPaused(true);
-                  }}
-                  onFocus={() => {
-                    setActiveIndex(idx);
-                    setIsPaused(true);
-                  }}
-                  onClick={() => {
-                    setActiveIndex(idx);
-                    setIsPaused(true);
-                  }}
-                  tabIndex={0}
-                >
-                {/* Animated Top Champagne-Gold Crown Bar */}
-                <div className="srtc-process-card__crown" aria-hidden="true" />
+                className="srtc-process-rail-fill"
+                style={{ transform: `scaleX(${progressRatio})` }}
+              />
+            </div>
 
-                {/* Subtle Satin Specular Sweep */}
-                <div className="srtc-process-card__sheen" aria-hidden="true" />
+            <div className="srtc-process-rail-nodes" role="tablist" aria-label="Process steps">
+              {steps.map((step, idx) => {
+                const isCurrent = idx === activeIndex;
+                const isCompleted = idx < activeIndex;
+                return (
+                  <button
+                    key={`node-${step.id || idx}`}
+                    type="button"
+                    role="tab"
+                    aria-selected={isCurrent}
+                    aria-label={`Step ${step.number}: ${step.title}`}
+                    className={`srtc-rail-node ${isCurrent ? 'is-current' : ''} ${
+                      isCompleted ? 'is-completed' : ''
+                    }`}
+                    onClick={() => handleSelectStep(idx)}
+                  >
+                    <span className="srtc-rail-node__dot" aria-hidden="true">
+                      {isCompleted ? <Check size={12} strokeWidth={2.75} /> : <span>{step.number}</span>}
+                    </span>
+                    <span className="srtc-rail-node__label">{step.category}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-                <div className="srtc-process-card__inner">
-                  {/* Card Top Meta Row: Step Numeral + Category + Sculpted Icon Badge */}
-                  <div className="srtc-process-card__top">
-                    <div className="srtc-process-card__meta">
-                      <span className="srtc-process-card__num">{step.number}</span>
-                      <span className="srtc-process-card__category">{step.category}</span>
-                    </div>
+          {/* Centered Executive Spotlight Stage */}
+          <div className="srtc-process-stage">
+            <article className="srtc-process-spotlight" key={activeStep.id || activeIndex}>
+              <span className="srtc-process-spotlight__watermark" aria-hidden="true">
+                {activeStep.number}
+              </span>
 
-                    <div className="srtc-process-card__icon-box" aria-hidden="true">
-                      <IconComponent size={19} strokeWidth={1.75} />
-                    </div>
-                  </div>
-
-                  {/* Editorial Headline & Description */}
-                  <div className="srtc-process-card__body">
-                    <h3 className="srtc-process-card__title">{step.title}</h3>
-                    <p className="srtc-process-card__desc">{step.description}</p>
-                  </div>
-
-                  {/* Clean Grounded Key Output Block */}
-                  <footer className="srtc-process-card__output">
-                    <div className="srtc-output-meta">
-                      <span className="srtc-output-label">KEY OUTPUT</span>
-                      <span className="srtc-output-verified">
-                        <span className="srtc-output-dot" aria-hidden="true" />
-                        VERIFIED
-                      </span>
-                    </div>
-                    <p className="srtc-output-value">{step.deliverable}</p>
-                  </footer>
+              <div className="srtc-process-spotlight__top">
+                <div className="srtc-process-spotlight__badge">
+                  <span className="srtc-process-spotlight__icon" aria-hidden="true">
+                    <ActiveIcon size={20} strokeWidth={1.85} />
+                  </span>
+                  <span className="srtc-process-spotlight__step-tag">
+                    STEP {activeStep.number} — {activeStep.category}
+                  </span>
                 </div>
-              </article>
+
+                <div className="srtc-process-spotlight__nav">
+                  <span className="srtc-step-counter">
+                    {activeStep.number} / 0{steps.length}
+                  </span>
+                  <button
+                    type="button"
+                    className="srtc-step-nav-btn"
+                    onClick={handlePrev}
+                    aria-label="Previous step"
+                  >
+                    <ArrowLeft size={16} strokeWidth={1.9} />
+                  </button>
+                  <button
+                    type="button"
+                    className="srtc-step-nav-btn"
+                    onClick={handleNext}
+                    aria-label="Next step"
+                  >
+                    <ArrowRight size={16} strokeWidth={1.9} />
+                  </button>
+                </div>
               </div>
-            );
-          })}
+
+              <h3 className="srtc-process-spotlight__title">{activeStep.title}</h3>
+              <p className="srtc-process-spotlight__desc">{activeStep.description}</p>
+
+              <footer className="srtc-process-spotlight__output">
+                <div className="srtc-spotlight-output-kicker">
+                  <CheckCircle2 size={15} strokeWidth={2} aria-hidden="true" />
+                  <span>KEY OUTPUT</span>
+                </div>
+                <p className="srtc-spotlight-output-text">{activeStep.deliverable}</p>
+              </footer>
+            </article>
+          </div>
         </div>
       </div>
     </section>

@@ -1,0 +1,565 @@
+/* ==========================================================================
+   AboutChallengesSection.css
+   Premium Scroll-Driven Editorial Split Showcase
+   SRTC Brand Theme: Deep Navy (#0B2F4A), Logistics Blue (#07557A) & Gold (#E8B94F)
+   ========================================================================== */
+
+.srtc-about-challenges {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7F9FC 50%, #FFFFFF 100%);
+  color: #0B2F4A;
+  padding: clamp(4.5rem, 7vw, 6.5rem) clamp(1.25rem, 4vw, 3rem);
+  overflow-x: clip;
+  box-sizing: border-box;
+  border-top: 1px solid #E6ECF3;
+  border-bottom: 1px solid #E6ECF3;
+}
+
+.srtc-ac-ambient {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(140px);
+  z-index: 1;
+}
+
+.srtc-ac-ambient--top {
+  top: -80px;
+  left: 10%;
+  width: 580px;
+  height: 360px;
+  background: radial-gradient(circle, rgba(232, 185, 79, 0.11) 0%, transparent 72%);
+}
+
+.srtc-ac-ambient--bottom {
+  bottom: -100px;
+  right: 6%;
+  width: 560px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(11, 47, 74, 0.06) 0%, transparent 72%);
+}
+
+.srtc-ac-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   3-COLUMN SCROLL-DRIVEN STAGE
+   ========================================================================== */
+
+.srtc-ac-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) 80px minmax(0, 1.14fr);
+  gap: clamp(1.75rem, 3.5vw, 3.5rem);
+  align-items: stretch;
+}
+
+/* ==========================================================================
+   LEFT STICKY COLUMN (AIRY EDITORIAL ANCHOR)
+   ========================================================================== */
+
+.srtc-ac-sticky-col {
+  position: relative;
+}
+
+.srtc-ac-sticky-inner {
+  position: sticky;
+  top: calc(var(--header-height-total, 112px) + 1rem);
+  max-height: calc(100vh - var(--header-height-total, 112px) - 2rem);
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.9rem;
+  padding: 0.25rem 0 0.75rem;
+  box-sizing: border-box;
+}
+
+.srtc-ac-sticky-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.srtc-ac-sticky-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.srtc-ac-kicker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.srtc-ac-kicker-line {
+  width: 26px;
+  height: 2px;
+  background: linear-gradient(90deg, #E8B94F, #D4A543);
+  border-radius: 2px;
+}
+
+.srtc-ac-kicker {
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #B4831D;
+}
+
+.srtc-ac-title {
+  font-family: var(--font-primary), sans-serif;
+  font-size: clamp(1.65rem, 2.55vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+}
+
+.srtc-ac-title-muted {
+  color: #6B7F93;
+  font-weight: 700;
+}
+
+.srtc-ac-title-bold {
+  color: #0B2F4A;
+}
+
+.srtc-ac-tagline {
+  font-family: var(--font-primary), sans-serif;
+  font-size: clamp(0.84rem, 0.98vw, 0.94rem);
+  font-weight: 600;
+  line-height: 1.44;
+  color: #B4831D;
+  margin: 0.1rem 0 0;
+  max-width: 46ch;
+}
+
+.srtc-ac-sticky-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.srtc-ac-intro-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: 48ch;
+}
+
+.srtc-ac-intro-text {
+  font-family: var(--font-secondary), sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.52;
+  color: #3D4E60;
+  margin: 0;
+}
+
+/* Minimal Editorial Hairline Progress */
+.srtc-ac-minimal-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  max-width: 380px;
+}
+
+.srtc-ac-hud-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-family: var(--font-primary), sans-serif;
+}
+
+.srtc-ac-hud-num {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #B4831D;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.srtc-ac-hud-active-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0B2F4A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.srtc-ac-hairline-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(11, 47, 74, 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.srtc-ac-hairline-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0B2F4A 0%, #E8B94F 100%);
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.srtc-ac-dot-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+}
+
+.srtc-ac-dot-btn {
+  width: 22px;
+  height: 4px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(11, 47, 74, 0.16);
+  cursor: pointer;
+  transition:
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.28s ease;
+}
+
+.srtc-ac-dot-btn:hover {
+  background: rgba(11, 47, 74, 0.4);
+}
+
+.srtc-ac-dot-btn.is-active {
+  width: 38px;
+  background: #E8B94F;
+}
+
+/* ==========================================================================
+   CENTER COLUMN: EDGE-FADED NAVY CORRIDOR + LERP-SMOOTHED TRUCK
+   ========================================================================== */
+
+.srtc-ac-corridor-col {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.srtc-ac-corridor-road {
+  position: relative;
+  width: 64px;
+  height: 100%;
+  min-height: 560px;
+  background: linear-gradient(180deg, #061A2B 0%, #0B2F4A 50%, #061A2B 100%);
+  border-left: 1px solid rgba(232, 185, 79, 0.35);
+  border-right: 1px solid rgba(232, 185, 79, 0.35);
+  box-shadow:
+    inset 0 0 24px rgba(0, 0, 0, 0.55),
+    0 14px 34px rgba(6, 26, 43, 0.16);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 5%,
+    #000 95%,
+    transparent 100%
+  );
+  overflow: hidden;
+}
+
+.srtc-ac-corridor-dashes {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2.5px;
+  transform: translateX(-50%);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(232, 185, 79, 0.6) 0px,
+    rgba(232, 185, 79, 0.6) 16px,
+    transparent 16px,
+    transparent 34px
+  );
+}
+
+.srtc-ac-corridor-beam {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: calc(var(--truck-progress, 0) * 100%);
+  background: linear-gradient(
+    180deg,
+    rgba(232, 185, 79, 0.04) 0%,
+    rgba(232, 185, 79, 0.22) 100%
+  );
+  pointer-events: none;
+}
+
+.srtc-ac-truck-runner {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  width: 48px;
+  height: 112px;
+  z-index: 3;
+  transform: translate3d(
+    -50%,
+    calc(var(--truck-progress, 0) * var(--max-travel, 0px)),
+    0
+  );
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.58));
+  will-change: transform;
+}
+
+.srtc-ac-truck-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   RIGHT COLUMN: OPEN-CANVAS SCROLL-INTERPOLATED MILESTONES
+   ========================================================================== */
+
+.srtc-ac-milestones-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2.75rem, 4.5vw, 4rem);
+  padding: clamp(1.5rem, 4vh, 3rem) 0;
+}
+
+.srtc-ac-milestone {
+  position: relative;
+  padding: 0.25rem 0;
+  opacity: var(--item-opacity, 1);
+  transform: translate3d(0, var(--item-y, 0px), 0) scale(var(--item-scale, 1));
+  transform-origin: left center;
+  will-change: opacity, transform;
+}
+
+.srtc-ac-milestone-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.srtc-ac-milestone-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #061A2B 0%, #0B2F4A 100%);
+  border: 1px solid rgba(232, 185, 79, 0.42);
+  color: #E8B94F;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 10px 22px rgba(6, 26, 43, 0.14);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.srtc-ac-milestone.is-active .srtc-ac-milestone-icon {
+  transform: translateY(-1px);
+  box-shadow:
+    0 12px 26px rgba(6, 26, 43, 0.2),
+    0 0 0 3px rgba(232, 185, 79, 0.18);
+}
+
+.srtc-ac-milestone-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.srtc-ac-milestone-num {
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #B4831D;
+}
+
+.srtc-ac-milestone-title {
+  font-family: var(--font-primary), sans-serif;
+  font-size: clamp(1.2rem, 1.85vw, 1.52rem);
+  font-weight: 800;
+  line-height: 1.24;
+  letter-spacing: -0.015em;
+  color: #0B2F4A;
+  margin: 0;
+  max-width: 34ch;
+}
+
+.srtc-ac-milestone-subtitle {
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #07557A;
+  margin: 0 0 1.25rem;
+  max-width: 56ch;
+}
+
+/* Open-Canvas 3-Beat Editorial Hairlines */
+.srtc-ac-beats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  max-width: 58ch;
+}
+
+.srtc-ac-beat {
+  padding: 0.15rem 0 0.15rem 1rem;
+  border-left: 2px solid rgba(11, 47, 74, 0.14);
+}
+
+.srtc-ac-beat--challenge {
+  border-left-color: rgba(217, 119, 6, 0.65);
+}
+
+.srtc-ac-beat--response {
+  border-left-color: rgba(7, 85, 122, 0.7);
+}
+
+.srtc-ac-beat--commitment {
+  border-left-color: #E8B94F;
+  background: linear-gradient(90deg, rgba(232, 185, 79, 0.08) 0%, transparent 100%);
+  padding-top: 0.45rem;
+  padding-bottom: 0.45rem;
+  border-radius: 0 10px 10px 0;
+}
+
+.srtc-ac-beat-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+}
+
+.srtc-ac-beat--challenge .srtc-ac-beat-label {
+  color: #B45309;
+}
+
+.srtc-ac-beat--response .srtc-ac-beat-label {
+  color: #07557A;
+}
+
+.srtc-ac-beat--commitment .srtc-ac-beat-label {
+  color: #0B2F4A;
+}
+
+.srtc-ac-beat-text {
+  font-family: var(--font-secondary), sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.66;
+  color: #263746;
+  margin: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .srtc-ac-stage {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 1.35rem;
+  }
+
+  .srtc-ac-sticky-col {
+    grid-column: 1 / -1;
+    margin-bottom: 0.5rem;
+  }
+
+  .srtc-ac-sticky-inner {
+    position: static;
+    min-height: auto;
+    gap: 1.25rem;
+  }
+
+  .srtc-ac-corridor-road {
+    width: 38px;
+    min-height: 360px;
+  }
+
+  .srtc-ac-truck-runner {
+    width: 28px;
+    height: 65px;
+  }
+}
+
+@media (max-width: 640px) {
+  .srtc-about-challenges {
+    padding: 3rem 1rem;
+  }
+
+  .srtc-ac-stage {
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 0.95rem;
+  }
+
+  .srtc-ac-corridor-road {
+    width: 28px;
+  }
+
+  .srtc-ac-truck-runner {
+    width: 21px;
+    height: 49px;
+  }
+
+  .srtc-ac-milestones-col {
+    gap: 2.75rem;
+    padding: 1rem 0;
+  }
+
+  .srtc-ac-milestone-head {
+    gap: 0.75rem;
+  }
+
+  .srtc-ac-milestone-icon {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+/* ==========================================================================
+   ACCESSIBILITY: REDUCED MOTION
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .srtc-ac-hairline-fill,
+  .srtc-ac-dot-btn,
+  .srtc-ac-milestone-icon {
+    transition: none;
+  }
+
+  .srtc-ac-milestone {
+    opacity: 1;
+    transform: none;
+  }
+}

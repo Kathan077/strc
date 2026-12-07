@@ -11,7 +11,6 @@ import {
   Gauge,
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
 } from 'lucide-react';
 import './ServicesSection.css';
 
@@ -21,9 +20,9 @@ const UNIFIED_FIVE_SERVICES = [
     id: 'transportation-freight',
     badge: 'SERVICE 01',
     icon: 'Truck',
-    title: 'Transportation & Freight Services',
+    title: 'Transportation & Freight',
     description:
-      'Reliable and flexible transportation solutions tailored to your cargo requirements, ensuring efficient movement from origin to destination. Built on more than two decades of on-road experience and supported by our own fleet, every dispatch is carefully planned, closely coordinated and handled with complete responsibility.',
+      'Full and part loads, plus express movement for urgent cargo. Every dispatch planned by a team on the road since 2003.',
     specs: ['Full Truck Load (FTL)', 'Part Truck Load (PTL)', 'Dedicated Fleet'],
     image: '/images/services/service-truck-1.jpg',
     ctaLink: '/services',
@@ -34,7 +33,7 @@ const UNIFIED_FIVE_SERVICES = [
     icon: 'Warehouse',
     title: 'Warehousing & Storage',
     description:
-      'Efficient warehousing and storage solutions designed to support smooth inventory management, cargo handling and distribution operations. With organized storage, accurate stock control and disciplined dispatch processes, SRTC keeps your goods secure, well-documented and ready to move whenever your business needs them.',
+      'Secure space, accurate stock and fast turnaround. Your inventory, protected and always order-ready.',
     specs: ['Warehouse Management', 'Inventory Handling', 'Storage & Dispatch'],
     image: '/images/services/service-truck-3.jpg',
     ctaLink: '/services',
@@ -45,7 +44,7 @@ const UNIFIED_FIVE_SERVICES = [
     icon: 'Layers',
     title: 'End-to-End Supply Chain Management',
     description:
-      'Integrated supply chain solutions that connect transportation, warehousing and distribution through coordinated logistics operations. By managing every stage under one accountable partner, SRTC reduces handovers, improves visibility and helps your business run a leaner, more dependable supply chain.',
+      'A single, joined-up operation from supplier to end customer. Fewer handovers, lower costs, total accountability.',
     specs: ['Logistics Planning', 'Material Movement', 'End-to-End Logistics'],
     image: '/images/services/service-supply-chain.jpg',
     ctaLink: '/services',
@@ -56,7 +55,7 @@ const UNIFIED_FIVE_SERVICES = [
     icon: 'ShieldCheck',
     title: 'Industrial Logistics',
     description:
-      'Specialized logistics solutions designed to support industrial operations, manufacturing facilities and bulk cargo movement. Having served major industrial clients since our early years, SRTC understands production schedules, safety requirements and the precision that industrial cargo demands.',
+      'Comprehensive industrial logistics solutions ensuring smooth material movement, efficient handling and reliable supply chain operations.',
     specs: ['Factory Transport', 'Contract Logistics', 'Project & Heavy Cargo'],
     image: '/images/services/service-industrial.jpg',
     ctaLink: '/services',
@@ -68,7 +67,7 @@ const UNIFIED_FIVE_SERVICES = [
     title: 'Distribution & Delivery Solutions',
     description:
       'Reliable distribution and delivery coordination to ensure smooth cargo movement and efficient delivery management. From dispatch to final destination, SRTC handles every delivery with care, confirms completion through proof of delivery and supports customers with prompt, responsive communication.',
-    specs: ['Dispatch Coordination', 'Destination Delivery', 'Proof of Delivery'],
+    specs: ['Dispatch Coordination', 'Destination Delivery', 'Proof of Delivery (POD)'],
     image: '/images/services/service-truck-2.jpg',
     ctaLink: '/services',
   },
@@ -226,7 +225,7 @@ function ServicesSection({ data }) {
     >
       <div className="srtc-svc-inner">
         {/* Clean Architectural Title Header (Zero Background Photo) */}
-        <header className="srtc-svc-header">
+        <header className="srtc-svc-header" data-reveal="up">
           <span className="srtc-svc-kicker">{kicker}</span>
           <h2 className="srtc-svc-title">{title}</h2>
           <div className="srtc-svc-rule" aria-hidden="true" />
@@ -236,6 +235,8 @@ function ServicesSection({ data }) {
         {/* Reference-Styled 5-Card Luxury Coverflow Carousel (Larger & Taller Presence) */}
         <div
           className="srtc-cov-stage-wrap"
+          data-reveal="scale"
+          style={{ '--reveal-delay': '100ms' }}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onTouchStart={handleTouchStart}
@@ -291,17 +292,6 @@ function ServicesSection({ data }) {
 
                     <h3 className="srtc-cov-card__title">{service.title}</h3>
                     <p className="srtc-cov-card__desc">{service.description}</p>
-
-                    <div className="srtc-cov-card__footer">
-                      <span className="srtc-cov-card__caps">
-                        {service.specs.map((s) => s.toUpperCase()).join(' \u2022 ')}
-                      </span>
-                      {isCenter && (
-                        <span className="srtc-cov-card__cta-icon" aria-hidden="true">
-                          <ArrowUpRight size={15} strokeWidth={2} />
-                        </span>
-                      )}
-                    </div>
                   </div>
 
                   {/* Soft Side-Card Contrast Veil */}

@@ -1,0 +1,464 @@
+/* ==========================================================================
+   WhyChooseUs.css
+   Luxury Architectural Blueprint + Interactive Gold Spotlight Section
+   ========================================================================== */
+
+.srtc-why-section {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(155deg, #03101d 0%, #061c30 50%, #092640 100%);
+  color: #f8fafc;
+  padding: clamp(4.25rem, 6.8vw, 6rem) clamp(1rem, 3.5vw, 2.5rem);
+  overflow: hidden;
+  box-sizing: border-box;
+  border-top: 1px solid rgba(212, 165, 67, 0.22);
+  border-bottom: 1px solid rgba(212, 165, 67, 0.22);
+}
+
+/* Subtle Architectural Dot Grid */
+.srtc-why-blueprint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(212, 165, 67, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 32px 32px, 128px 128px;
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 40%, transparent 100%);
+  z-index: 1;
+}
+
+.srtc-why-ambient {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(115px);
+  z-index: 1;
+}
+
+.srtc-why-ambient--left {
+  top: -140px;
+  left: -100px;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(212, 165, 67, 0.14) 0%, transparent 72%);
+}
+
+.srtc-why-ambient--right {
+  bottom: -150px;
+  right: -80px;
+  width: 540px;
+  height: 540px;
+  background: radial-gradient(circle, rgba(30, 110, 178, 0.2) 0%, transparent 72%);
+}
+
+.srtc-why-container {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.28fr);
+  gap: clamp(2.25rem, 4.5vw, 4.25rem);
+  align-items: center;
+}
+
+/* ==========================================================================
+   LEFT COLUMN: NARRATIVE + HERITAGE CREST
+   ========================================================================== */
+
+.srtc-why-narrative {
+  opacity: 0;
+  transform: translate3d(0, 20px, 0);
+  transition:
+    opacity 700ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.srtc-why-section.is-revealed .srtc-why-narrative {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.srtc-why-kicker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.95rem;
+}
+
+.srtc-why-kicker-rule {
+  width: 30px;
+  height: 2px;
+  background: linear-gradient(90deg, #d4a543, #f6dc93);
+  border-radius: 2px;
+}
+
+.srtc-why-kicker {
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #e8b94f;
+}
+
+.srtc-why-title {
+  font-family: var(--font-primary), sans-serif;
+  font-size: clamp(1.95rem, 3.25vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+  margin: 0 0 1.45rem;
+}
+
+.srtc-why-title--gold {
+  background: linear-gradient(135deg, #fae5a8 0%, #e8b94f 55%, #d4a543 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.srtc-why-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.srtc-why-text {
+  font-family: var(--font-secondary), sans-serif;
+  font-size: clamp(0.94rem, 1.12vw, 1.01rem);
+  line-height: 1.72;
+  color: #94a3b8;
+  margin: 0;
+}
+
+.srtc-why-text:first-child {
+  color: #e2e8f0;
+  font-weight: 500;
+  padding-left: 1rem;
+  border-left: 2px solid rgba(212, 165, 67, 0.72);
+}
+
+/* Signature 23+ Years Heritage Crest */
+.srtc-why-crest {
+  margin-top: 2rem;
+  padding: 1rem 1.15rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(212, 165, 67, 0.08) 100%);
+  border: 1px solid rgba(212, 165, 67, 0.34);
+  box-shadow: 0 14px 34px rgba(2, 10, 18, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+}
+
+.srtc-why-crest__stat {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.srtc-why-crest__num {
+  font-family: var(--font-primary), sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #fae5a8 0%, #d4a543 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.srtc-why-crest__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+}
+
+.srtc-why-crest__label {
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f6dc93;
+}
+
+.srtc-why-crest__sub {
+  font-family: var(--font-secondary), sans-serif;
+  font-size: 0.77rem;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+
+.srtc-why-crest__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #d4a543 0%, #e8b94f 100%);
+  color: #061a2b;
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(212, 165, 67, 0.28);
+  transition: transform 240ms ease, box-shadow 240ms ease, filter 240ms ease;
+}
+
+.srtc-why-crest__cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(212, 165, 67, 0.38);
+  filter: brightness(1.04);
+}
+
+/* ==========================================================================
+   RIGHT COLUMN: INTERACTIVE SPOTLIGHT GRID
+   ========================================================================== */
+
+.srtc-why-reasons-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.srtc-why-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.srtc-why-list-heading {
+  font-family: var(--font-primary), sans-serif;
+  font-size: clamp(1.12rem, 1.45vw, 1.32rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #f6dc93;
+  margin: 0;
+}
+
+.srtc-why-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.srtc-why-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease;
+}
+
+.srtc-why-dot.is-active {
+  width: 20px;
+  background: #e8b94f;
+}
+
+.srtc-why-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.srtc-why-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.95rem;
+  padding: 1.3rem 1.3rem 1.25rem;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 640ms cubic-bezier(0.16, 1, 0.3, 1) var(--why-delay, 0ms),
+    transform 360ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 280ms ease,
+    background-color 280ms ease,
+    box-shadow 320ms ease;
+}
+
+.srtc-why-section.is-revealed .srtc-why-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.srtc-why-card.is-active,
+.srtc-why-card:hover,
+.srtc-why-card:focus-visible {
+  background: rgba(255, 255, 255, 0.085);
+  border-color: rgba(212, 165, 67, 0.56);
+  transform: translate3d(0, -3px, 0);
+  box-shadow:
+    0 18px 36px rgba(2, 10, 18, 0.34),
+    0 0 0 1px rgba(212, 165, 67, 0.18);
+}
+
+/* Top Gold Crown Reveal */
+.srtc-why-card__crown {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #e8b94f, transparent);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 2;
+}
+
+.srtc-why-card.is-active .srtc-why-card__crown,
+.srtc-why-card:hover .srtc-why-card__crown {
+  transform: scaleX(1);
+}
+
+/* Cursor-Tracking Radial Gold Spotlight */
+.srtc-why-card__spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(212, 165, 67, 0.14),
+    transparent 70%
+  );
+  transition: opacity 280ms ease;
+  z-index: 0;
+}
+
+.srtc-why-card:hover .srtc-why-card__spotlight {
+  opacity: 1;
+}
+
+/* Faint Editorial Index Watermark */
+.srtc-why-card__num {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.9rem;
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.18);
+  transition: color 280ms ease;
+  z-index: 1;
+}
+
+.srtc-why-card.is-active .srtc-why-card__num,
+.srtc-why-card:hover .srtc-why-card__num {
+  color: rgba(246, 220, 147, 0.72);
+}
+
+.srtc-why-card__icon {
+  position: relative;
+  z-index: 1;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: rgba(212, 165, 67, 0.14);
+  border: 1px solid rgba(212, 165, 67, 0.36);
+  color: #f6dc93;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+  transition: background-color 280ms ease, border-color 280ms ease, color 280ms ease, box-shadow 280ms ease;
+}
+
+.srtc-why-card.is-active .srtc-why-card__icon,
+.srtc-why-card:hover .srtc-why-card__icon {
+  background: linear-gradient(135deg, #d4a543 0%, #e8b94f 100%);
+  border-color: #fae5a8;
+  color: #061a2b;
+  box-shadow: 0 6px 16px rgba(212, 165, 67, 0.28);
+}
+
+.srtc-why-card__content {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding-right: 1.2rem;
+}
+
+.srtc-why-card__title {
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.99rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+  margin: 0 0 0.38rem;
+}
+
+.srtc-why-card__desc {
+  font-family: var(--font-secondary), sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.56;
+  color: #cbd5e1;
+  margin: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .srtc-why-container {
+    grid-template-columns: 1fr;
+    gap: 2.35rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .srtc-why-section {
+    padding: 3.5rem 1rem;
+  }
+
+  .srtc-why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .srtc-why-card {
+    padding: 1.1rem 1.1rem;
+  }
+
+  .srtc-why-crest {
+    padding: 1rem;
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .srtc-why-narrative,
+  .srtc-why-card,
+  .srtc-why-card__crown,
+  .srtc-why-dot {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

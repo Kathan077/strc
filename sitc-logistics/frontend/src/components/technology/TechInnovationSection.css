@@ -1,0 +1,478 @@
+/* ==========================================================================
+   TechInnovationSection.css
+   Pure White (#FFFFFF) Scroll-Driven Kinetic Showcase
+   Deep Navy (#061A2B) & Champagne Gold (#D4A543)
+   ========================================================================== */
+
+.srtc-ti-track {
+  position: relative;
+  width: 100%;
+  height: 420vh;
+  background-color: #ffffff;
+  color: #061a2b;
+  box-sizing: border-box;
+  border-top: 1px solid #e6ecf3;
+  border-bottom: 1px solid #e6ecf3;
+}
+
+.srtc-ti-sticky {
+  position: sticky;
+  top: 108px;
+  width: 100%;
+  height: calc(100vh - 108px);
+  height: calc(100dvh - 108px);
+  min-height: 520px;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  box-sizing: border-box;
+  --scroll-progress: 0;
+  --scroll-rot: 0deg;
+}
+
+.srtc-ti-inner {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 2.5vw, 2rem) clamp(1.25rem, 3.5vw, 3rem);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.75rem, 3.2vw, 2.75rem);
+  box-sizing: border-box;
+}
+
+/* ==========================================================================
+   TOP HEADER + CLICKABLE STEP PILLS + SCROLL PROGRESS BAR
+   ========================================================================== */
+
+.srtc-ti-top-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.srtc-ti-header-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.45rem;
+}
+
+.srtc-ti-kicker-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.srtc-ti-kicker-line {
+  width: 24px;
+  height: 1.5px;
+  background: #d4a543;
+}
+
+.srtc-ti-kicker {
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b4831d;
+}
+
+.srtc-ti-title {
+  font-family: var(--font-primary), sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: #061a2b;
+  margin: 0;
+}
+
+.srtc-ti-pills {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.srtc-ti-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 999px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #64748b;
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.srtc-ti-pill:hover {
+  border-color: rgba(11, 47, 74, 0.28);
+  color: #061a2b;
+}
+
+.srtc-ti-pill.is-active {
+  background: #061a2b;
+  border-color: #d4a543;
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(6, 26, 43, 0.14);
+}
+
+.srtc-ti-pill__num {
+  color: #b4831d;
+  font-variant-numeric: tabular-nums;
+}
+
+.srtc-ti-pill.is-active .srtc-ti-pill__num {
+  color: #f6dc93;
+}
+
+.srtc-ti-pill__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.srtc-ti-progress-track {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: #e2e8f0;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.srtc-ti-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #061a2b 0%, #d4a543 100%);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress));
+  will-change: transform;
+}
+
+/* ==========================================================================
+   MAIN KINETIC STAGE (LEFT EDITORIAL COPY + RIGHT SCROLL-ROTATING DIAL)
+   ========================================================================== */
+
+.srtc-ti-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+}
+
+.srtc-ti-editorial {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1rem 0;
+}
+
+.srtc-ti-editorial.dir-forward {
+  animation: srtcTiSlideUp 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.srtc-ti-editorial.dir-reverse {
+  animation: srtcTiSlideDown 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes srtcTiSlideUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes srtcTiSlideDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.srtc-ti-step-meta {
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: #b4831d;
+  margin-bottom: 0.75rem;
+}
+
+.srtc-ti-item-title {
+  font-family: var(--font-primary), sans-serif;
+  font-size: clamp(1.65rem, 2.65vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: #061a2b;
+  margin: 0;
+}
+
+.srtc-ti-rule {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  height: 1px;
+  margin: 1.15rem 0 1.25rem;
+  background: #e2e8f0;
+  transform-origin: left center;
+  animation: srtcTiRuleGrow 580ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.srtc-ti-rule__gold {
+  position: absolute;
+  left: 0;
+  top: -0.5px;
+  width: 56px;
+  height: 2px;
+  background: #d4a543;
+}
+
+@keyframes srtcTiRuleGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.srtc-ti-item-desc {
+  font-family: var(--font-secondary), sans-serif;
+  font-size: clamp(0.98rem, 1.2vw, 1.1rem);
+  line-height: 1.75;
+  color: #475569;
+  margin: 0;
+  max-width: 54ch;
+}
+
+/* ==========================================================================
+   RIGHT: SCROLL-ROTATING CONCENTRIC GOLD & NAVY DIAL
+   ========================================================================== */
+
+.srtc-ti-dial-wrap {
+  position: relative;
+  width: clamp(250px, 24vw, 330px);
+  height: clamp(250px, 24vw, 330px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.srtc-ti-dial-outer,
+.srtc-ti-dial-middle,
+.srtc-ti-dial-inner {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.srtc-ti-dial-outer {
+  inset: 0;
+  border: 1.5px dashed rgba(11, 47, 74, 0.22);
+  border-top-color: #d4a543;
+  transform: rotate(var(--scroll-rot));
+}
+
+.srtc-ti-dial-middle {
+  inset: 28px;
+  border: 1px solid rgba(212, 165, 67, 0.35);
+  border-right-color: #061a2b;
+  transform: rotate(calc(var(--scroll-rot) * -1.4));
+}
+
+.srtc-ti-dial-inner {
+  inset: 58px;
+  border: 1.5px dotted rgba(11, 47, 74, 0.2);
+  transform: rotate(calc(var(--scroll-rot) * 0.8));
+}
+
+.srtc-ti-dial-core {
+  position: relative;
+  z-index: 2;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #061a2b 0%, #0b2f4a 100%);
+  border: 2px solid #d4a543;
+  color: #f6dc93;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 20px 44px rgba(6, 26, 43, 0.18),
+    0 0 0 8px rgba(212, 165, 67, 0.1);
+}
+
+.srtc-ti-dial-core.dir-forward {
+  animation: srtcTiDialPop 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.srtc-ti-dial-core.dir-reverse {
+  animation: srtcTiDialPopRev 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes srtcTiDialPop {
+  from {
+    opacity: 0.4;
+    transform: scale(0.86) rotate(-18deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes srtcTiDialPopRev {
+  from {
+    opacity: 0.4;
+    transform: scale(0.86) rotate(18deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.srtc-ti-dial-badge {
+  position: absolute;
+  bottom: 14px;
+  right: 18px;
+  z-index: 3;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid #d4a543;
+  color: #061a2b;
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 20px rgba(6, 26, 43, 0.12);
+}
+
+/* ==========================================================================
+   MOBILE STACK (< 768px)
+   ========================================================================== */
+
+.srtc-ti-mobile-stack {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .srtc-ti-pill__label {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .srtc-ti-track {
+    height: auto;
+    padding: 3.5rem 1rem;
+  }
+
+  .srtc-ti-sticky {
+    display: none;
+  }
+
+  .srtc-ti-mobile-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .srtc-ti-mobile-head {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .srtc-ti-mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  .srtc-ti-mobile-item {
+    padding: 1.35rem;
+    border-radius: 16px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+
+  .srtc-ti-mobile-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.85rem;
+  }
+
+  .srtc-ti-mobile-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: #061a2b;
+    border: 1px solid #d4a543;
+    color: #f6dc93;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .srtc-ti-mobile-num {
+    font-family: var(--font-primary), sans-serif;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #b4831d;
+  }
+
+  .srtc-ti-mobile-title {
+    font-family: var(--font-primary), sans-serif;
+    font-size: 1.08rem;
+    font-weight: 800;
+    color: #061a2b;
+    margin: 0 0 0.5rem;
+  }
+
+  .srtc-ti-mobile-desc {
+    font-family: var(--font-secondary), sans-serif;
+    font-size: 0.92rem;
+    line-height: 1.65;
+    color: #475569;
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .srtc-ti-editorial,
+  .srtc-ti-rule,
+  .srtc-ti-dial-core {
+    animation: none !important;
+  }
+}

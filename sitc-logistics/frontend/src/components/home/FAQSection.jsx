@@ -72,7 +72,7 @@ function FAQSection({ data }) {
         {/* ===================================================================
             1. SECTION HEADER: Clean H2 Heading & Subtitle
             =================================================================== */}
-        <div className="srtc-faq-header">
+        <div className="srtc-faq-header" data-reveal="up">
           <h2 className="srtc-faq-heading">{title}</h2>
           <p className="srtc-faq-lead">{subtitle}</p>
         </div>
@@ -87,6 +87,8 @@ function FAQSection({ data }) {
             return (
               <div
                 key={item.id || idx}
+                data-reveal="up"
+                style={{ '--reveal-delay': `${Math.min(idx * 70, 350)}ms` }}
                 className={`srtc-faq-card ${isOpen ? 'is-open' : ''}`}
               >
                 {/* Question Trigger Button */}

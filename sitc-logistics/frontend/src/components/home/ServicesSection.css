@@ -86,7 +86,7 @@
   justify-content: center;
   /* Taller luxury vertical stance with slightly trimmer width */
   --card-w: clamp(298px, 24.5vw, 372px);
-  --card-h: clamp(518px, 66vh, 608px);
+  --card-h: clamp(500px, 61vh, 560px);
   --offset-1: calc(var(--card-w) * 0.93);
   --offset-2: calc(var(--card-w) * 1.6);
 }
@@ -224,7 +224,7 @@
 .srtc-cov-card__media {
   position: relative;
   width: 100%;
-  height: 43%;
+  height: 38%;
   flex-shrink: 0;
   background-color: #061a2b;
   overflow: hidden;
@@ -261,9 +261,10 @@
 .srtc-cov-card__body {
   position: relative;
   flex: 1;
-  padding: 1.55rem 1.65rem 1.35rem;
+  padding: 1.35rem 1.55rem;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   background: #ffffff;
   border-top: 1px solid rgba(11, 47, 74, 0.06);
   box-sizing: border-box;
@@ -318,55 +319,10 @@
 
 .srtc-cov-card__desc {
   font-family: var(--font-secondary), sans-serif;
-  font-size: 0.86rem;
-  line-height: 1.6;
+  font-size: 0.84rem;
+  line-height: 1.52;
   color: #4b5e73;
   margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 5;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.srtc-cov-card__footer {
-  margin-top: auto;
-  padding-top: 0.85rem;
-  border-top: 1px solid #edf2f6;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.srtc-cov-card__caps {
-  font-family: var(--font-primary), sans-serif;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #9a6e14;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.srtc-cov-card__cta-icon {
-  width: 26px;
-  height: 26px;
-  border-radius: 7px;
-  background: #f4f7fa;
-  color: #061a2b;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  transition: transform 240ms ease, background-color 240ms ease, color 240ms ease;
-}
-
-.srtc-cov-card.is-center:hover .srtc-cov-card__cta-icon {
-  background: #061a2b;
-  color: #f6dc93;
-  transform: translate(1px, -1px);
 }
 
 /* Soft Frost Scrim on Side Cards */
@@ -469,7 +425,7 @@
 @media (max-width: 1280px) {
   .srtc-cov-stage-wrap {
     --card-w: clamp(282px, 24vw, 332px);
-    --card-h: clamp(496px, 63vh, 570px);
+    --card-h: clamp(490px, 60vh, 545px);
     --offset-1: calc(var(--card-w) * 0.92);
     --offset-2: calc(var(--card-w) * 1.56);
   }
@@ -478,7 +434,7 @@
 @media (max-width: 1024px) {
   .srtc-cov-stage-wrap {
     --card-w: 316px;
-    --card-h: 545px;
+    --card-h: 530px;
     --offset-1: 270px;
     --offset-2: 460px;
   }
@@ -511,7 +467,7 @@
 
   .srtc-cov-stage-wrap {
     --card-w: min(326px, calc(100vw - 3rem));
-    --card-h: 516px;
+    --card-h: 510px;
     --offset-1: 108%;
     --offset-2: 185%;
   }

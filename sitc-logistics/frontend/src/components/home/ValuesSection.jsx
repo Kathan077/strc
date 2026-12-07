@@ -1,39 +1,50 @@
 'use client';
 
-import React, { useState } from 'react';
-import {
-  HardHat,
-  Users,
-  Sprout,
-  TrendingUp,
-  Sparkles,
-  ArrowRight,
-} from 'lucide-react';
+import React from 'react';
 import './ValuesSection.css';
 
-const PILLAR_CONFIGS = [
-  { icon: HardHat, iconTheme: 'blue', positionClass: 'sitc-card-pos--top-left' },
-  { icon: Users, iconTheme: 'blue', positionClass: 'sitc-card-pos--top-right' },
-  { icon: Sprout, iconTheme: 'green', positionClass: 'sitc-card-pos--bot-left' },
-  { icon: TrendingUp, iconTheme: 'blue', positionClass: 'sitc-card-pos--bot-right' },
+const DEFAULT_PILLARS = [
+  { id: 'experience', title: 'Years of Logistic Experience', metric: '23+' },
+  { id: 'active-clients', title: 'Active Clients', metric: '300+' },
+  { id: 'daily-transportation', title: 'Daily Transportation', metric: '1,100+ MT' },
+  { id: 'daily-vehicles', title: 'Vehicles in Daily Operations', metric: '44+' },
+  { id: 'operational-locations', title: 'Operational Locations', metric: '15+' },
+  { id: 'on-time-delivery', title: 'Commitment to On-Time Delivery', metric: '100%' },
+  { id: 'safe-goods-movement', title: 'Focus on Safe Goods Movement', metric: '100%' },
+];
+
+const ORBIT_POS_CLASSES = [
+  'sitc-orbit-pos--1',
+  'sitc-orbit-pos--2',
+  'sitc-orbit-pos--3',
+  'sitc-orbit-pos--4',
+  'sitc-orbit-pos--5',
+  'sitc-orbit-pos--6',
+  'sitc-orbit-pos--7',
 ];
 
 function ValuesSection({ data }) {
-  const [activeStage, setActiveStage] = useState(null);
-  const pillars = data?.pillars || [];
+  const rawPillars =
+    Array.isArray(data?.pillars) && data.pillars.length >= 7
+      ? data.pillars
+      : DEFAULT_PILLARS;
 
-  const handleCardClick = (stepNum) => {
-    setActiveStage((prev) => (prev === stepNum ? null : stepNum));
-  };
+  const byId = Object.fromEntries(rawPillars.map((p) => [p.id, p]));
+  const orderedPillars = DEFAULT_PILLARS.map((def, idx) => byId[def.id] || rawPillars[idx] || def);
+
+  const kicker = data?.kicker || 'SRTC SUPPLY CHAIN PVT. LTD.';
+  const title = data?.title || 'Our Strength in Numbers';
+  const subtitle =
+    data?.subtitle ||
+    'Numbers that reflect our experience, operational capabilities and commitment to excellence.';
 
   return (
     <section
       id="our-values"
-      data-section-name="TRUST & QUALITY"
+      data-section-name="OUR STRENGTH IN NUMBERS"
       className="sitc-trust-section-wrapper"
-      aria-label="Trust Built Into Every Mile - 4 Pillars of Quality"
+      aria-label="Our Strength in Numbers"
     >
-      {/* Stage Container */}
       <div className="sitc-trust-sticky-viewport">
         {/* Ambient Subtle Background Mesh & Atmospheric Halos */}
         <div className="sitc-trust-bg" aria-hidden="true">
@@ -42,7 +53,6 @@ function ValuesSection({ data }) {
           <div className="sitc-trust-bg__glow sitc-trust-bg__glow--top" />
           <div className="sitc-trust-bg__glow sitc-trust-bg__glow--bottom" />
 
-          {/* Micro Grid Dots in Corners */}
           <div className="sitc-mesh-dots sitc-mesh-dots--top-left" />
           <div className="sitc-mesh-dots sitc-mesh-dots--bot-left" />
           <div className="sitc-mesh-dots sitc-mesh-dots--bot-right" />
@@ -50,56 +60,79 @@ function ValuesSection({ data }) {
 
         <div className="sitc-trust-container">
           {/* Header */}
-          <header className="sitc-trust-header">
+          <header className="sitc-trust-header" data-reveal="up">
+            <div className="sitc-trust-kicker-row">
+              <span className="sitc-trust-kicker-line" aria-hidden="true" />
+              <span className="sitc-trust-kicker">{kicker}</span>
+              <span className="sitc-trust-kicker-line" aria-hidden="true" />
+            </div>
+
             <h2 className="sitc-trust-title">
-              {data?.title || (
+              {title === 'Our Strength in Numbers' ? (
                 <>
-                  Trust Built Into <span className="sitc-trust-title--blue">Every Mile.</span>
+                  Our Strength in{' '}
+                  <span className="sitc-trust-title--blue">Numbers</span>
                 </>
+              ) : (
+                title
               )}
             </h2>
 
-            <p className="sitc-trust-desc">
-              {data?.subtitle ||
-                'We combine advanced technology, a skilled team, and a customer-first approach to deliver safe, reliable, and efficient logistics solutions — across borders and beyond.'}
-            </p>
+            <p className="sitc-trust-desc">{subtitle}</p>
           </header>
 
-          {/* Central Orbit */}
-          <div className="sitc-orbit-stage">
+          {/* 7-Point Radial Orbital Constellation */}
+          <div className="sitc-orbit-stage sitc-orbit-stage--seven" data-reveal="scale" style={{ '--reveal-delay': '100ms' }}>
             <svg
               className="sitc-orbit-svg"
-              viewBox="0 0 1100 580"
+              viewBox="0 0 1220 630"
               fill="none"
               aria-hidden="true"
             >
-              <defs>
-                <filter id="orbitGlow" x="-20%" y="-20%" width="140%" height="140%">
-                  <feGaussianBlur stdDeviation="3" result="blur" />
-                  <feComposite in="SourceGraphic" in2="blur" operator="over" />
-                </filter>
-                <linearGradient id="connectorBlue" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#1769D2" stopOpacity="0.8" />
-                  <stop offset="100%" stopColor="#2856A3" stopOpacity="0.3" />
-                </linearGradient>
-                <linearGradient id="activeBeamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#1769D2" stopOpacity="0" />
-                  <stop offset="50%" stopColor="#FFFFFF" stopOpacity="1" />
-                  <stop offset="100%" stopColor="#1769D2" stopOpacity="0" />
-                </linearGradient>
-              </defs>
+              {/* Concentric Orbit Rings (100% visible, clear of all 7 capsules) */}
+              <circle
+                cx="610"
+                cy="265"
+                r="132"
+                stroke="#0B2F4A"
+                strokeWidth="1"
+                strokeDasharray="4 6"
+                opacity="0.35"
+              />
+              <circle
+                cx="610"
+                cy="265"
+                r="190"
+                stroke="#D4A543"
+                strokeWidth="1.2"
+                opacity="0.45"
+              />
+              <circle
+                cx="610"
+                cy="265"
+                r="248"
+                stroke="#0B2F4A"
+                strokeWidth="1"
+                strokeDasharray="6 8"
+                opacity="0.25"
+              />
 
-              <circle cx="550" cy="310" r="140" stroke="#0E3360" strokeWidth="1" strokeDasharray="4 6" opacity="0.6" />
-              <circle cx="550" cy="310" r="230" stroke="#124078" strokeWidth="1.2" opacity="0.45" />
-              <circle cx="550" cy="310" r="320" stroke="#124078" strokeWidth="1" strokeDasharray="6 8" opacity="0.25" />
+              {/* Exact Radial Connector Spokes Aligned to Each Capsule */}
+              <line x1="501" y1="190" x2="324" y2="68" stroke="#D4A543" strokeWidth="1.15" strokeDasharray="3 5" opacity="0.5" />
+              <line x1="719" y1="190" x2="896" y2="68" stroke="#D4A543" strokeWidth="1.15" strokeDasharray="3 5" opacity="0.5" />
+              <line x1="478" y1="265" x2="270" y2="265" stroke="#0B2F4A" strokeWidth="1.15" strokeDasharray="3 5" opacity="0.32" />
+              <line x1="742" y1="265" x2="950" y2="265" stroke="#0B2F4A" strokeWidth="1.15" strokeDasharray="3 5" opacity="0.32" />
+              <line x1="522" y1="363" x2="334" y2="574" stroke="#D4A543" strokeWidth="1.15" strokeDasharray="3 5" opacity="0.5" />
+              <line x1="698" y1="363" x2="886" y2="574" stroke="#D4A543" strokeWidth="1.15" strokeDasharray="3 5" opacity="0.5" />
+              <line x1="610" y1="377" x2="610" y2="534" stroke="#D4A543" strokeWidth="1.25" strokeDasharray="3 5" opacity="0.6" />
             </svg>
 
-            {/* Central Circle */}
-            <div className="sitc-central-circle-truck" aria-label="SRTC Fleet Transportation">
+            {/* Central Circular Truck */}
+            <div className="sitc-central-circle-truck sitc-central-circle-truck--constellation" aria-label="SRTC Fleet Transportation">
               <div className="sitc-circle-halo" aria-hidden="true" />
               <div className="sitc-circle-frame">
                 <img
-                  src={data?.image || "/images/values/srtc-blue-linehaul-truck.jpg"}
+                  src={data?.image || '/images/values/srtc-blue-linehaul-truck.jpg'}
                   alt="SRTC Dedicated Fleet Truck in Motion"
                   className="sitc-circle-img"
                   loading="lazy"
@@ -108,49 +141,18 @@ function ValuesSection({ data }) {
               </div>
             </div>
 
-            {/* Pillars Cards */}
-            {pillars.length > 0 && (
-              <div className="sitc-orbit-cards-container">
-                {pillars.map((pillar, idx) => {
-                  const cfg = PILLAR_CONFIGS[idx % PILLAR_CONFIGS.length];
-                  const Icon = cfg.icon;
-                  const isActive = activeStage === (pillar.stepNumber || idx + 1);
-
-                  return (
-                    <article
-                      key={pillar.id || idx}
-                      className={`sitc-feature-card ${cfg.positionClass} ${
-                        isActive ? 'is-stage-active' : ''
-                      }`}
-                      data-step={pillar.stepNumber || idx + 1}
-                      onClick={() => handleCardClick(pillar.stepNumber || idx + 1)}
-                    >
-                      <div className="sitc-card-top-row">
-                        <div
-                          className={`sitc-card-icon-box ${
-                            cfg.iconTheme === 'green' ? 'sitc-card-icon-box--green' : ''
-                          }`}
-                        >
-                          <Icon size={19} className="sitc-card-icon" />
-                        </div>
-                        <span className="sitc-card-kpi-badge">{pillar.badge}</span>
-                      </div>
-
-                      <h3 className="sitc-card-title">{pillar.title}</h3>
-                      <p className="sitc-card-desc">{pillar.desc}</p>
-
-                      <div className="sitc-card-bottom-row">
-                        <span className="sitc-card-metric">
-                          <span className="sitc-card-metric-dot" />
-                          {pillar.metric}
-                        </span>
-                        <ArrowRight size={15} className="sitc-card-arrow" />
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            )}
+            {/* All 7 Sculpted Capsule Stat Pods */}
+            <div className="sitc-orbit-cards-container">
+              {orderedPillars.map((pillar, idx) => (
+                <article
+                  key={pillar.id || idx}
+                  className={`sitc-orbit-pod ${ORBIT_POS_CLASSES[idx]}`}
+                >
+                  <span className="sitc-orbit-pod__num">{pillar.metric}</span>
+                  <h3 className="sitc-orbit-pod__label">{pillar.title}</h3>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </div>

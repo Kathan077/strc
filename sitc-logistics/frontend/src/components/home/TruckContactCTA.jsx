@@ -70,7 +70,7 @@ function TruckContactCTA({ data }) {
     >
       <div className="sitc-truck-real-container">
         {/* Simple Minimal Top Bar: Single Clean Contact Us Button */}
-        <div className="sitc-truck-top-bar sitc-truck-top-bar--btn-only">
+        <div className="sitc-truck-top-bar sitc-truck-top-bar--btn-only" data-reveal="up">
           <div className="sitc-truck-action-group">
             {/* Clean Contact Us Button */}
             <Link
@@ -87,6 +87,8 @@ function TruckContactCTA({ data }) {
         {/* 100% Coded Realistic Truck Showcase (Clickable Link to buttonLink) */}
         <Link
           href={buttonLink}
+          data-reveal="scale"
+          style={{ '--reveal-delay': '100ms' }}
           className="sitc-truck-display-link"
           aria-label="Click truck to contact SRTC Logistics"
         >

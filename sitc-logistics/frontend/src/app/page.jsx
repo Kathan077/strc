@@ -2,10 +2,12 @@ import Hero from '../components/home/Hero';
 import AboutSection from '../components/home/AboutSection';
 import ServicesSection from '../components/home/ServicesSection';
 import OperationalSystemsSection from '../components/home/OperationalSystemsSection';
+import WhyChooseUs from '../components/home/WhyChooseUs';
 import FAQSection from '../components/home/FAQSection';
 import ValuesSection from '../components/home/ValuesSection';
 import TruckContactCTA from '../components/home/TruckContactCTA';
 import LazySection from '../components/common/LazySection';
+import HomeScrollReveal from '../components/home/HomeScrollReveal';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -34,7 +36,7 @@ export default async function HomePage() {
   const content = await getHomepageContent();
 
   return (
-    <>
+    <HomeScrollReveal>
       {/* 1. Ultra Pro-Level Animated Hero Showcase — Kept Eager for instant FCP */}
       <Hero data={content?.hero} />
 
@@ -43,30 +45,35 @@ export default async function HomePage() {
         <AboutSection data={content?.about} />
       </LazySection>
 
-      {/* 3. Ultra-Unique Multi-Modal Services Command Console */}
+      {/* 3. Why Choose SRTC Supply Chain (A Logistics Partner You Can Rely On.) */}
+      <LazySection minHeight="560px">
+        <WhyChooseUs data={content?.whyChooseUs} />
+      </LazySection>
+
+      {/* 4. Ultra-Unique Multi-Modal Services Command Console */}
       <LazySection minHeight="850px">
         <ServicesSection data={content?.services} />
       </LazySection>
 
-      {/* 4. Bespoke Solutions & End-to-End Operational System Integrations */}
+      {/* 5. Bespoke Solutions & End-to-End Operational System Integrations */}
       <LazySection minHeight="800px">
         <OperationalSystemsSection data={content?.operationalSystems} />
       </LazySection>
 
-      {/* 5. Commercial Freight & Linehaul FAQ Console (Container & Truck Themed) */}
-      <LazySection minHeight="650px">
-        <FAQSection data={content?.faq} />
-      </LazySection>
-
-      {/* 6. The Principles That Drive Us (Signature Values Showcase) */}
+      {/* 6. Our Strength in Numbers */}
       <LazySection minHeight="700px">
         <ValuesSection data={content?.values} />
       </LazySection>
 
-      {/* 7. Grand Finale Truck & Container Contact Us Showcase with Interactive Headlights */}
+      {/* 7. Commercial Freight & Linehaul FAQ Console (Container & Truck Themed) */}
+      <LazySection minHeight="650px">
+        <FAQSection data={content?.faq} />
+      </LazySection>
+
+      {/* 8. Grand Finale Truck & Container Contact Us Showcase with Interactive Headlights */}
       <LazySection minHeight="580px">
         <TruckContactCTA data={content?.truckContactCTA} />
       </LazySection>
-    </>
+    </HomeScrollReveal>
   );
 }

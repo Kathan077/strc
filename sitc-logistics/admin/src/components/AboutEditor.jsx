@@ -14,7 +14,7 @@ export default function AboutEditor({ initialData, onSave, isSaving }) {
       ctaText: '',
       ctaLink: '',
       tabCard1: { label: 'Industry Experience', stat: '23+ Years', sub: 'Est. 2003 by Menandbhai' },
-      tabCard2: { label: 'Freight Network', stat: 'Largest', sub: 'Privately Owned Fleets' },
+      tabCard2: { label: 'Client Network', stat: '300+', sub: 'Active Clients' },
       stats: { shipments: 1.2, corridors: 180, fleet: 840, sla: 99.4 },
       capabilities: [],
     }
@@ -273,31 +273,31 @@ export default function AboutEditor({ initialData, onSave, isSaving }) {
                 <label className="input-label" style={{ fontSize: '0.75rem' }}>Top Label</label>
                 <input
                   type="text"
-                  value={data.tabCard2?.label ?? 'Freight Network'}
+                  value={data.tabCard2?.label ?? 'Client Network'}
                   onChange={(e) => handleTabCardChange('tabCard2', 'label', e.target.value)}
                   className="input-field"
-                  placeholder="e.g. Freight Network"
+                  placeholder="e.g. Client Network"
                 />
               </div>
               <div>
                 <label className="input-label" style={{ fontSize: '0.75rem' }}>Big Stat (Highlighted)</label>
                 <input
                   type="text"
-                  value={data.tabCard2?.stat ?? 'Largest'}
+                  value={data.tabCard2?.stat ?? '300+'}
                   onChange={(e) => handleTabCardChange('tabCard2', 'stat', e.target.value)}
                   className="input-field"
                   style={{ fontWeight: 800, color: 'var(--navy-primary)' }}
-                  placeholder="e.g. Largest"
+                  placeholder="e.g. 300+"
                 />
               </div>
               <div>
                 <label className="input-label" style={{ fontSize: '0.75rem' }}>Subtitle</label>
                 <input
                   type="text"
-                  value={data.tabCard2?.sub ?? 'Privately Owned Fleets'}
+                  value={data.tabCard2?.sub ?? 'Active Clients'}
                   onChange={(e) => handleTabCardChange('tabCard2', 'sub', e.target.value)}
                   className="input-field"
-                  placeholder="e.g. Privately Owned Fleets"
+                  placeholder="e.g. Active Clients"
                 />
               </div>
             </div>
