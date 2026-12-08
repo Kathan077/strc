@@ -1,157 +1,202 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import './ValuesSection.css';
 
 const DEFAULT_PILLARS = [
-  { id: 'experience', title: 'Years of Logistic Experience', metric: '23+' },
-  { id: 'active-clients', title: 'Active Clients', metric: '300+' },
-  { id: 'daily-transportation', title: 'Daily Transportation', metric: '1,100+ MT' },
-  { id: 'daily-vehicles', title: 'Vehicles in Daily Operations', metric: '44+' },
-  { id: 'operational-locations', title: 'Operational Locations', metric: '15+' },
-  { id: 'on-time-delivery', title: 'Commitment to On-Time Delivery', metric: '100%' },
-  { id: 'safe-goods-movement', title: 'Focus on Safe Goods Movement', metric: '100%' },
-];
-
-const ORBIT_POS_CLASSES = [
-  'sitc-orbit-pos--1',
-  'sitc-orbit-pos--2',
-  'sitc-orbit-pos--3',
-  'sitc-orbit-pos--4',
-  'sitc-orbit-pos--5',
-  'sitc-orbit-pos--6',
-  'sitc-orbit-pos--7',
+  {
+    id: 'experience',
+    title: 'Years of Logistic Experience',
+    metric: '23+',
+    badge: 'ESTABLISHED 2003',
+    description: 'Over two decades of ground-tested highway haulage across India.',
+    detail:
+      'Founded in 2003, SRTC Supply Chain Pvt. Ltd. brings 23+ years of operational discipline—navigating seasonal disruptions, refinery turnarounds, and high-priority industrial dispatches with accountability.',
+  },
+  {
+    id: 'active-clients',
+    title: 'Active Clients',
+    metric: '300+',
+    badge: 'ENTERPRISE TRUST',
+    description: 'Serving leading petrochemical, energy, and manufacturing enterprises.',
+    detail:
+      'From Fortune-500 energy majors to regional manufacturing plants, 300+ active clients rely on our dedicated account teams for transparent communication and consistent service levels.',
+  },
+  {
+    id: 'daily-transportation',
+    title: 'Daily Transportation',
+    metric: '1,100+ MT',
+    badge: 'HIGH-VOLUME HAULAGE',
+    description: 'Heavy-tonnage cargo moved reliably every single day.',
+    detail:
+      'Over 1,100 metric tonnes of industrial raw materials, polymers, packaged goods, and finished products are dispatched daily with strict weight verification and route monitoring.',
+  },
+  {
+    id: 'daily-vehicles',
+    title: 'Vehicles in Daily Operations',
+    metric: '44+',
+    badge: 'DEDICATED FLEET',
+    description: 'Company-owned and GPS-tracked heavy commercial vehicles.',
+    detail:
+      '44+ active linehaul units on the road daily—maintained under preventive schedules and operated by trained commercial drivers for uninterrupted highway movement.',
+  },
+  {
+    id: 'operational-locations',
+    title: 'Operational Locations',
+    metric: '15+',
+    badge: 'PAN-INDIA NETWORK',
+    description: 'Strategic hubs connecting Gujarat corridors to national markets.',
+    detail:
+      '15+ operational hubs and dispatch points positioned near key industrial belts, ports, and refinery zones—enabling faster vehicle placement and responsive ground coordination.',
+  },
+  {
+    id: 'on-time-delivery',
+    title: 'Commitment to On-Time Delivery',
+    metric: '100%',
+    badge: 'SCHEDULE INTEGRITY',
+    description: 'Proactive route planning and live dispatch tracking at every step.',
+    detail:
+      'Every consignment is tracked from gate-in to dock arrival. When highway conditions shift, our operations desk reroutes early and keeps receiving teams informed.',
+  },
+  {
+    id: 'safe-goods-movement',
+    title: 'Focus on Safe Goods Movement',
+    metric: '100%',
+    badge: 'ZERO-COMPROMISE SAFETY',
+    description: 'Full traffic compliance, weather-safe protocols, and cargo protection.',
+    detail:
+      'Safety is never traded for speed. Multi-point pre-trip inspections, moisture-safe tarpaulin protocols, and trained driver teams protect both people and high-value cargo.',
+  },
 ];
 
 function ValuesSection({ data }) {
+  const [activeIndex, setActiveIndex] = useState(0);
+
   const rawPillars =
-    Array.isArray(data?.pillars) && data.pillars.length >= 7
+    Array.isArray(data?.pillars) && data.pillars.length > 0
       ? data.pillars
       : DEFAULT_PILLARS;
 
   const byId = Object.fromEntries(rawPillars.map((p) => [p.id, p]));
-  const orderedPillars = DEFAULT_PILLARS.map((def, idx) => byId[def.id] || rawPillars[idx] || def);
+  const orderedPillars = DEFAULT_PILLARS.map((def, idx) => {
+    const incoming = byId[def.id] || rawPillars[idx] || {};
+    return {
+      ...def,
+      ...incoming,
+      description: incoming.description || def.description,
+      detail: incoming.detail || def.detail,
+      badge: incoming.badge || def.badge,
+    };
+  });
 
   const kicker = data?.kicker || 'SRTC SUPPLY CHAIN PVT. LTD.';
   const title = data?.title || 'Our Strength in Numbers';
   const subtitle =
     data?.subtitle ||
     'Numbers that reflect our experience, operational capabilities and commitment to excellence.';
+  const fleetImage = data?.image || '/images/values/srtc-blue-linehaul-truck.jpg';
+
+  const activePillar = orderedPillars[activeIndex] || orderedPillars[0];
+  const activeNum = `0${activeIndex + 1}`;
 
   return (
     <section
       id="our-values"
       data-section-name="OUR STRENGTH IN NUMBERS"
-      className="sitc-trust-section-wrapper"
+      className="srtc-values-open"
       aria-label="Our Strength in Numbers"
     >
-      <div className="sitc-trust-sticky-viewport">
-        {/* Ambient Subtle Background Mesh & Atmospheric Halos */}
-        <div className="sitc-trust-bg" aria-hidden="true">
-          <div className="sitc-trust-bg__grid" />
-          <div className="sitc-trust-bg__glow sitc-trust-bg__glow--center" />
-          <div className="sitc-trust-bg__glow sitc-trust-bg__glow--top" />
-          <div className="sitc-trust-bg__glow sitc-trust-bg__glow--bottom" />
+      <div className="srtc-vo-ambient srtc-vo-ambient--left" aria-hidden="true" />
+      <div className="srtc-vo-ambient srtc-vo-ambient--right" aria-hidden="true" />
 
-          <div className="sitc-mesh-dots sitc-mesh-dots--top-left" />
-          <div className="sitc-mesh-dots sitc-mesh-dots--bot-left" />
-          <div className="sitc-mesh-dots sitc-mesh-dots--bot-right" />
-        </div>
+      <div className="srtc-vo-container">
+        {/* Editorial Header */}
+        <header className="srtc-vo-header" data-reveal="up">
+          <div className="srtc-vo-kicker-row">
+            <span className="srtc-vo-kicker-line" aria-hidden="true" />
+            <span className="srtc-vo-kicker">{kicker}</span>
+            <span className="srtc-vo-kicker-line" aria-hidden="true" />
+          </div>
 
-        <div className="sitc-trust-container">
-          {/* Header */}
-          <header className="sitc-trust-header" data-reveal="up">
-            <div className="sitc-trust-kicker-row">
-              <span className="sitc-trust-kicker-line" aria-hidden="true" />
-              <span className="sitc-trust-kicker">{kicker}</span>
-              <span className="sitc-trust-kicker-line" aria-hidden="true" />
-            </div>
+          <h2 className="srtc-vo-title">
+            {title === 'Our Strength in Numbers' ? (
+              <>
+                Our Strength in <span className="srtc-vo-title--gold">Numbers</span>
+              </>
+            ) : (
+              title
+            )}
+          </h2>
 
-            <h2 className="sitc-trust-title">
-              {title === 'Our Strength in Numbers' ? (
-                <>
-                  Our Strength in{' '}
-                  <span className="sitc-trust-title--blue">Numbers</span>
-                </>
-              ) : (
-                title
-              )}
-            </h2>
+          <p className="srtc-vo-subtitle">{subtitle}</p>
+        </header>
 
-            <p className="sitc-trust-desc">{subtitle}</p>
-          </header>
+        {/* Box-Free Split Stage */}
+        <div className="srtc-vo-stage">
+          {/* LEFT: Kinetic Circular Fleet Aperture + Open Typographic Story */}
+          <div data-reveal="up" className="srtc-vo-left-wrap">
+            <div className="srtc-vo-left">
+              {/* Circular Kinetic Fleet Aperture */}
+              <div className="srtc-vo-aperture">
+                <div className="srtc-vo-ring srtc-vo-ring--outer" aria-hidden="true" />
+                <div className="srtc-vo-ring srtc-vo-ring--inner" aria-hidden="true" />
 
-          {/* 7-Point Radial Orbital Constellation */}
-          <div className="sitc-orbit-stage sitc-orbit-stage--seven" data-reveal="scale" style={{ '--reveal-delay': '100ms' }}>
-            <svg
-              className="sitc-orbit-svg"
-              viewBox="0 0 1220 630"
-              fill="none"
-              aria-hidden="true"
-            >
-              {/* Concentric Orbit Rings (100% visible, clear of all 7 capsules) */}
-              <circle
-                cx="610"
-                cy="265"
-                r="132"
-                stroke="#0B2F4A"
-                strokeWidth="1"
-                strokeDasharray="4 6"
-                opacity="0.35"
-              />
-              <circle
-                cx="610"
-                cy="265"
-                r="190"
-                stroke="#D4A543"
-                strokeWidth="1.2"
-                opacity="0.45"
-              />
-              <circle
-                cx="610"
-                cy="265"
-                r="248"
-                stroke="#0B2F4A"
-                strokeWidth="1"
-                strokeDasharray="6 8"
-                opacity="0.25"
-              />
+                <div className="srtc-vo-photo-circle">
+                  <img
+                    src={fleetImage}
+                    alt="SRTC Dedicated Fleet Truck in Motion"
+                    className="srtc-vo-photo"
+                    loading="lazy"
+                  />
+                  <div className="srtc-vo-photo-scrim" aria-hidden="true" />
+                </div>
+              </div>
 
-              {/* Exact Radial Connector Spokes Aligned to Each Capsule */}
-              <line x1="501" y1="190" x2="324" y2="68" stroke="#D4A543" strokeWidth="1.15" strokeDasharray="3 5" opacity="0.5" />
-              <line x1="719" y1="190" x2="896" y2="68" stroke="#D4A543" strokeWidth="1.15" strokeDasharray="3 5" opacity="0.5" />
-              <line x1="478" y1="265" x2="270" y2="265" stroke="#0B2F4A" strokeWidth="1.15" strokeDasharray="3 5" opacity="0.32" />
-              <line x1="742" y1="265" x2="950" y2="265" stroke="#0B2F4A" strokeWidth="1.15" strokeDasharray="3 5" opacity="0.32" />
-              <line x1="522" y1="363" x2="334" y2="574" stroke="#D4A543" strokeWidth="1.15" strokeDasharray="3 5" opacity="0.5" />
-              <line x1="698" y1="363" x2="886" y2="574" stroke="#D4A543" strokeWidth="1.15" strokeDasharray="3 5" opacity="0.5" />
-              <line x1="610" y1="377" x2="610" y2="534" stroke="#D4A543" strokeWidth="1.25" strokeDasharray="3 5" opacity="0.6" />
-            </svg>
-
-            {/* Central Circular Truck */}
-            <div className="sitc-central-circle-truck sitc-central-circle-truck--constellation" aria-label="SRTC Fleet Transportation">
-              <div className="sitc-circle-halo" aria-hidden="true" />
-              <div className="sitc-circle-frame">
-                <img
-                  src={data?.image || '/images/values/srtc-blue-linehaul-truck.jpg'}
-                  alt="SRTC Dedicated Fleet Truck in Motion"
-                  className="sitc-circle-img"
-                  loading="lazy"
-                />
-                <div className="sitc-circle-vignette" aria-hidden="true" />
+              {/* Open Canvas Narrative (No Box, No Capsule) */}
+              <div className="srtc-vo-story">
+                <div className="srtc-vo-story-kicker">
+                  <span>{activeNum}</span>
+                  <span aria-hidden="true">•</span>
+                  <span>{activePillar.badge}</span>
+                </div>
+                <div className="srtc-vo-story-metric">{activePillar.metric}</div>
+                <h3 className="srtc-vo-story-title">{activePillar.title}</h3>
+                <p className="srtc-vo-story-detail">{activePillar.detail}</p>
               </div>
             </div>
+          </div>
 
-            {/* All 7 Sculpted Capsule Stat Pods */}
-            <div className="sitc-orbit-cards-container">
-              {orderedPillars.map((pillar, idx) => (
-                <article
-                  key={pillar.id || idx}
-                  className={`sitc-orbit-pod ${ORBIT_POS_CLASSES[idx]}`}
-                >
-                  <span className="sitc-orbit-pod__num">{pillar.metric}</span>
-                  <h3 className="sitc-orbit-pod__label">{pillar.title}</h3>
-                </article>
-              ))}
+          {/* RIGHT: Open Architectural 7-Row Hairline Ledger (Zero Boxes) */}
+          <div data-reveal="up" style={{ '--reveal-delay': '100ms' }} className="srtc-vo-right-wrap">
+            <div className="srtc-vo-ledger" role="tablist" aria-label="Operational strength pillars">
+              {orderedPillars.map((pillar, idx) => {
+                const isActive = idx === activeIndex;
+                const rowNum = `0${idx + 1}`;
+
+                return (
+                  <button
+                    key={pillar.id || idx}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveIndex(idx)}
+                    onMouseEnter={() => setActiveIndex(idx)}
+                    className={`srtc-vo-row ${isActive ? 'is-active' : ''}`}
+                  >
+                    <span className="srtc-vo-row-bar" aria-hidden="true" />
+
+                    <div className="srtc-vo-row-stat-col">
+                      <span className="srtc-vo-row-index">{rowNum}</span>
+                      <span className="srtc-vo-row-metric">{pillar.metric}</span>
+                    </div>
+
+                    <div className="srtc-vo-row-copy-col">
+                      <h3 className="srtc-vo-row-title">{pillar.title}</h3>
+                      <p className="srtc-vo-row-desc">{pillar.description}</p>
+                    </div>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>

@@ -1,195 +1,63 @@
 /* ==========================================================================
-   SRTC / SITC - Trust & Quality Section (Values & Core Principles)
-   Exact Visual Replica of Reference Mockup (media_1794810215711_4b67c7cc.jpg)
-   Official Corporate Palette:
-     Primary Blue:   #1769D2
-     Dark Navy:      #102D50
-     Secondary Blue: #2856A3
-     Light Blue:     #EAF2FF
-     Background:     #FFFFFF
-     Main Text:      #17212F
+   ValuesSection.css — Box-Free Kinetic Fleet Aperture & Hairline Ledger
+   SRTC Brand Palette: Deep Navy (#0B2F4A / #061A2B), Gold (#E8B94F / #B4831D)
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   Natural Flow Outer Section Wrapper (No Scroll Pinned / Sticky Hijacking)
-   -------------------------------------------------------------------------- */
-.sitc-trust-section-wrapper {
-  position: relative;
-  background-color: #FFFFFF;
-  box-sizing: border-box;
-  width: 100%;
-  padding: 4.5rem 1.5rem 3.5rem;
-  overflow: hidden;
-}
-
-/* --------------------------------------------------------------------------
-   Stage Viewport Container
-   -------------------------------------------------------------------------- */
-.sitc-trust-sticky-viewport {
+.srtc-values-open {
   position: relative;
   width: 100%;
-  background-color: transparent;
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 50%, #FFFFFF 100%);
+  color: #0B2F4A;
+  padding: clamp(4.5rem, 7vw, 6.25rem) clamp(1.25rem, 4vw, 3rem);
+  overflow-x: clip;
   box-sizing: border-box;
+  border-top: 1px solid #E6ECF3;
 }
 
-@media (min-width: 1025px) {
-  .sitc-trust-sticky-viewport {
-    position: relative;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    padding: 0;
-  }
-}
-
-@media (max-width: 1024px) {
-  .sitc-trust-section-wrapper {
-    padding: 3.5rem 1.25rem 2.5rem;
-  }
-
-  .sitc-trust-sticky-viewport {
-    position: relative;
-    height: auto;
-    padding: 0;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Background Ambiance: Radial Gradient + Atmospheric Halos + Corner Dot Meshes
-   -------------------------------------------------------------------------- */
-.sitc-trust-bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  z-index: 1;
-}
-
-.sitc-trust-bg__grid {
-  position: absolute;
-  inset: 0;
-  background-image: 
-    radial-gradient(rgba(23, 105, 210, 0.04) 1.2px, transparent 1.2px);
-  background-size: 26px 26px;
-  opacity: 0.9;
-}
-
-.sitc-trust-bg__glow {
+.srtc-vo-ambient {
   position: absolute;
   border-radius: 50%;
   pointer-events: none;
+  filter: blur(140px);
+  z-index: 1;
 }
 
-.sitc-trust-bg__glow--center {
-  top: 52%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 700px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(234, 242, 255, 0.8) 0%, rgba(220, 235, 255, 0.3) 50%, transparent 75%);
-  filter: blur(80px);
+.srtc-vo-ambient--left {
+  top: 10%;
+  left: -6%;
+  width: 480px;
+  height: 480px;
+  background: radial-gradient(circle, rgba(232, 185, 79, 0.14) 0%, transparent 72%);
 }
 
-.sitc-trust-bg__glow--top {
-  top: -8%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 750px;
-  height: 300px;
-  background: radial-gradient(circle, rgba(23, 105, 210, 0.06) 0%, transparent 70%);
-  filter: blur(90px);
+.srtc-vo-ambient--right {
+  bottom: 5%;
+  right: -6%;
+  width: 520px;
+  height: 440px;
+  background: radial-gradient(circle, rgba(11, 47, 74, 0.06) 0%, transparent 72%);
 }
 
-.sitc-trust-bg__glow--bottom {
-  bottom: -10%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 800px;
-  height: 350px;
-  background: radial-gradient(circle, rgba(16, 45, 80, 0.04) 0%, transparent 70%);
-  filter: blur(100px);
-}
-
-/* Micro Dot Pattern in Corners (exact reference pattern) */
-.sitc-mesh-dots {
-  position: absolute;
-  width: 72px;
-  height: 52px;
-  background-image: radial-gradient(#CBD5E1 1.8px, transparent 1.8px);
-  background-size: 14px 14px;
-  opacity: 0.6;
-}
-
-.sitc-mesh-dots--top-left { top: 70px; left: 35px; }
-.sitc-mesh-dots--bot-left { bottom: 90px; left: 35px; }
-.sitc-mesh-dots--bot-right { bottom: 90px; right: 35px; }
-
-/* --------------------------------------------------------------------------
-   Top-Right Live GPS Indicator (exact reference component)
-   -------------------------------------------------------------------------- */
-.sitc-top-gps-hud {
-  position: absolute;
-  top: 1.5rem;
-  right: clamp(1rem, 3.5vw, 2.5rem);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  background: #102D50;
-  color: #FFFFFF;
-  border-radius: 9999px;
-  padding: 0.38rem 0.95rem;
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  box-shadow: 0 4px 14px rgba(16, 45, 80, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  z-index: 30;
-}
-
-.sitc-gps-icon {
-  color: #1769D2;
-}
-
-.sitc-gps-text {
-  text-transform: uppercase;
-  color: #FFFFFF;
-}
-
-.sitc-gps-signal {
-  color: #22C55E;
-}
-
-@media (max-width: 640px) {
-  .sitc-top-gps-hud {
-    position: static;
-    margin: 0 auto 1.25rem;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   Container
-   -------------------------------------------------------------------------- */
-.sitc-trust-container {
+.srtc-vo-container {
   position: relative;
-  z-index: 10;
+  z-index: 2;
   width: 100%;
-  max-width: 1220px;
+  max-width: 1340px;
   margin: 0 auto;
   box-sizing: border-box;
 }
 
-/* --------------------------------------------------------------------------
-   1. Section Header: Pill Badge + Main Title + Subtitle
-   -------------------------------------------------------------------------- */
-.sitc-trust-header {
+/* ==========================================================================
+   HEADER
+   ========================================================================== */
+
+.srtc-vo-header {
   text-align: center;
-  max-width: 820px;
-  margin: 0 auto clamp(1rem, 2.5vh, 2rem);
+  max-width: 780px;
+  margin: 0 auto clamp(2.75rem, 5vw, 4rem);
 }
 
-/* Clean Editorial Kicker with Gold Hairlines (No Capsule Pill) */
-.sitc-trust-kicker-row {
+.srtc-vo-kicker-row {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -197,883 +65,362 @@
   margin-bottom: 0.75rem;
 }
 
-.sitc-trust-kicker-line {
+.srtc-vo-kicker-line {
   width: 28px;
-  height: 1.5px;
-  background: linear-gradient(90deg, transparent, #D4A543);
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #E8B94F);
   border-radius: 2px;
 }
 
-.sitc-trust-kicker-line:last-child {
-  background: linear-gradient(90deg, #D4A543, transparent);
+.srtc-vo-kicker-line:last-child {
+  background: linear-gradient(90deg, #E8B94F, transparent);
 }
 
-.sitc-trust-kicker {
+.srtc-vo-kicker {
   font-family: var(--font-primary), sans-serif;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: #B4831D;
 }
 
-/* Main Title: Our Strength in Numbers */
-.sitc-trust-title {
-  font-size: clamp(1.75rem, 3.4vw, 2.85rem);
+.srtc-vo-title {
+  font-family: var(--font-primary), sans-serif;
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
   font-weight: 800;
-  color: #061A2B;
-  line-height: 1.16;
+  line-height: 1.14;
   letter-spacing: -0.025em;
-  margin: 0 0 0.6rem;
-  word-break: break-word;
-}
-
-.sitc-trust-title--blue {
-  background: linear-gradient(135deg, #B4831D 0%, #D4A543 55%, #9A6E14 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-/* Subtitle */
-.sitc-trust-desc {
-  color: #64748B;
-  font-size: clamp(0.88rem, 1.35vw, 0.98rem);
-  line-height: 1.58;
-  margin: 0 auto;
-  max-width: 680px;
-}
-
-/* --------------------------------------------------------------------------
-   2. The Central Circular Orbit System (Desktop Absolute Radial Geometry)
-   -------------------------------------------------------------------------- */
-.sitc-orbit-stage {
-  position: relative;
-  width: 100%;
-  max-width: 1140px;
-  height: 560px;
-  margin: 0 auto;
-  box-sizing: border-box;
-}
-
-/* SVG Concentric Orbit Rings & Connector Lines */
-.sitc-orbit-svg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 2;
-}
-
-/* Pulse Traveling on Middle Ring */
-.sitc-orbit-pulse-beam {
-  animation: sitcOrbitStream 6s linear infinite;
-}
-
-@keyframes sitcOrbitStream {
-  0% { stroke-dashoffset: 400; }
-  100% { stroke-dashoffset: -400; }
-}
-
-/* --------------------------------------------------------------------------
-   Central Circular Truck Showcase (Exact Reference Center Element)
-   -------------------------------------------------------------------------- */
-.sitc-central-circle-truck {
-  position: absolute;
-  top: 53.5%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 236px;
-  height: 236px;
-  z-index: 8;
-}
-
-/* Core Guarantee Badge on Top of Circle */
-.sitc-core-guarantee-badge {
-  position: absolute;
-  top: -30px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  background: #102D50;
-  color: #FFFFFF;
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  border-radius: 9999px;
-  padding: 0.3rem 0.85rem;
-  box-shadow: 0 4px 14px rgba(16, 45, 80, 0.25);
-  white-space: nowrap;
-  z-index: 20;
-}
-
-.sitc-core-guarantee-icon {
-  color: #FACC15;
-}
-
-.sitc-circle-halo {
-  position: absolute;
-  inset: -14px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(212, 165, 67, 0.28) 0%, rgba(11, 47, 74, 0.12) 60%, transparent 75%);
-  filter: blur(10px);
-  pointer-events: none;
-}
-
-.sitc-circle-frame {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  border: 3px solid #D4A543;
-  box-shadow:
-    0 0 32px rgba(212, 165, 67, 0.24),
-    0 14px 32px rgba(6, 26, 43, 0.22);
-  overflow: hidden;
-  background-color: #061A2B;
-  box-sizing: border-box;
-}
-
-.sitc-circle-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 36%;
-  display: block;
-  transform: scale(1.02);
-  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.sitc-central-circle-truck:hover .sitc-circle-img {
-  transform: scale(1.06);
-}
-
-.sitc-circle-vignette {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  box-shadow: inset 0 0 25px rgba(7, 31, 51, 0.35);
-  pointer-events: none;
-}
-
-/* Overlaid HUD Telematics Pill */
-.sitc-circle-hud-badge {
-  position: absolute;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  background: rgba(11, 47, 74, 0.94);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1.2px solid rgba(232, 185, 79, 0.7);
-  border-radius: 9999px;
-  padding: 0.32rem 0.85rem;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), 0 0 10px rgba(232, 185, 79, 0.25);
-  pointer-events: none;
-  white-space: nowrap;
-  z-index: 5;
-}
-
-/* Trust Micro Badges on Top of Circle */
-.sitc-circle-trust-badges {
-  position: absolute;
-  top: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 0.5rem;
-  pointer-events: none;
-  white-space: nowrap;
-}
-
-.sitc-circle-micro-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 9999px;
-  padding: 0.2rem 0.6rem;
-  font-size: 0.6rem;
-  font-weight: 700;
-  color: #102D50;
-  box-shadow: 0 2px 8px rgba(16, 45, 80, 0.08);
-}
-
-.sitc-micro-badge-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-}
-
-.sitc-micro-badge-dot--green {
-  background-color: #22C55E;
-  box-shadow: 0 0 4px #22C55E;
-}
-
-.sitc-micro-badge-dot--blue {
-  background-color: #1769D2;
-  box-shadow: 0 0 4px #1769D2;
-}
-
-.sitc-hud-beacon-dot {
-  width: 6.5px;
-  height: 6.5px;
-  border-radius: 50%;
-  background-color: #22C55E;
-  box-shadow: 0 0 8px #22C55E;
-  animation: sitcHudBlink 1.6s ease-in-out infinite;
-}
-
-@keyframes sitcHudBlink {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.35; transform: scale(0.85); }
-}
-
-.sitc-hud-badge-text {
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: #FFFFFF;
-  text-transform: uppercase;
-}
-
-/* --------------------------------------------------------------------------
-   4 Feature Cards - Desktop Positions: 2x2 Grid Around Central Truck
-   -------------------------------------------------------------------------- */
-.sitc-orbit-cards-container {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  z-index: 10;
-}
-
-.sitc-feature-card {
-  position: absolute;
-  background-color: #FFFFFF;
-  border: 1.5px solid #E2E8F0;
-  border-radius: 16px;
-  padding: 1.25rem 1.15rem 1rem;
-  box-shadow: 0 8px 24px rgba(16, 45, 80, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
-  transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 300ms ease, border-color 300ms ease;
-  box-sizing: border-box;
-  cursor: pointer;
-  opacity: 1;
-}
-
-.sitc-feature-card:hover {
-  transform: translateY(-5px) scale(1.02) !important;
-  border-color: #1769D2;
-  box-shadow: 0 16px 36px rgba(23, 105, 210, 0.15), 0 2px 8px rgba(0, 0, 0, 0.04);
-}
-
-/* Active Highlight when selected */
-.sitc-feature-card.is-stage-active {
-  border-color: #1769D2;
-  box-shadow: 0 16px 38px rgba(23, 105, 210, 0.18), 0 0 24px rgba(234, 242, 255, 0.8);
-  transform: translateY(-4px);
-  opacity: 1;
-}
-
-.sitc-feature-card.is-stage-done {
-  opacity: 1;
-  border-color: #E2E8F0;
-  box-shadow: 0 8px 24px rgba(16, 45, 80, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
-}
-
-/* Desktop Exact Card Positioning Coordinates: 2x2 Grid */
-@media (min-width: 1025px) {
-  /* 1. Top Left Card: Safety First Protocol */
-  .sitc-card-pos--top-left {
-    top: 15px;
-    left: 25px;
-    width: 275px;
-    z-index: 12;
-  }
-
-  /* 2. Top Right Card: Customer-Centric Focus */
-  .sitc-card-pos--top-right {
-    top: 15px;
-    right: 25px;
-    width: 275px;
-    z-index: 12;
-  }
-
-  /* 3. Bottom Left Card: Sustainable Logistics */
-  .sitc-card-pos--bot-left {
-    bottom: 15px;
-    left: 25px;
-    width: 275px;
-    z-index: 12;
-  }
-
-  /* 4. Bottom Right Card: Operational Excellence */
-  .sitc-card-pos--bot-right {
-    bottom: 15px;
-    right: 25px;
-    width: 275px;
-    z-index: 12;
-  }
-}
-
-/* Card Top Row: Icon + KPI Badge */
-.sitc-card-top-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.sitc-card-icon-box {
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: #1769D2;
-  color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 10px rgba(23, 105, 210, 0.25);
-  transition: transform 260ms ease, background 260ms ease;
-}
-
-.sitc-card-icon-box--green {
-  background: #059669;
-  box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
-}
-
-.sitc-feature-card:hover .sitc-card-icon-box {
-  transform: scale(1.08);
-}
-
-.sitc-card-kpi-badge {
-  font-size: 0.65rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: #1769D2;
-  background: #EAF2FF;
-  border: 1px solid rgba(23, 105, 210, 0.3);
-  border-radius: 9999px;
-  padding: 0.22rem 0.65rem;
-}
-
-/* Card Middle: Title + Description */
-.sitc-card-title {
-  font-size: 1.02rem;
-  font-weight: 800;
-  color: #102D50;
-  margin: 0.65rem 0 0.35rem;
-  line-height: 1.25;
-  transition: color 200ms ease;
-}
-
-.sitc-feature-card:hover .sitc-card-title,
-.sitc-feature-card.is-stage-active .sitc-card-title {
-  color: #1769D2;
-}
-
-.sitc-card-desc {
-  font-size: 0.77rem;
-  line-height: 1.48;
-  color: #64748B;
+  color: #0B2F4A;
   margin: 0 0 0.75rem;
 }
 
-/* Card Bottom: Metric Dot + Arrow */
-.sitc-card-bottom-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-top: 1px solid #F1F5F9;
-  padding-top: 0.65rem;
+.srtc-vo-title--gold {
+  color: #D49D28;
 }
 
-.sitc-card-metric {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #102D50;
-}
-
-.sitc-card-metric-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: #1769D2;
-}
-
-.sitc-card-arrow {
-  color: #1769D2;
-  transition: transform 240ms ease;
-}
-
-.sitc-feature-card:hover .sitc-card-arrow {
-  transform: translateX(4px);
+.srtc-vo-subtitle {
+  font-family: var(--font-secondary), sans-serif;
+  font-size: clamp(0.95rem, 1.25vw, 1.05rem);
+  line-height: 1.65;
+  color: #475569;
+  margin: 0;
 }
 
 /* ==========================================================================
-   RESPONSIVE ARCHITECTURE
-   Tablet & Mobile Friendly Alternatives (Zero Overlaps • Standard Scrolling)
+   SPLIT OPEN STAGE (NO BOXES)
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   1. Tablet Viewport (641px - 1024px)
-   -------------------------------------------------------------------------- */
-@media (min-width: 641px) and (max-width: 1024px) {
-  .sitc-orbit-stage {
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2rem;
-  }
-
-  .sitc-orbit-svg {
-    display: none;
-  }
-
-  .sitc-central-circle-truck {
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: none;
-    margin: 0 auto 1.5rem;
-    width: 220px;
-    height: 220px;
-  }
-
-  .sitc-orbit-cards-container {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-    width: 100%;
-    max-width: 720px;
-    margin: 0 auto;
-  }
-
-  .sitc-feature-card {
-    position: relative;
-    top: auto !important;
-    left: auto !important;
-    right: auto !important;
-    bottom: auto !important;
-    transform: none !important;
-    width: 100% !important;
-    opacity: 1 !important;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   2. Mobile Viewport (<= 640px down to 320px)
-   -------------------------------------------------------------------------- */
-@media (max-width: 640px) {
-  .sitc-trust-section-wrapper {
-    padding: 3.5rem 1rem 2.5rem;
-  }
-
-  .sitc-trust-title {
-    font-size: clamp(1.6rem, 6.5vw, 2.15rem);
-  }
-
-  .sitc-orbit-stage {
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .sitc-orbit-svg {
-    display: none;
-  }
-
-  .sitc-mesh-dots {
-    display: none;
-  }
-
-  /* Circular Truck Centered at Top of Mobile */
-  .sitc-central-circle-truck {
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: none;
-    width: 200px;
-    height: 200px;
-    margin: 0 auto 2rem;
-  }
-
-  .sitc-orbit-cards-container {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    width: 100%;
-    max-width: 440px;
-    margin: 0 auto;
-    box-sizing: border-box;
-  }
-
-  .sitc-feature-card {
-    position: relative;
-    top: auto !important;
-    left: auto !important;
-    right: auto !important;
-    bottom: auto !important;
-    transform: none !important;
-    width: 100% !important;
-    padding: 1.15rem 1rem 0.95rem;
-    opacity: 1 !important;
-    box-sizing: border-box;
-    min-width: 0;
-  }
-
-  .sitc-card-top-row {
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  .sitc-card-title {
-    font-size: 0.98rem;
-    word-break: break-word;
-  }
-
-  .sitc-card-desc {
-    font-size: 0.76rem;
-    word-break: break-word;
-  }
-}
-
-@media (max-width: 480px) {
-  .sitc-trust-section-wrapper {
-    padding: 2.75rem 0.95rem 2rem;
-  }
-
-  .sitc-trust-badge-pill {
-    padding: 0.3rem 0.85rem;
-    font-size: 0.68rem;
-  }
-
-  .sitc-trust-title {
-    font-size: 1.55rem;
-  }
-
-  .sitc-trust-desc {
-    font-size: 0.84rem;
-  }
-
-  .sitc-central-circle-truck {
-    width: 185px;
-    height: 185px;
-    margin-bottom: 1.75rem;
-  }
-
-  .sitc-core-guarantee-badge {
-    top: -24px;
-    font-size: 0.62rem;
-    padding: 0.25rem 0.7rem;
-  }
-
-  .sitc-circle-hud-badge {
-    bottom: 10px;
-    padding: 0.22rem 0.6rem;
-  }
-
-  .sitc-hud-badge-text {
-    font-size: 0.56rem;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   3. Small Mobile (<= 340px, e.g. 320px iPhone SE)
-   -------------------------------------------------------------------------- */
-@media (max-width: 340px) {
-  .sitc-trust-section-wrapper {
-    padding: 2.25rem 0.65rem 1.75rem;
-  }
-
-  .sitc-trust-title {
-    font-size: 1.35rem;
-  }
-
-  .sitc-trust-desc {
-    font-size: 0.78rem;
-  }
-
-  .sitc-central-circle-truck {
-    width: 165px;
-    height: 165px;
-    margin-bottom: 1.5rem;
-  }
-
-  .sitc-core-guarantee-badge {
-    top: -20px;
-    font-size: 0.56rem;
-    padding: 0.2rem 0.55rem;
-  }
-
-  .sitc-circle-hud-badge {
-    bottom: 8px;
-    padding: 0.18rem 0.5rem;
-  }
-
-  .sitc-hud-badge-text {
-    font-size: 0.5rem;
-  }
-
-  .sitc-feature-card {
-    padding: 0.95rem 0.75rem 0.85rem !important;
-  }
-
-  .sitc-card-title {
-    font-size: 0.92rem;
-  }
-
-  .sitc-card-desc {
-    font-size: 0.74rem;
-  }
-
-  .sitc-card-kpi-badge {
-    font-size: 0.58rem;
-    padding: 0.18rem 0.5rem;
-  }
-}
-
-/* --------------------------------------------------------------------------
-   4. Ultra-Wide 2K / 4K TV Displays (1921px to 3840px+)
-   -------------------------------------------------------------------------- */
-@media (min-width: 1921px) {
-  .sitc-trust-container {
-    max-width: 1440px;
-  }
-  .sitc-orbit-stage {
-    max-width: 1320px;
-    height: 640px;
-  }
-  .sitc-central-circle-truck {
-    width: 280px;
-    height: 280px;
-  }
-  .sitc-trust-title {
-    font-size: 3.4rem;
-  }
+.srtc-vo-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(2.25rem, 4.5vw, 4.5rem);
+  align-items: center;
 }
 
 /* ==========================================================================
-   7-POINT RADIAL ORBITAL CONSTELLATION (SCULPTED CAPSULE PODS, ZERO OVERLAP)
+   LEFT: KINETIC CIRCULAR FLEET APERTURE + OPEN STORY
    ========================================================================== */
 
-.sitc-orbit-stage--seven {
-  max-width: 1220px;
-  height: 630px;
-}
-
-.sitc-central-circle-truck--constellation {
-  top: 42.06%;
-  left: 50%;
-  width: 224px;
-  height: 224px;
-}
-
-/* Sculpted Frosted-Glass Capsule Stat Pods (No Box-Box, No Icons, No Badges, No Arrows) */
-.sitc-orbit-pod {
-  position: absolute;
+.srtc-vo-left {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
+  gap: 2.25rem;
+}
+
+.srtc-vo-aperture {
+  position: relative;
+  width: clamp(250px, 26vw, 330px);
+  aspect-ratio: 1 / 1;
+  display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 0.95rem 1.65rem;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, #F7F9FC 100%);
-  border: 1px solid rgba(11, 47, 74, 0.14);
-  box-shadow:
-    0 12px 30px rgba(6, 26, 43, 0.07),
-    inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-sizing: border-box;
-  transition:
-    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 280ms ease,
-    box-shadow 300ms ease;
+  margin: 0 auto 0 1.25rem;
 }
 
-.sitc-orbit-pod:hover {
-  transform: translateY(-4px);
-  border-color: #D4A543;
-  box-shadow:
-    0 18px 36px rgba(6, 26, 43, 0.12),
-    0 0 0 3px rgba(212, 165, 67, 0.16);
+.srtc-vo-ring {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
 }
 
-.sitc-orbit-pod__num {
+.srtc-vo-ring--outer {
+  inset: -16px;
+  border: 1.5px dashed rgba(212, 165, 67, 0.58);
+  animation: srtcVoSpinClockwise 34s linear infinite;
+}
+
+.srtc-vo-ring--inner {
+  inset: -6px;
+  border: 1px solid rgba(11, 47, 74, 0.16);
+  border-top-color: #0B2F4A;
+  border-bottom-color: #E8B94F;
+  animation: srtcVoSpinCounter 22s linear infinite;
+}
+
+@keyframes srtcVoSpinClockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes srtcVoSpinCounter {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.srtc-vo-photo-circle {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow:
+    0 24px 56px rgba(6, 26, 43, 0.2),
+    0 0 0 6px #FFFFFF;
+}
+
+.srtc-vo-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.04);
+}
+
+.srtc-vo-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 30% 25%,
+    transparent 35%,
+    rgba(6, 26, 43, 0.36) 100%
+  );
+}
+
+/* Open Canvas Narrative */
+.srtc-vo-story {
+  position: relative;
+  padding-left: 1.35rem;
+  border-left: 2.5px solid #E8B94F;
+  max-width: 48ch;
+}
+
+.srtc-vo-story-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-family: var(--font-primary), sans-serif;
-  font-size: clamp(1.45rem, 2vw, 1.8rem);
+  font-size: 0.7rem;
   font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  color: #061A2B;
-  font-variant-numeric: tabular-nums;
-  margin-bottom: 0.25rem;
-}
-
-.sitc-orbit-pod:hover .sitc-orbit-pod__num {
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
   color: #B4831D;
+  margin-bottom: 0.35rem;
 }
 
-.sitc-orbit-pod__label {
+.srtc-vo-story-metric {
   font-family: var(--font-primary), sans-serif;
-  font-size: 0.84rem;
+  font-size: clamp(2.5rem, 4.4vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #0B2F4A;
+  margin-bottom: 0.45rem;
+}
+
+.srtc-vo-story-title {
+  font-family: var(--font-primary), sans-serif;
+  font-size: clamp(1.18rem, 1.7vw, 1.42rem);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.28;
+  color: #07557A;
+  margin: 0 0 0.6rem;
+}
+
+.srtc-vo-story-detail {
+  font-family: var(--font-secondary), sans-serif;
+  font-size: 0.96rem;
+  line-height: 1.7;
   color: #334155;
   margin: 0;
 }
 
-/* Desktop Radial Positioning for All 7 Capsule Pods (Generous Clearance, Zero Overlap) */
-@media (min-width: 1121px) {
-  .sitc-orbit-pos--1 {
-    top: 28px;
-    left: 44px;
-    width: 280px;
-    z-index: 12;
-  }
+/* ==========================================================================
+   RIGHT: OPEN ARCHITECTURAL 7-ROW HAIRLINE LEDGER (ZERO BOXES)
+   ========================================================================== */
 
-  .sitc-orbit-pos--2 {
-    top: 28px;
-    right: 44px;
-    width: 280px;
-    z-index: 12;
-  }
-
-  .sitc-orbit-pos--3 {
-    top: 225px;
-    left: 0;
-    width: 270px;
-    z-index: 12;
-  }
-
-  .sitc-orbit-pos--4 {
-    top: 225px;
-    right: 0;
-    width: 270px;
-    z-index: 12;
-  }
-
-  .sitc-orbit-pos--5 {
-    bottom: 16px;
-    left: 44px;
-    width: 290px;
-    z-index: 12;
-  }
-
-  .sitc-orbit-pos--6 {
-    bottom: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 290px;
-    z-index: 12;
-  }
-
-  .sitc-orbit-pos--6:hover {
-    transform: translateX(-50%) translateY(-4px);
-  }
-
-  .sitc-orbit-pos--7 {
-    bottom: 16px;
-    right: 44px;
-    width: 290px;
-    z-index: 12;
-  }
+.srtc-vo-ledger {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(11, 47, 74, 0.12);
 }
 
-@media (max-width: 1120px) {
-  .sitc-orbit-stage--seven {
-    height: auto;
-    display: flex;
-    flex-direction: column;
+.srtc-vo-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 1.25rem;
+  width: 100%;
+  padding: 1.15rem 1rem 1.15rem 1.35rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(11, 47, 74, 0.12);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.28s ease, padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.srtc-vo-row-bar {
+  position: absolute;
+  left: 0;
+  top: 14%;
+  bottom: 14%;
+  width: 3px;
+  border-radius: 3px;
+  background: #E8B94F;
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.srtc-vo-row:hover,
+.srtc-vo-row.is-active {
+  background: linear-gradient(90deg, rgba(232, 185, 79, 0.08) 0%, transparent 85%);
+  padding-left: 1.7rem;
+}
+
+.srtc-vo-row.is-active .srtc-vo-row-bar {
+  transform: scaleY(1);
+}
+
+.srtc-vo-row-stat-col {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.srtc-vo-row-index {
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #94A3B8;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.25s ease;
+}
+
+.srtc-vo-row.is-active .srtc-vo-row-index {
+  color: #B4831D;
+}
+
+.srtc-vo-row-metric {
+  font-family: var(--font-primary), sans-serif;
+  font-size: clamp(1.25rem, 1.9vw, 1.55rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #0B2F4A;
+  transition: color 0.25s ease;
+}
+
+.srtc-vo-row.is-active .srtc-vo-row-metric {
+  color: #B4831D;
+}
+
+.srtc-vo-row-copy-col {
+  min-width: 0;
+}
+
+.srtc-vo-row-title {
+  font-family: var(--font-primary), sans-serif;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0B2F4A;
+  margin: 0 0 0.2rem;
+}
+
+.srtc-vo-row-desc {
+  font-family: var(--font-secondary), sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: #5A6E82;
+  margin: 0;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .srtc-vo-stage {
+    grid-template-columns: 1fr;
+    gap: 2.75rem;
+  }
+
+  .srtc-vo-left {
     align-items: center;
+    text-align: center;
   }
 
-  .sitc-orbit-stage--seven .sitc-orbit-svg {
-    display: none;
+  .srtc-vo-aperture {
+    margin: 0 auto;
   }
 
-  .sitc-central-circle-truck--constellation {
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: none;
-    width: 210px;
-    height: 210px;
-    margin: 0 auto 2.75rem;
-  }
-
-  .sitc-orbit-stage--seven .sitc-orbit-cards-container {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
-    width: 100%;
-    max-width: 720px;
-    height: auto;
-  }
-
-  .sitc-orbit-pod {
-    position: relative;
-    top: auto !important;
-    left: auto !important;
-    right: auto !important;
-    bottom: auto !important;
-    transform: none !important;
-    width: 100% !important;
-  }
-
-  .sitc-orbit-pos--7 {
-    grid-column: 1 / -1;
-    max-width: 360px;
-    justify-self: center;
+  .srtc-vo-story {
+    padding-left: 0;
+    border-left: none;
+    border-top: 2px solid #E8B94F;
+    padding-top: 1.25rem;
   }
 }
 
 @media (max-width: 640px) {
-  .sitc-orbit-stage--seven .sitc-orbit-cards-container {
-    grid-template-columns: 1fr;
-    max-width: 420px;
+  .srtc-values-open {
+    padding: 3.25rem 1rem;
   }
 
-  .sitc-orbit-pod {
-    border-radius: 24px;
-    padding: 0.9rem 1.25rem;
+  .srtc-vo-aperture {
+    width: 220px;
   }
 
-  .sitc-orbit-pos--7 {
-    grid-column: auto;
-    max-width: none;
+  .srtc-vo-row {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 1rem 0.5rem 1rem 0.9rem;
+  }
+
+  .srtc-vo-row:hover,
+  .srtc-vo-row.is-active {
+    padding-left: 1.15rem;
+  }
+
+  .srtc-vo-row-metric {
+    font-size: 1.15rem;
   }
 }
 
-/* --------------------------------------------------------------------------
-   Accessibility: Prefers-Reduced-Motion
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   ACCESSIBILITY: REDUCED MOTION
+   ========================================================================== */
+
 @media (prefers-reduced-motion: reduce) {
-  .sitc-orbit-pulse-beam,
-  .sitc-hud-beacon-dot {
-    animation: none !important;
+  .srtc-vo-ring--outer,
+  .srtc-vo-ring--inner {
+    animation: none;
   }
 
-  .sitc-feature-card,
-  .sitc-circle-img {
-    transition: none !important;
+  .srtc-vo-row,
+  .srtc-vo-row-bar {
+    transition: none;
   }
 }
