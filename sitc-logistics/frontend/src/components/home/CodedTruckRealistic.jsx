@@ -266,7 +266,7 @@ function CodedTruckRealistic({ isDipper = false }) {
 
           {/* ClipPaths for Clean Glass & Cabin Reflections */}
           <clipPath id="windshieldClip">
-            <path d="M 1244,106 L 1286,214 C 1288,219 1283,222 1274,222 L 1218,222 C 1212,182 1208,144 1204,106 Z" />
+            <path d="M 1236,105 L 1258,106 L 1291,214 C 1292,219 1287,222 1279,222 L 1250,222 C 1245,182 1240,144 1236,105 Z" />
           </clipPath>
           <clipPath id="sideDoorWindowClip">
             <path d="M 1036,112 L 1196,112 L 1208,186 C 1208,191 1203,194 1193,194 L 1162,194 L 1146,182 L 1036,182 Z" />
@@ -694,29 +694,29 @@ function CodedTruckRealistic({ isDipper = false }) {
               <rect x="1175" y="307" width="26" height="3.2" rx="1" fill="#1E3A54" />
             </g>
 
-            {/* Panoramic Raked Windshield Framed by Painted A-Pillar */}
+            {/* Panoramic Raked Windshield (Sleek 3/4 Side-Profile Proportions) */}
             <path
-              d="M 1244,106 L 1286,214 C 1288,219 1283,222 1274,222 L 1218,222 C 1212,182 1208,144 1204,106 Z"
+              d="M 1236,105 L 1258,106 L 1291,214 C 1292,219 1287,222 1279,222 L 1250,222 C 1245,182 1240,144 1236,105 Z"
               fill="url(#automotiveGlass)"
               stroke="#030A11"
-              strokeWidth="2"
+              strokeWidth="1.8"
             />
             <g clipPath="url(#windshieldClip)">
-              <polygon points="1226,106 1268,106 1290,218 1246,222" fill="url(#glassSkyReflection)" />
+              <polygon points="1244,105 1262,106 1292,218 1262,222" fill="url(#glassSkyReflection)" />
               {/* Wiper Blades */}
-              <line x1="1240" y1="220" x2="1268" y2="176" stroke="#02060B" strokeWidth="2.2" strokeLinecap="round" />
-              <line x1="1256" y1="220" x2="1279" y2="182" stroke="#02060B" strokeWidth="2.2" strokeLinecap="round" />
+              <line x1="1256" y1="220" x2="1276" y2="178" stroke="#02060B" strokeWidth="2" strokeLinecap="round" />
+              <line x1="1268" y1="220" x2="1285" y2="184" stroke="#02060B" strokeWidth="2" strokeLinecap="round" />
             </g>
 
-            {/* Flush Contoured Upper Brow Sun-Visor (Smoothly Blended, Not Spiky) */}
+            {/* Flush Contoured Upper Brow Sun-Visor */}
             <path
-              d="M 1204,96 C 1232,96 1252,98 1266,104 L 1269,112 C 1252,107 1232,106 1204,106 Z"
+              d="M 1228,94 C 1242,95 1256,98 1266,103 L 1268,111 C 1256,106 1242,105 1229,105 Z"
               fill="#040E17"
               stroke="#143D5E"
               strokeWidth="0.8"
             />
-            <ellipse cx="1252" cy="103" rx="2.6" ry="1.1" fill="#F59E0B" />
-            <ellipse cx="1263" cy="106" rx="2.2" ry="1.1" fill="#F59E0B" />
+            <ellipse cx="1250" cy="102" rx="2.4" ry="1.1" fill="#F59E0B" />
+            <ellipse cx="1261" cy="105" rx="2" ry="1.1" fill="#F59E0B" />
 
             {/* Roof Amber Marker Lights */}
             <ellipse cx="1146" cy="79" rx="3" ry="1.4" fill="#F59E0B" opacity="0.9" />
@@ -734,18 +734,36 @@ function CodedTruckRealistic({ isDipper = false }) {
               <rect x="1234" y="144" width="2" height="16" rx="1" fill="#F59E0B" />
             </g>
 
-            {/* Recessed Lower Radiator Grille (y: 250..314, Angled Front Profile) */}
+            {/* Sculpted Flagship Upper Hood, Diagonal Slash & Recessed Radiator Grille */}
             <g id="front-grille-fascia">
-              <path d="M 1266,250 L 1301,250 L 1303,316 L 1263,316 Z" fill="#02080E" stroke="#0B2A45" strokeWidth="1" />
-              <line x1="1270" y1="262" x2="1301" y2="262" stroke="url(#satinChrome)" strokeWidth="2.2" strokeLinecap="round" />
-              <line x1="1269" y1="275" x2="1302" y2="275" stroke="url(#satinChrome)" strokeWidth="2.2" strokeLinecap="round" />
-              <line x1="1268" y1="288" x2="1302" y2="288" stroke="url(#satinChrome)" strokeWidth="2.2" strokeLinecap="round" />
-              <line x1="1267" y1="301" x2="1303" y2="301" stroke="url(#satinChrome)" strokeWidth="2.2" strokeLinecap="round" />
+              {/* Windshield Base Cowl Strip */}
+              <path d="M 1250,222 L 1294,222 L 1296,228 L 1252,228 Z" fill="#030A11" />
+              {/* Upper Sculpted Nose Panel + Gold Brand Crest */}
+              <path
+                d="M 1272,228 L 1298,228 L 1301,250 L 1270,250 Z"
+                fill="#0B2E4B"
+                stroke="#184C75"
+                strokeWidth="0.9"
+              />
+              {/* Satin Gold Signature Diagonal Slash */}
+              <line x1="1276" y1="247" x2="1297" y2="231" stroke="#E8B94F" strokeWidth="2" strokeLinecap="round" />
+              <rect x="1283" y="234.5" width="9" height="8" rx="1.5" fill="#051624" stroke="#E8B94F" strokeWidth="1" />
+              <circle cx="1287.5" cy="238.5" r="1.8" fill="#E8B94F" />
+
+              {/* Recessed Trapezoidal Radiator Grille (Sleek Foreshortened Width) */}
+              <path
+                d="M 1276,252 L 1301,252 L 1303,315 L 1274,315 Z"
+                fill="#02080E"
+                stroke="#123856"
+                strokeWidth="1.1"
+              />
+              {/* Satin Chrome Horizontal Aero Slats */}
+              <line x1="1279" y1="264" x2="1300" y2="264" stroke="url(#satinChrome)" strokeWidth="2.2" strokeLinecap="round" />
+              <line x1="1278" y1="276" x2="1301" y2="276" stroke="url(#satinChrome)" strokeWidth="2.2" strokeLinecap="round" />
+              <line x1="1278" y1="288" x2="1301" y2="288" stroke="url(#satinChrome)" strokeWidth="2.2" strokeLinecap="round" />
+              <line x1="1277" y1="300" x2="1302" y2="300" stroke="url(#satinChrome)" strokeWidth="2.2" strokeLinecap="round" />
               {/* Sleek Painted Outer Corner Framing */}
-              <path d="M 1262,248 L 1272,248 L 1269,318 L 1258,318 Z" fill="#0C3556" />
-              {/* Subtle Gold Nose Crest Centered on Upper Grille/Hood Lip */}
-              <rect x="1288" y="232" width="8" height="9" rx="1.5" fill="#051624" stroke="#E8B94F" strokeWidth="1" />
-              <circle cx="1292" cy="236.5" r="2" fill="#E8B94F" />
+              <path d="M 1265,250 L 1277,250 L 1275,316 L 1262,316 Z" fill="#0D385B" />
             </g>
 
             {/* Sculpted Matte-Graphite Flared Wheel Arches */}
