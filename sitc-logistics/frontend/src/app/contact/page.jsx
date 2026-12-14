@@ -20,6 +20,9 @@ export const metadata = {
     'Nhava Sheva Mundra Dispatch',
     'Heavy Linehaul Booking',
   ],
+  alternates: {
+    canonical: '/contact',
+  },
   openGraph: {
     title: 'Contact Central Dispatch & Freight Booking | SRTC Logistics',
     description:

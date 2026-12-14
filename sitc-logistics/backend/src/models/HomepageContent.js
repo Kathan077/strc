@@ -3,7 +3,7 @@ const mongoose = require('mongoose');
 const HomepageContentSchema = new mongoose.Schema(
   {
     hero: {
-      videoUrl: { type: String, default: '/videos/video_no_logo_clean.mp4' },
+      videoUrl: { type: String, default: '/videos/srtc-final-hero.mp4' },
       slides: [
         {
           kicker: { type: String, default: '' },
@@ -159,7 +159,7 @@ const HomepageContentSchema = new mongoose.Schema(
       ],
     },
     values: {
-      image: { type: String, default: '/images/values/srtc-blue-linehaul-truck.jpg' },
+      image: { type: String, default: '/images/values/srtc-tata-round-truck.jpg' },
       kicker: { type: String, default: 'SRTC SUPPLY CHAIN PVT. LTD.' },
       title: { type: String, default: 'Our Strength in Numbers' },
       subtitle: {

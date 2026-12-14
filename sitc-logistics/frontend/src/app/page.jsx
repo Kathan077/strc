@@ -12,6 +12,30 @@ import HomeScrollReveal from '../components/home/HomeScrollReveal';
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
+export const metadata = {
+  title: 'SRTC – Logistics & Transportation | FTL, PTL, Warehousing & Supply Chain',
+  description:
+    'Established in 2003, SRTC Supply Chain Pvt. Ltd. delivers 1,100+ MT daily FTL & PTL transportation, warehousing, and end-to-end industrial logistics for 300+ active clients across India.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    title: 'SRTC – Logistics & Transportation | FTL, PTL, Warehousing & Supply Chain',
+    description:
+      '23+ years of trusted commercial road transport, warehousing, and supply chain solutions across Gujarat and national highway corridors.',
+    url: '/',
+    type: 'website',
+    images: [
+      {
+        url: '/images/about/srtc-blue-container-truck.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'SRTC Supply Chain Heavy Freight Fleet',
+      },
+    ],
+  },
+};
+
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
 async function getHomepageContent() {
@@ -34,9 +58,33 @@ async function getHomepageContent() {
 
 export default async function HomePage() {
   const content = await getHomepageContent();
+  const faqItems = Array.isArray(content?.faq?.items) ? content.faq.items : [];
+  const faqSchema =
+    faqItems.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqItems
+            .filter((item) => item?.question && item?.answer)
+            .map((item) => ({
+              '@type': 'Question',
+              name: item.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.answer,
+              },
+            })),
+        }
+      : null;
 
   return (
     <HomeScrollReveal>
+      {faqSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        />
+      )}
       {/* 1. Ultra Pro-Level Animated Hero Showcase — Kept Eager for instant FCP */}
       <Hero data={content?.hero} />
 

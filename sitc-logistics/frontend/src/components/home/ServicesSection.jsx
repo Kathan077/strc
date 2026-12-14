@@ -24,7 +24,7 @@ const UNIFIED_FIVE_SERVICES = [
     description:
       'Full and part loads, plus express movement for urgent cargo. Every dispatch planned by a team on the road since 2003.',
     specs: ['Full Truck Load (FTL)', 'Part Truck Load (PTL)', 'Dedicated Fleet'],
-    image: '/images/services/service-truck-1.jpg',
+    image: '/images/services/home-service-1.jpg',
     ctaLink: '/services',
   },
   {
@@ -35,7 +35,7 @@ const UNIFIED_FIVE_SERVICES = [
     description:
       'Secure space, accurate stock and fast turnaround. Your inventory, protected and always order-ready.',
     specs: ['Warehouse Management', 'Inventory Handling', 'Storage & Dispatch'],
-    image: '/images/services/service-truck-3.jpg',
+    image: '/images/services/home-service-2.jpg',
     ctaLink: '/services',
   },
   {
@@ -46,7 +46,7 @@ const UNIFIED_FIVE_SERVICES = [
     description:
       'A single, joined-up operation from supplier to end customer. Fewer handovers, lower costs, total accountability.',
     specs: ['Logistics Planning', 'Material Movement', 'End-to-End Logistics'],
-    image: '/images/services/service-supply-chain.jpg',
+    image: '/images/services/home-service-3.jpg',
     ctaLink: '/services',
   },
   {
@@ -57,7 +57,7 @@ const UNIFIED_FIVE_SERVICES = [
     description:
       'Comprehensive industrial logistics solutions ensuring smooth material movement, efficient handling and reliable supply chain operations.',
     specs: ['Factory Transport', 'Contract Logistics', 'Project & Heavy Cargo'],
-    image: '/images/services/service-industrial.jpg',
+    image: '/images/services/home-service-4.jpg',
     ctaLink: '/services',
   },
   {
@@ -68,7 +68,7 @@ const UNIFIED_FIVE_SERVICES = [
     description:
       'Reliable distribution and delivery coordination to ensure smooth cargo movement and efficient delivery management. From dispatch to final destination, SRTC handles every delivery with care, confirms completion through proof of delivery and supports customers with prompt, responsive communication.',
     specs: ['Dispatch Coordination', 'Destination Delivery', 'Proof of Delivery (POD)'],
-    image: '/images/services/service-truck-2.jpg',
+    image: '/images/services/home-service-5.jpg',
     ctaLink: '/services',
   },
 ];

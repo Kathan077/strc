@@ -15,6 +15,9 @@ export const metadata = {
   title: 'About Us | SRTC Logistics — Enterprise Industrial Linehaul & Supply Chain',
   description:
     'Established in 2003 by Mr. Menandbhai Odedara. Two decades of heavy freight transport, port evacuation, and guaranteed SLA logistics corridors.',
+  alternates: {
+    canonical: '/about',
+  },
 };
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';

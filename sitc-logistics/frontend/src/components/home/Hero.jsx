@@ -15,7 +15,7 @@ function Hero({ data }) {
   const videoRef = useRef(null);
   const containerRef = useRef(null);
 
-  const videoSrc = data?.videoUrl || '/videos/video_no_logo_clean.mp4';
+  const videoSrc = data?.videoUrl || '/videos/srtc-final-hero.mp4';
   const watermarkText = data?.watermarkText || 'SRTC';
   const badgeText = data?.badgeText || 'A Commitment to Reliability Since 2003';
   const headlineLine1 = data?.headlineLine1 || 'A Logistics Partner';
@@ -77,8 +77,8 @@ function Hero({ data }) {
             preload="auto"
           >
             <source src={videoSrc} type="video/mp4" />
-            {videoSrc !== '/videos/video_no_logo_clean.mp4' && (
-              <source src="/videos/video_no_logo_clean.mp4" type="video/mp4" />
+            {videoSrc !== '/videos/srtc-final-hero.mp4' && (
+              <source src="/videos/srtc-final-hero.mp4" type="video/mp4" />
             )}
             Your browser does not support HTML5 video.
           </video>

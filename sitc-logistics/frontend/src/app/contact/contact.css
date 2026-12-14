@@ -13,6 +13,7 @@
 .srtc-contact-page {
   background-color: #F8FAFC;
   color: #0B2F4A;
+  font-family: var(--font-secondary), sans-serif;
   min-height: 100vh;
   box-sizing: border-box;
 }
@@ -60,7 +61,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-mono, 'Consolas', monospace);
+  font-family: var(--font-primary), sans-serif;
   font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -83,6 +84,7 @@
 }
 
 .srtc-contact-hero__title {
+  font-family: var(--font-primary), sans-serif;
   font-size: clamp(2.4rem, 4.8vw, 3.6rem);
   font-weight: 800;
   line-height: 1.15;
@@ -96,6 +98,7 @@
 }
 
 .srtc-contact-hero__subtitle {
+  font-family: var(--font-secondary), sans-serif;
   font-size: clamp(0.95rem, 1.6vw, 1.1rem);
   line-height: 1.6;
   color: #CBD5E1;
@@ -111,7 +114,7 @@
   color: #94A3B8;
   border-bottom: 1px solid #1E3A5F;
   padding: 0.65rem 1.5rem;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-primary), sans-serif;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
   overflow: hidden;
@@ -302,7 +305,7 @@
   color: #FFFFFF;
   padding: 0.65rem 1.4rem;
   border-bottom: 2px solid #0B2F4A;
-  font-family: var(--font-mono, 'Consolas', 'Courier New', monospace);
+  font-family: var(--font-primary), sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -460,7 +463,7 @@
 
 .srtc-vault-kicker {
   display: block;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-primary), sans-serif;
   font-size: 0.65rem;
   font-weight: 700;
   color: #64748B;
@@ -469,6 +472,7 @@
 }
 
 .srtc-vault-headline-link {
+  font-family: var(--font-primary), sans-serif;
   font-size: 1.35rem;
   font-weight: 800;
   color: #0B2F4A;
@@ -484,6 +488,7 @@
 }
 
 .srtc-vault-headline-static {
+  font-family: var(--font-primary), sans-serif;
   font-size: 1.25rem;
   font-weight: 800;
   color: #0B2F4A;
@@ -504,7 +509,7 @@
   color: #0B2F4A;
   border: 1px solid #CBD5E1;
   border-radius: 4px;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-primary), sans-serif;
   font-size: 0.68rem;
   font-weight: 700;
   padding: 0.2rem 0.55rem;
@@ -517,6 +522,7 @@
 }
 
 .srtc-vault-desc {
+  font-family: var(--font-secondary), sans-serif;
   font-size: 0.85rem;
   line-height: 1.5;
   color: #475569;
@@ -527,7 +533,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-primary), sans-serif;
   font-size: 0.72rem;
   font-weight: 800;
   letter-spacing: 0.06em;
@@ -627,7 +633,7 @@
   border-bottom: 1px solid #475569;
   padding-bottom: 0.25rem;
   margin-bottom: 0.25rem;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-primary), sans-serif;
   font-size: 0.62rem;
   font-weight: 900;
   color: #0F172A;
@@ -651,7 +657,7 @@
 }
 
 .srtc-csc-lbl {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-primary), sans-serif;
   font-size: 0.52rem;
   font-weight: 800;
   color: #475569;
@@ -660,7 +666,7 @@
 }
 
 .srtc-csc-val {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-primary), sans-serif;
   font-size: 0.68rem;
   font-weight: 900;
   color: #0F172A;
@@ -695,7 +701,7 @@
   display: flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-primary), sans-serif;
   font-size: 0.74rem;
   font-weight: 700;
   color: #0B2F4A;
@@ -706,7 +712,10 @@
   color: #D49D28;
 }
 
-.srtc-input-control {
+.srtc-input-control,
+.srtc-select-control {
+  font-family: var(--font-secondary), sans-serif;
+  width: 100%;
   background: #FFFFFF;
   border: 1.5px solid #CBD5E1;
   border-radius: 6px;
@@ -717,7 +726,13 @@
   box-sizing: border-box;
 }
 
-.srtc-input-control:focus {
+.srtc-select-control {
+  cursor: pointer;
+  padding-right: 2.25rem;
+}
+
+.srtc-input-control:focus,
+.srtc-select-control:focus {
   outline: none;
   border-color: #0B2F4A;
   box-shadow: 0 0 0 3px rgba(232, 185, 79, 0.35);
@@ -792,7 +807,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-primary), sans-serif;
   font-size: 0.85rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -877,7 +892,7 @@
   border: 1px solid #86EFAC;
   padding: 0.35rem 0.85rem;
   border-radius: 4px;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-primary), sans-serif;
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.06em;

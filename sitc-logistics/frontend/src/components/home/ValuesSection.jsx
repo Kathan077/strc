@@ -94,7 +94,7 @@ function ValuesSection({ data }) {
   const subtitle =
     data?.subtitle ||
     'Numbers that reflect our experience, operational capabilities and commitment to excellence.';
-  const fleetImage = data?.image || '/images/values/srtc-blue-linehaul-truck.jpg';
+  const fleetImage = data?.image || '/images/values/srtc-tata-round-truck.jpg';
 
   const activePillar = orderedPillars[activeIndex] || orderedPillars[0];
   const activeNum = `0${activeIndex + 1}`;

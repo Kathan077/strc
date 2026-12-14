@@ -27,7 +27,7 @@ const seedAdminUser = async () => {
 
 const initialHomepageData = {
   hero: {
-    videoUrl: '/videos/video_no_logo_clean.mp4',
+    videoUrl: '/videos/srtc-final-hero.mp4',
     slides: [
       {
         kicker: 'STRATEGIC LINEHAUL INFRASTRUCTURE · ESTD. 2003',
@@ -407,7 +407,7 @@ const initialHomepageData = {
     ],
   },
   values: {
-    image: '/images/values/srtc-blue-linehaul-truck.jpg',
+    image: '/images/values/srtc-tata-round-truck.jpg',
     kicker: 'SRTC SUPPLY CHAIN PVT. LTD.',
     title: 'Our Strength in Numbers',
     subtitle:
