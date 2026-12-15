@@ -52,23 +52,95 @@ export default function ContactClient({ data }) {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [botcheck, setBotcheck] = useState(false);
   const [manifestRef, setManifestRef] = useState('849201');
+
+  const WEB3FORMS_ACCESS_KEY =
+    process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || '1f3e76c0-8692-4a40-8058-33272ed9e3f6';
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
+    if (submitError) setSubmitError('');
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (botcheck) return;
+
+    const fullName = formData.fullName.trim();
+    const companyName = formData.companyName.trim();
+    const phone = formData.phone.trim();
+    const email = formData.email.trim();
+    const pickupLocation = formData.pickupLocation.trim();
+    const dropLocation = formData.dropLocation.trim();
+
+    if (!fullName || !companyName || !phone || !email || !pickupLocation || !dropLocation) {
+      setSubmitError('Please fill in all required fields marked with *.');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setSubmitError('Please enter a valid email address.');
+      return;
+    }
+
+    setSubmitError('');
     setIsSubmitting(true);
 
-    // Simulate instant dispatch processing
-    setTimeout(() => {
-      setManifestRef(String(Math.floor(100000 + Math.random() * 900000)));
+    const refNumber = String(Math.floor(100000 + Math.random() * 900000));
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `New Freight Dispatch Inquiry (#SRTC-${refNumber}) — ${companyName}`,
+          from_name: 'SRTC Logistics Website',
+          replyto: email,
+          botcheck: false,
+          'Manifest Reference': `SRTC-MANIFEST-#${refNumber}`,
+          'Full Name': fullName,
+          'Enterprise / Company Name': companyName,
+          'Phone Number': phone,
+          'Email Address': email,
+          'Required Equipment / Service Type': formData.serviceType,
+          'Estimated Gross Cargo Weight': formData.weightTons.trim() || 'Not specified',
+          'Pickup Location': pickupLocation,
+          'Destination Hub': dropLocation,
+          'Cargo Description / SLA Notes': formData.notes.trim() || 'None',
+        }),
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) {
+        setManifestRef(refNumber);
+        setFormData({
+          fullName: '',
+          companyName: '',
+          phone: '',
+          email: '',
+          serviceType: servicesList[0] || '40ft High-Cube Container',
+          pickupLocation: '',
+          dropLocation: '',
+          weightTons: '',
+          notes: '',
+        });
+        setIsSubmitted(true);
+      } else {
+        setSubmitError(result.message || 'Unable to transmit dispatch inquiry. Please try again.');
+      }
+    } catch {
+      setSubmitError('Network error while sending inquiry. Please check your connection or call +91 94266 46095.');
+    } finally {
       setIsSubmitting(false);
-      setIsSubmitted(true);
-    }, 900);
+    }
   };
 
   return (
@@ -230,6 +302,35 @@ export default function ContactClient({ data }) {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="srtc-manifest-form" noValidate>
+                    {/* Hidden Honeypot for Spam Protection */}
+                    <input
+                      type="checkbox"
+                      name="botcheck"
+                      checked={botcheck}
+                      onChange={(e) => setBotcheck(e.target.checked)}
+                      style={{ display: 'none' }}
+                      tabIndex={-1}
+                      autoComplete="off"
+                      aria-hidden="true"
+                    />
+
+                    {submitError && (
+                      <div
+                        role="alert"
+                        style={{
+                          padding: '0.75rem 1rem',
+                          borderRadius: '6px',
+                          backgroundColor: '#FEF2F2',
+                          border: '1px solid #FCA5A5',
+                          color: '#991B1B',
+                          fontSize: '0.86rem',
+                          fontWeight: 600,
+                        }}
+                      >
+                        {submitError}
+                      </div>
+                    )}
+
                     {/* Section 1: Customer & Enterprise Identity */}
                     <div className="srtc-form-grid-2">
                       <div className="srtc-form-field">
