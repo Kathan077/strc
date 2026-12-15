@@ -58,7 +58,7 @@ const ContactPageContentSchema = new mongoose.Schema(
       hqAddress: {
         type: String,
         default:
-          'Gujarat, India (Multimodal Hubs across Porbandar, Ahmedabad, Mundra & Mumbai)',
+          '11, First Floor, Shivansh Plaza, Tankara–Latipar Road, Tankara, Morbi, Gujarat – 363650, India.',
       },
       operationsHours: {
         type: String,

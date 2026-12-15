@@ -245,7 +245,7 @@ export default function ContactClient({ data }) {
                       <span>
                         <strong>Headquarters:</strong>{' '}
                         {vaultEmail?.hqAddress ||
-                          'Gujarat, India (Multimodal Hubs across Porbandar, Ahmedabad, Mundra & Mumbai)'}
+                          '11, First Floor, Shivansh Plaza, Tankara–Latipar Road, Tankara, Morbi, Gujarat – 363650, India.'}
                       </span>
                     </div>
                     <div className="srtc-hq-item">

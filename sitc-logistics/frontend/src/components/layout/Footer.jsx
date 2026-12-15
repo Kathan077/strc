@@ -36,7 +36,7 @@ export default function Footer() {
   const phone = contactData?.vaultPhone?.phone || '+91 9426646095 / +91 9825646095';
   const phoneTel = contactData?.vaultPhone?.ctaLink || 'tel:+919426646095';
   const email = contactData?.vaultEmail?.email || 'srtcpvtltd09@gmail.com';
-  const hqAddress = contactData?.vaultEmail?.hqAddress || 'D/1101, 11th Floor, PNTC, Times Of India Press Road, Vejalpur, Ahmedabad - 380015';
+  const hqAddress = contactData?.vaultEmail?.hqAddress || '11, First Floor, Shivansh Plaza, Tankara–Latipar Road, Tankara, Morbi, Gujarat – 363650, India.';
   const hours = contactData?.vaultEmail?.operationsHours || '365 Days • Non-Stop Dispatch Coverage';
   const waLink = contactData?.vaultWhatsApp?.waLink || 'https://wa.me/919426646095?text=Hello%20SRTC%20Logistics%2C%20I%20need%20a%20freight%20quote%20for%20my%20shipment.';
 

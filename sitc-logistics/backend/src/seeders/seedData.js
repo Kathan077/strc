@@ -491,7 +491,7 @@ const initialHomepageData = {
       phone: '+91 9426646095 / +91 9825646095',
       email: 'srtcpvtltd09@gmail.com',
       tagline:
-        'D/1101, 11th Floor, PNTC, Times Of India Press Road, Vejalpur, Ahmedabad - 380015',
+        '11, First Floor, Shivansh Plaza, Tankara–Latipar Road, Tankara, Morbi, Gujarat – 363650, India.',
     },
   },
   isActive: true,

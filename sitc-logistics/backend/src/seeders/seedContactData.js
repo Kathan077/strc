@@ -38,7 +38,7 @@ const contactSeedData = {
     kicker: 'CORPORATE HEADQUARTERS & DISPATCH',
     email: 'srtcpvtltd09@gmail.com',
     hqAddress:
-      'D/1101, 11th Floor, Prahlad Nagar Trade Center (PNTC), Times Of India Press Road, Vejalpur, Ahmedabad - 380015',
+      '11, First Floor, Shivansh Plaza, Tankara–Latipar Road, Tankara, Morbi, Gujarat – 363650, India.',
     operationsHours: '24 Hours • 365 Days Non-Stop Dispatch Coverage',
   },
   vaultHubs: {
